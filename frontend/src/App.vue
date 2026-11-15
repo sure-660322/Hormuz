@@ -376,7 +376,7 @@ function onViewportResize() { compactViewport.value = window.innerWidth <= 760 }
 const timelineCompact = ref(false)
 const sidebarCollapsed = ref(false)
 const sidebarWidth = ref<number | null>(null)
-const inspectorWidth = ref(390)
+const inspectorWidth = ref(420)
 const workbenchEl = ref<HTMLElement | null>(null)
 const workbenchStyle = computed(() => ({
   ...(sidebarWidth.value ? { '--sidebar-w': `${sidebarWidth.value}px` } : {}),
@@ -1374,7 +1374,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       <div class="brand">
         <img class="brand-logo" :src="logoUrl" alt="" aria-hidden="true" />
         <div>
-          <h1>海枢智航<span>船舶轨迹与海事事件智能分析平台</span></h1>
+          <h1 title="船舶轨迹与海事事件智能分析平台">海枢智航</h1>
         </div>
       </div>
       <nav class="workspace-nav" aria-label="工作视图">
@@ -1382,11 +1382,10 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         <button :class="{ active: workspaceMode === 'explore' && !caseOpen }" :aria-current="workspaceMode === 'explore' && !caseOpen ? 'page' : undefined" @click="changeWorkspace('explore')">地图探索</button>
         <button data-tour="cases" :class="{ active: caseOpen }" :aria-current="caseOpen ? 'page' : undefined" @click="openCase">典型案例</button>
       </nav>
-      <button type="button" class="guide-help" data-tour="help" aria-label="使用引导" title="使用引导" :disabled="caseLoading || caseSwitching" @click="startGuide"><b aria-hidden="true">?</b><span>使用引导</span></button>
       <div class="top-status">
-        <span class="simulation-label">{{ isRealAis ? '历史 AIS 船位 · 新闻独立' : '船舶轨迹 · 新闻事件' }}</span>
+        <button type="button" class="guide-help" data-tour="help" aria-label="使用引导" title="使用引导" :disabled="caseLoading || caseSwitching" @click="startGuide"><b aria-hidden="true">?</b><span>使用引导</span></button>
         <button @click="displayZone = displayZone === 'UTC' ? 'Asia/Shanghai' : 'UTC'" aria-label="切换时区">{{ zoneLabel() }}</button>
-        <button @click="theme = theme === 'dark' ? 'light' : 'dark'" aria-label="切换地图主题">{{ theme === 'dark' ? '浅色' : '深色' }}</button>
+        <button @click="theme = theme === 'dark' ? 'light' : 'dark'" aria-label="切换地图主题" :title="theme === 'dark' ? '切换浅色主题' : '切换深色主题'">{{ theme === 'dark' ? '浅色' : '深色' }}</button>
       </div>
       <button class="sidebar-toggle" :aria-expanded="sidebarOpen" @click="toggleNews(); workspaceMode = 'explore'">{{ sidebarOpen ? '收起列表' : '查找' }}</button>
     </header>
@@ -1492,14 +1491,18 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
           @click="restore"
           title="回到霍尔木兹海峡全局视野"
         >
-          ⌖ 全局视野
+          <span class="global-view-symbol" aria-hidden="true">⌖</span> 全局视野
         </button>
       </div>
       <div v-if="isRealAis && (!caseOpen || caseActive) && !caseSwitching && !loading" class="ais-snapshot-strip" role="status">
-        <strong v-if="caseActive">案例窗口：仅{{ caseData?.display_title ?? caseData?.title }}，非海峡全量船舶</strong>
-        <strong>历史 AIS · {{ formatTime(time, true) }} {{ zoneLabel() }}</strong>
+        <strong class="snapshot-source">{{ caseActive ? '案例 AIS' : '历史 AIS' }}</strong>
+        <time>{{ formatTime(time, true) }} {{ zoneLabel() }}</time>
         <span>快照 {{ currentShips.length }} 艘，视野内 {{ viewShips.length }} 艘</span>
-        <span>{{ caseActive ? '使用已载入的案例采样报位；超过 1 小时缺报不显示船位' : '仅采用此前 1 小时内的最新报位' }}</span>
+        <details class="snapshot-details"><summary>ⓘ<span>数据说明</span></summary><div>
+          <p v-if="caseActive">案例窗口仅包含{{ caseData?.display_title ?? caseData?.title }}，非海峡全量船舶。</p>
+          <p>{{ caseActive ? '使用已载入的案例采样报位；超过 1 小时缺报不显示船位。' : '仅采用此前 1 小时内的最新报位，非实时 AIS。' }}</p>
+          <p>船位观测与新闻报道分别呈现，不据空间邻近推断事件关联。</p>
+        </div></details>
         <span v-if="caseActive && !currentShips.length">该时刻缺少有效报位，不表示船舶不存在</span>
         <span v-if="snapshotLoading && requestedTime !== time">正在获取 {{ formatTime(requestedTime, true) }} 的快照</span>
       </div>

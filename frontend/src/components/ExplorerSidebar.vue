@@ -33,7 +33,7 @@ const emit = defineEmits<{
 const category = defineModel<'events' | 'ships'>({ default: 'events' })
 const shipFilter = defineModel<ShipGroup | 'all'>('shipFilter', { default: 'all' })
 const filteredShips = computed(() => props.ships.filter(ship => shipFilter.value === 'all' || shipGroup(ship.ship_type) === shipFilter.value))
-const eventView = ref<'timeline' | 'list'>('timeline')
+const eventView = ref<'timeline' | 'list'>('list')
 const failedCovers = reactive(new Set<string>())
 const sortedShips = computed(() => [...filteredShips.value].sort((a, b) => (a.name ?? a.mmsi).localeCompare(b.name ?? b.mmsi, 'zh-CN')))
 const shipListLimit = ref(100)
