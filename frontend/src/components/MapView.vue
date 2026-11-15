@@ -413,7 +413,7 @@ function focusArea() {
   const bounds = props.areaBounds
   if (!map || !bounds) return false
   map.stop()
-  map.fitBounds(areaLatLngs(bounds), { padding: [40, 40], animate: false })
+  map.fitBounds(areaLatLngs(bounds), { ...focusPadding(), animate: false })
   return true
 }
 
@@ -422,7 +422,9 @@ function smoothlyCenterOn(point: L.LatLngExpression) {
   const reduceMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
   ).matches
-  map.flyTo(point, map.getZoom(), {
+  map.flyToBounds(L.latLngBounds([L.latLng(point)]), {
+    ...focusPadding(),
+    maxZoom: map.getZoom(),
     animate: !reduceMotion,
     duration: reduceMotion ? undefined : 0.55,
     easeLinearity: 0.22,
@@ -439,18 +441,29 @@ function focusShip() {
 }
 function focusPadding() {
   const area = container.value?.getBoundingClientRect()
-  const panel = container.value?.closest('.workbench')?.querySelector('.inspector')?.getBoundingClientRect()
-  const casePanel = container.value?.closest('.workbench')?.querySelector('.case-panel')?.getBoundingClientRect()
-  let left = 40, right = 40, bottom = 40
-  if (area && casePanel && casePanel.width) {
-    if (area.width <= 760) bottom = Math.min(area.height - 100, area.bottom - casePanel.top + 20)
-    else left = Math.min(area.width * 0.55, casePanel.right - area.left + 25)
+  const workbench = container.value?.closest('.workbench')
+  let left = 40, right = 40, top = 40, bottom = 40
+  if (!area || !workbench) return { paddingTopLeft: L.point(left, top), paddingBottomRight: L.point(right, bottom) }
+  const visibleRect = (selector: string) => {
+    const element = workbench.querySelector<HTMLElement>(selector)
+    if (!element || getComputedStyle(element).display === 'none') return null
+    const rect = element.getBoundingClientRect()
+    return rect.width > 1 && rect.height > 1 && rect.left < area.right && rect.right > area.left && rect.top < area.bottom && rect.bottom > area.top ? rect : null
   }
-  if (area && panel && panel.width && panel.height && panel.left < area.right && panel.top < area.bottom) {
-    if (panel.height > area.height * 0.7) right = Math.min(area.width - 100, area.right - panel.left + 30)
-    else bottom = Math.min(area.height - 100, area.bottom - panel.top + 30)
+  const header = visibleRect('.topbar'), timeline = visibleRect('.timeline-dock')
+  if (header) top = Math.max(top, header.bottom - area.top + 70)
+  if (timeline) bottom = Math.max(bottom, area.bottom - timeline.top + 80)
+  for (const selector of ['.news-dock', '.tool-dock.open', '.case-panel']) {
+    const rect = visibleRect(selector)
+    if (!rect) continue
+    if (area.width <= 760) bottom = Math.max(bottom, area.bottom - rect.top + 24)
+    else if (selector === '.tool-dock.open') right = Math.max(right, area.right - rect.left + 30)
+    else left = Math.max(left, rect.right - area.left + 30)
   }
-  return { paddingTopLeft: L.point(left, 40), paddingBottomRight: L.point(right, bottom) }
+  // Very narrow layouts still need a nonzero camera viewport.
+  const scaleX = Math.min(1, Math.max(1, area.width - 120) / (left + right))
+  const scaleY = Math.min(1, Math.max(1, area.height - 100) / (top + bottom))
+  return { paddingTopLeft: L.point(left * scaleX, top * scaleY), paddingBottomRight: L.point(right * scaleX, bottom * scaleY) }
 }
 async function confirmFocus(shipId: number, withTrack: boolean): Promise<boolean> {
   // Wait for the existing render queue and camera animation before reporting success.
@@ -458,10 +471,10 @@ async function confirmFocus(shipId: number, withTrack: boolean): Promise<boolean
     if (!map || props.selectedShipId !== shipId) return false
     const ship = props.ships.find(item => item.id === shipId)
     const points = withTrack ? (props.windowSegments ?? []).flatMap(segment => segment.points) : []
-    const padding = focusPadding().paddingBottomRight
+    const { paddingTopLeft, paddingBottomRight } = focusPadding()
     const visible = (latitude: number, longitude: number) => {
       const point = map!.latLngToContainerPoint([latitude, longitude]), size = map!.getSize()
-      return point.x >= 0 && point.y >= 0 && point.x <= size.x - padding.x + 30 && point.y <= size.y - padding.y + 30
+      return point.x >= paddingTopLeft.x - 30 && point.y >= paddingTopLeft.y - 30 && point.x <= size.x - paddingBottomRight.x + 30 && point.y <= size.y - paddingBottomRight.y + 30
     }
     if (ship && container.value?.querySelector('.vessel-marker.selected') && props.layers.ships &&
         visible(ship.latitude, ship.longitude) &&
@@ -563,6 +576,12 @@ watch(
   () => [props.ships, props.selectedShipId, props.nearbyShipIds, props.selectedEvent, props.vectorMinutes],
   scheduleShips,
 )
+function syncAppearance() {
+  // Leaflet owns runtime classes on this element; Vue must not replace them.
+  container.value?.classList.toggle('dark-map', props.theme === 'dark')
+  container.value?.classList.toggle('spotlight', !!props.selectedEvent)
+}
+watch(() => [props.theme, props.selectedEvent], syncAppearance, { flush: 'post' })
 watch(() => [props.events, props.selectedEvent, props.time, displayZone.value], scheduleEvents)
 watch(() => [props.track, props.trackVisible, props.trackRecent24h, props.time, props.speedSegments, props.windowSegments, props.backgroundSegments, props.gapConnectors, props.windowSpeedColor, props.windowPointsVisible, displayZone.value], scheduleTrack)
 watch(() => [props.dwell, props.encounters, props.selectedEncounter, props.isolated], scheduleDerived)
@@ -574,14 +593,14 @@ watch(() => props.selectedEncounter, (enc) => {
   map.flyTo([lat, lng], Math.max(map.getZoom(), 9), { duration: reduceMotion ? 0 : 0.6 })
 })
 watch(() => [props.layers, props.isolated], syncLayers, { deep: true })
-watch(() => props.focusShipRequest, focusShip)
+watch(() => props.focusShipRequest, focusShip, { flush: 'post' })
 watch(() => props.focusTrackRequest, () => {
   const points = (props.focusSegments ?? props.windowSegments ?? []).flatMap(segment => segment.points)
   if (map && points.length) { map.stop(); map.fitBounds(
     L.latLngBounds(points.map(point => [point.latitude, point.longitude] as L.LatLngTuple)),
     { ...focusPadding(), maxZoom: 11, animate: false },
   ) }
-})
+}, { flush: 'post' })
 // issue #56：证据「定位地图」的观测点高亮。只随最新定位请求更新，旧动画不覆盖新定位。
 watch(() => props.locatePoint, (point) => {
   if (!map) return
@@ -601,6 +620,7 @@ watch(
   (event) => {
     if (event && hasEventLocation(event)) smoothlyCenterOn([event.latitude, event.longitude])
   },
+  { flush: 'post' },
 )
 watch(() => props.globalViewRequest, globalView)
 watch(
@@ -632,7 +652,7 @@ watch(
         L.latLngBounds(
           props.track.map((p) => [p.latitude, p.longitude] as L.LatLngTuple),
         ),
-        { padding: [70, 70], maxZoom: 11, animate: false },
+        { ...focusPadding(), maxZoom: 11, animate: false },
       )
   },
 )
@@ -643,8 +663,7 @@ function globalView() {
         props.ships.map((s) => [s.latitude, s.longitude] as L.LatLngTuple),
       ),
       {
-        paddingTopLeft: [65, 85],
-        paddingBottomRight: [60, 105],
+        ...focusPadding(),
         maxZoom: 8,
         animate: false,
       },
@@ -657,6 +676,7 @@ onMounted(() => {
     center,
     8,
   )
+  syncAppearance()
   L.control
     .zoom({
       position: 'bottomright',
@@ -789,7 +809,6 @@ onBeforeUnmount(() => {
     :data-points-visible="windowPointsVisible"
     :data-track-point-count="(windowSegments ?? []).reduce((count, segment) => count + segment.points.length, 0)"
     :data-track-end="windowSegments?.at(-1)?.points.at(-1)?.recorded_at ?? ''"
-    :class="{ spotlight: !!selectedEvent, 'dark-map': theme === 'dark' }"
     aria-label="交互地图"
     tabindex="0"
   ></div>
