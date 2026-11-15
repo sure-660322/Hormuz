@@ -1,0 +1,2823 @@
+[
+  {
+    "event_id": "case_arctic_ocean",
+    "title": "中海北冰洋号再次尝试后通过霍尔木兹海峡",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "395ce3ade50d6d944cb51974c94c03b1ce278263f1454245bb8ddcd30fa1c152",
+        "url": "https://cn.kpler.com/blog/the-1-million-teu-question-do-gulf-overland-ports-have-the-capacity",
+        "image_url": null,
+        "image_path": null,
+        "title": "百万标准箱之问：海湾港口能否承接陆路转运需求"
+      }
+    ],
+    "image_note": "原报道配图，不作为中海北冰洋号身份照片。"
+  },
+  {
+    "event_id": "case_egret",
+    "title": "EGRET号油化船由东向西通过霍尔木兹海峡",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "2585b79c0537cf26b28bec295fd56e17a27e4fe4cd17536fcec0314059304145",
+        "url": "https://www.aa.com.tr/en/economy/only-7-commercial-vessels-transited-strait-of-hormuz-over-past-2-days/3881452",
+        "image_url": null,
+        "image_path": null,
+        "title": "过去两天仅七艘商船通过霍尔木兹海峡"
+      },
+      {
+        "story_id": "345a02ee132c417808e77a17589a5ae650ca6c4fa323b5a242c1f3677c5dfab4",
+        "url": "https://www.straitstimes.com/asia/east-asia/china-expresses-gratitude-after-three-ships-transit-strait-of-hormuz",
+        "image_url": null,
+        "image_path": null,
+        "title": "三船过航获致谢"
+      }
+    ],
+    "image_note": "原报道配图，不作为 EGRET 号身份照片。"
+  },
+  {
+    "event_id": "case_mraikh",
+    "title": "“穆赖赫”号LNG运输船通过霍尔木兹海峡",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "9992e5907312671ef1cc6713de244b0ff68a754f8b87611b318825ad0a25c3c5",
+        "url": "https://www.news.cn/world/20260618/ab5bf42c1e334018b3c47e8891b32e69/c.html",
+        "image_url": null,
+        "image_path": null,
+        "title": "通过霍尔木兹海峡的油轮和LNG运输船增多"
+      },
+      {
+        "story_id": "ff9f5fa60b2d500e5acf5b132a6ab32bcb913dd641bed605707f59aaba2881bb",
+        "url": "https://www.bairdmaritime.com/shipping/ships-reactivate-transponders-in-strait-of-hormuz-after-us-iran-deal",
+        "image_url": null,
+        "image_path": null,
+        "title": "美伊协议后，船舶恢复发送霍尔木兹海峡航行报位"
+      }
+    ],
+    "recovery_images": [
+      {
+        "image_url": "https://media.assettype.com/bairdmaritime%2F2024-07%2Faa30f2fd-d6de-4afc-8a4f-da75d7a1b396%2Fmaracaibo-106398_1280.jpg?auto=format%2Ccompress&fit=max&w=480",
+        "article_url": "https://www.bairdmaritime.com/shipping/ships-reactivate-transponders-in-strait-of-hormuz-after-us-iran-deal",
+        "source_kind": "verified_article_illustration",
+        "caption": "原报道注明 representative photo only，Pixabay.com；不是对应船舶的身份照片。"
+      }
+    ],
+    "image_note": "原报道明确标注 representative photo only，图片来源 Pixabay.com；不作为穆赖赫号身份照片。"
+  },
+  {
+    "event_id": "case_tong_lin_wan",
+    "title": "“桐林湾”号油轮通过霍尔木兹海峡",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "ff9f5fa60b2d500e5acf5b132a6ab32bcb913dd641bed605707f59aaba2881bb",
+        "url": "https://www.bairdmaritime.com/shipping/ships-reactivate-transponders-in-strait-of-hormuz-after-us-iran-deal",
+        "image_url": null,
+        "image_path": null,
+        "title": "美伊协议后，船舶恢复发送霍尔木兹海峡航行报位"
+      }
+    ],
+    "recovery_images": [
+      {
+        "image_url": "https://media.assettype.com/bairdmaritime%2F2024-07%2Faa30f2fd-d6de-4afc-8a4f-da75d7a1b396%2Fmaracaibo-106398_1280.jpg?auto=format%2Ccompress&fit=max&w=480",
+        "article_url": "https://www.bairdmaritime.com/shipping/ships-reactivate-transponders-in-strait-of-hormuz-after-us-iran-deal",
+        "source_kind": "verified_article_illustration",
+        "caption": "原报道注明 representative photo only，Pixabay.com；不是对应船舶的身份照片。"
+      }
+    ],
+    "image_note": "原报道明确标注 representative photo only，图片来源 Pixabay.com；不作为桐林湾号身份照片。"
+  },
+  {
+    "event_id": "evt_001",
+    "title": "战前评估：伊朗若与美开战处劣势但仍可造成可观伤害",
+    "image_path": "images/845482fbafd4.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128816207,width-1200,height-630,imgsize-346002,overlay-etdefence/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "ed49af59de28e8a2aa26866bab3f77b9ac2be8190a4b2cb2d17ad0a4889907a4",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-24/10575688.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260224/8646bcaf-1845-4b6f-8bf9-381a2023cfb8_zsite.jpg",
+        "image_path": "images/10575688.jpg",
+        "title": "东西问丨美国大军压境，伊朗为何“还不屈服”？"
+      },
+      {
+        "story_id": "416f747f83fe1f508759d5e522b7259b7920f8e88fa88ce3b9985f2cecf48a75",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-25/10576647.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260225/f5d28bd8-011f-422f-aee8-25251f846f45_zsite.jpg",
+        "image_path": "images/10576647.jpg",
+        "title": "东西问丨特朗普失望“不能一击致命”，伊朗为何难以被征服？"
+      },
+      {
+        "story_id": "09fc5d1b9f58b06747dc905b9ba8fa5dcd38d1c7404b521c4f6ee4f0485538b5",
+        "url": "https://economictimes.indiatimes.com/news/defence/iran-would-be-outgunned-in-any-war-with-the-us-but-could-still-inflict-considerable-pain/articleshow/128816168.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128816207,width-1200,height-630,imgsize-346002,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/845482fbafd4.jpg",
+        "title": "伊朗若与美国开战火力将处劣势但仍可造成可观伤害"
+      },
+      {
+        "story_id": "5a5cfe752991ff85a97e340c734b0a62c744970d57f5d5b96eeb33c83c7676a1",
+        "url": "https://apnews.com/article/iran-us-nuclear-war-options-what-to-know-93db52cd853724dfc5f52d0185f27c18",
+        "image_url": "https://dims.apnews.com/dims4/default/099d9b4/2147483647/strip/true/crop/7413x4939+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F60%2F90%2F27892eb854ae2e409ac313f13217%2Fe6f9a23032b0441cac428dd86dc8b937",
+        "image_path": "images/dfed3e833561.jpg",
+        "title": "若美伊开战伊朗将处下风但可造成可观损失"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_002",
+    "title": "美伊冲突临近 英军战舰撤离海湾",
+    "image_path": "images/785fab8df3e2.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/SCOWHJTJ5ZCW5I7D4FZJOAK7QA.jpg?smart=true&auth=d516228e5bff1961acb4cd124b18d83c771df56e95e5bb22ccbe40beb0b610c7&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "99d8c6fbdad9907f9485d1c1094f86cbdb3d1d56d811f4d6af7f264b28582830",
+        "url": "https://www.thenationalnews.com/news/mena/2026/02/26/british-warships-exit-gulf-as-iran-conflict-looms-for-us/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/SCOWHJTJ5ZCW5I7D4FZJOAK7QA.jpg?smart=true&auth=d516228e5bff1961acb4cd124b18d83c771df56e95e5bb22ccbe40beb0b610c7&width=1200&height=630",
+        "image_path": "images/785fab8df3e2.jpg",
+        "title": "美伊冲突临近 英军战舰撤离海湾"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_003",
+    "title": "美军集结数十年来最大规模中东舰机力量",
+    "image_path": "images/9c5f4f225e15.jpg",
+    "image_url": "https://dims.apnews.com/dims4/default/e39e0da/2147483647/strip/true/crop/3345x2229+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F03%2Fbb%2Ffdfb1a4290196da65f6caa6813a8%2Fe63f70f913ad47568e4e04968f0e5a44",
+    "news": [
+      {
+        "story_id": "ac9c18e879652ce968330d6d46527b799dcd71dca30e4a2a310a3aba8362efaf",
+        "url": "https://apnews.com/article/us-military-iran-buildup-nuclear-program-5663a8b0d81c8439adfaa010c59a36f5",
+        "image_url": "https://dims.apnews.com/dims4/default/e39e0da/2147483647/strip/true/crop/3345x2229+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F03%2Fbb%2Ffdfb1a4290196da65f6caa6813a8%2Fe63f70f913ad47568e4e04968f0e5a44",
+        "image_path": "images/9c5f4f225e15.jpg",
+        "title": "美军集结数十年来最大规模中东舰机力量"
+      },
+      {
+        "story_id": "c78d165401988c5f4910b156725bad2f620e60ef630b000d6d77ae653bf04681",
+        "url": "https://economictimes.indiatimes.com/news/defence/us-military-builds-up-the-largest-force-of-warships-and-aircraft-in-west-asia-in-decades/articleshow/128820930.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128821068,width-1200,height-630,imgsize-143944,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/f2417ed8c0df.jpg",
+        "title": "美国在西亚集结数十年来最大规模舰艇与战机"
+      },
+      {
+        "story_id": "b42fee35708d01bc0706115e1814bb8b3193610ebf6be885fded27eb144611c3",
+        "url": "https://economictimes.indiatimes.com/news/international/us/is-the-us-preparing-to-strike-iran-again-latest-developments-on-iran-war-fears/articleshow/128854393.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128854823,width-1200,height-630,imgsize-48312,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f5d0a9730b17.jpg",
+        "title": "美国准备再度对伊动武？战争担忧最新进展"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_004",
+    "title": "美伊延长核谈未果，周五油价上涨2%-3%",
+    "image_path": "images/7f032fce9de8.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/B6OWUQX7BVHI7D3QIS2GUN5ZDA?smart=true&auth=f14600e103653df61844ee9abe8c09205d3fd784f6d18a9b756e4826d40199ad&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "199ddb07872460ee9c78085c2e0d8d4b091a1a2361b3d4832dfee0ebbd1972c6",
+        "url": "https://www.thenationalnews.com/business/energy/2026/02/27/oil-on-track-to-post-weekly-decline-as-us-iran-talks-progress/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/B6OWUQX7BVHI7D3QIS2GUN5ZDA?smart=true&auth=f14600e103653df61844ee9abe8c09205d3fd784f6d18a9b756e4826d40199ad&width=1200&height=630",
+        "image_path": "images/7f032fce9de8.jpg",
+        "title": "美伊会谈推进 油价仍将录得周线下跌"
+      },
+      {
+        "story_id": "8f192f64abf9cf461945c608abd29a7c5204a8c262cbc7eb4f7fe37c35eabdd9",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/oil-prices-rise-3-as-us-and-iran-extend-talks-into-next-week/articleshow/128854744.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128854744,width-1200,height-630,imgsize-73140,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/94ecb42a7463.jpg",
+        "title": "美伊延长核谈至下周 油价上涨3%"
+      },
+      {
+        "story_id": "c7b75b6827e2d9964782e4f718e3d65e8c35aba53f32c0af1bb2ee7d391c0d3c",
+        "url": "https://www.tehrantimes.com/news/524301/A-shaky-step-forward",
+        "image_url": "https://media.mehrnews.com/d/2026/02/27/4/5920411.jpg?ts=1772221092095",
+        "image_path": "images/fa97f9a94b1b.jpg",
+        "title": "美伊核谈蹒跚前行 军事对抗阴影未散"
+      },
+      {
+        "story_id": "2373c72b2cf5de1a97b1eff3c388a1eadcbcff70d3cfc22059b9743d74528b2e",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/oil-prices-rise-more-than-2-as-us-and-iran-extend-talks/articleshow/128874842.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128874842,width-1200,height-630,imgsize-50384,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/1f29b97311e5.jpg",
+        "title": "美伊延长谈判之际，油价上涨逾2%"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_005",
+    "title": "外界猜测美将发动打击 伊朗国内气氛紧张焦虑",
+    "image_path": "images/6ef7498830c7.jpg",
+    "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/4b90/live/e0f5bd40-1401-11f1-92fa-236e7dddd759.jpg",
+    "news": [
+      {
+        "story_id": "93f17e12a9356277b37644b0bdacc216b2dc709f0f55d3211ccd590d5b06013c",
+        "url": "https://www.bbc.com/news/articles/cm2reey52n9o",
+        "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/4b90/live/e0f5bd40-1401-11f1-92fa-236e7dddd759.jpg",
+        "image_path": "images/6ef7498830c7.jpg",
+        "title": "外界猜测美将发动打击 伊朗国内气氛紧张焦虑"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_006",
+    "title": "哈梅内伊身后：体制仍在运转，\"两个伊朗\"并存",
+    "image_path": "images/743c061f13e6.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128888087,width-1200,height-630,imgsize-322524,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "a31700e26d353c6765f63a984f22da3249ef9598151382976396159466ff506d",
+        "url": "https://economictimes.indiatimes.com/news/international/us/will-iranians-finally-take-over-government-and-will-iran-proxies-join-war-us-and-israel-major-attack-middle-east-tensions-president-donald-trump-iranian-public-islamic-leadership-supreme-leader-ayatollah-ali-khamenei-tehran-missiles-and-drones-military-bases-in-bahrain-kuwait-qatar/articleshow/128887794.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128888087,width-1200,height-630,imgsize-322524,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/743c061f13e6.jpg",
+        "title": "伊朗民众能否推翻政府？伊朗代理人会否参战？"
+      },
+      {
+        "story_id": "1227549ef91b2f81e8fa6cf132f8744b6c09ebc6ed530405a16472fc15227227",
+        "url": "https://www.theguardian.com/world/2026/mar/01/regime-change-iran-risks-breakdown-in-civil-order",
+        "image_url": "https://i.guim.co.uk/img/media/bfe164bf2167b1b251dd190b1d85cb8369290b8b/458_0_4396_3519/master/4396.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ec37d1767b79237336fab443d675801e",
+        "image_path": "images/8a4f4b08fe4a.jpg",
+        "title": "若不改弦更张，伊朗政权面临国内秩序崩溃风险"
+      },
+      {
+        "story_id": "04367e2e39b10bfa3a11260192a74c9918a5e4b7fd62fb62d0c9d311482832db",
+        "url": "https://economictimes.indiatimes.com/news/international/global-trends/khamenei-killed-now-the-aftermath-gulf-on-brink/articleshow/128926245.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128926313,width-1200,height-630,imgsize-61916,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/330ec28fb64e.jpg",
+        "title": "哈梅内伊身亡余波：海湾濒临危机边缘"
+      },
+      {
+        "story_id": "eccaa34719a83c2474c210b41626c4759058c8b31a84e46277a3dd2d59e94748",
+        "url": "https://economictimes.indiatimes.com/news/international/global-trends/iran-switches-to-survival-mode-after-killing-of-khamenei/articleshow/128932933.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932977,width-1200,height-630,imgsize-241146,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/fde6dff03cb4.jpg",
+        "title": "哈梅内伊身亡后伊朗转入求生模式"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_007",
+    "title": "伊朗封锁霍尔木兹海峡：航运近乎停摆，数百艘船滞留",
+    "image_path": "images/968e679a2f1b.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/NNLVTEMG3XW6Z7VBUBTNNE72AA.jpg?smart=true&auth=8e80ee9be30f5798a8a8a03ae4da596c5cb3e755d2b2d6e82932067907666c33&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "302eebcacf45cc579c81043cd25155a30d0134c07f33398e63218f581340f7a2",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578423.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578423.jpeg",
+        "title": "全球多家公司宣布暂停石油与燃料船只通过霍尔木兹海峡"
+      },
+      {
+        "story_id": "a0d6635f38bbfc01233ddf65efcd9364345f962c66338d58290c0138fd6812ff",
+        "url": "https://www.thenationalnews.com/business/2026/02/28/us-iran-war-heightens-shipping-risks-in-strait-of-hormuz/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/NNLVTEMG3XW6Z7VBUBTNNE72AA.jpg?smart=true&auth=8e80ee9be30f5798a8a8a03ae4da596c5cb3e755d2b2d6e82932067907666c33&width=1200&height=630",
+        "image_path": "images/968e679a2f1b.jpg",
+        "title": "伊朗海军要求船只避开霍尔木兹海峡"
+      },
+      {
+        "story_id": "d0eabbc1db8fe95caf0531f1d2afc33d377c60a59ddd6e0d88b04211326517f8",
+        "url": "https://gulfnews.com/world/mena/strait-of-hormuz-on-edge-oil-shipments-pause-as-conflict-deepens-1.500458861",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-02-17%2Fk0w8jmbn%2Fnewsml_afp_com_20260217T173200Z_doc_97wl4gm.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/6b58145b13f1.jpeg",
+        "title": "霍尔木兹海峡紧张：美以伊冲突下石油运输暂停"
+      },
+      {
+        "story_id": "578c2862c9a52fd6b47c575e8ac1d2aa807a6337dd87e171251182d81a0d60ce",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578936.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/0af0be95ee2c483bbf00c075b9aa8111.jpg",
+        "image_path": "images/10578936.jpg",
+        "title": "美以袭击伊朗 全球能源转型迎复杂变局"
+      },
+      {
+        "story_id": "709e011e9b17f408d953236e3f4cd964d49c62dc979d669cda386c9aecbf68da",
+        "url": "https://www.tehrantimes.com/news/524377/Strait-of-Hormuz-remains-closed-reports-suggest-three-vessels",
+        "image_url": "https://media.mehrnews.com/d/2026/03/01/4/5923342.jpg?ts=1772389544127",
+        "image_path": "images/c9fe1736f3d1.jpg",
+        "title": "霍尔木兹海峡持续关闭，三船因未遵令遭袭"
+      },
+      {
+        "story_id": "7588179f8569ff1500687b06e13c43ee9851ee2a28fef209701753d291fcf050",
+        "url": "https://www.scmp.com/economy/global-economy/article/3345008/us-iran-strikes-global-shipping-braces-shock-strait-hormuz-closure",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/03/01/c105261e-5ce7-4e70-bbb7-3190b59c6287_72adab78.jpg?itok=I2OHkEBc&v=1772343531",
+        "image_path": "images/5275cce87d8c.jpg",
+        "title": "美伊冲突令全球航运承压，霍尔木兹海峡关闭"
+      },
+      {
+        "story_id": "7bb8dd8a334692c97fb170fd06472ec9b9b99f322cfbac48d7507565a6a5fcf7",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/oil-prices-gas-majors-and-traders-suspend-shipments-via-hormuz-sources-say/articleshow/128902327.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128902334,width-1200,height-630,imgsize-314020,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/7dd827ae9f93.jpg",
+        "title": "能源巨头与贸易商暂停经霍尔木兹海峡运输"
+      },
+      {
+        "story_id": "a88f3a3ce39c6ab238847cbfad42a441a57c0e477c03feded34c69c19ee71757",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578855.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/521e266931974814a1f31ee6f73a9597.jpg",
+        "image_path": "images/10578855.jpg",
+        "title": "战火逼近“世界油阀” 全球能源安全面临大考"
+      },
+      {
+        "story_id": "aabd63775f3a9861df29554137e524de5ee15d2dadf09c11888d6f7125eca323",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578594.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578594.jpeg",
+        "title": "霍尔木兹海峡停航 油价或涨到120美元每桶，或还伴随粮食危机"
+      },
+      {
+        "story_id": "c44178321a964aced29c77be89ad5d2e00fc1cb7e75419984b799718887098c9",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578648.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/3838efd4b7bf41739818a81cefed0dee.jpg",
+        "image_path": "images/10578648.jpg",
+        "title": "切断霍尔木兹海峡，对全球经济影响几何？"
+      },
+      {
+        "story_id": "c6caadfb58de40f81ff63a44fbb49a53a08f4e57d6abbb88c30838e8a527dd59",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578715.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/db05e6dc70f64418a3f6092852423309.jpg",
+        "image_path": "images/10578715.jpg",
+        "title": "美以导弹，炸到全球人钱包"
+      },
+      {
+        "story_id": "ca94502722f190145db525566acac2a8063fc494a567ba3684b1a0748e7d2610",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578641.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/4b932c3bd2ed464b8e5277b422745273.jpg",
+        "image_path": "images/10578641.jpg",
+        "title": "美以突袭伊朗，17年前的“剧本”正在上演！"
+      },
+      {
+        "story_id": "cedbfadc28ab03e1b7701b03bf6aae481cefd141558bbd464df60210b65e4c1e",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578743.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/hd/2026/02/28/4-426/mdmedia_fa2d0b8a2762401493c8b815c2637f0c.jpg",
+        "image_path": "images/10578743.jpg",
+        "title": "美国先谈判后袭击，伊朗被骗忍无可忍反击 三大变数影响局势走向丨国际识局"
+      },
+      {
+        "story_id": "dc532e877f7373848ea425d9e5b3023fffaa06d1964e03622295d90a366ea624",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/hundreds-of-ships-drop-anchor-in-middle-east-gulf-data-shows/articleshow/128916648.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128916695,width-1200,height-630,imgsize-100854,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/3c005978681e.jpg",
+        "title": "数据：数百艘油轮停泊海湾水域等待局势明朗"
+      },
+      {
+        "story_id": "ec3a705714073b3f4a8704117a52cd384373f889c5613b5ac743f5a394e17207",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578937.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260301/5fa6040c-59b5-4cfd-936a-a2b03443f6f3_zsite.jpg",
+        "image_path": "images/10578937.jpg",
+        "title": "东西问丨战争走向何方——美以的“退路”与伊朗的“报复”"
+      },
+      {
+        "story_id": "fb0ecff4016c5107fe2efca1b56f90bd58b955de073e0a96282fb1212a0d432a",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578623.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/17247a6aa11e48acb8f744792321ac35.jpg",
+        "image_path": "images/10578623.jpg",
+        "title": "东西问丨李绍先：美以联合打击伊朗，中东局势走向何方？"
+      },
+      {
+        "story_id": "067f7952062f53574c1ff85f00490dcec65f72390102ca5b9e53c1727a77f331",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/mideast-oil-output-may-need-to-stop-if-hormuz-closed-for-25-days/articleshow/128936466.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128936448,width-1200,height-630,imgsize-176494,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/1fd73c66096c.jpg",
+        "title": "摩根大通：霍尔木兹海峡关闭25天，中东产油或停产"
+      },
+      {
+        "story_id": "2164a88a86d650b565d451013e3d09a129b47670413c4a0ec0c5cada9d1fccfc",
+        "url": "http://www.chinanews.com.cn/dxw/2026/03-02/10579220.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260302/ef0d9f91-a5e2-418c-8fb5-0ee70fddf66b_zsite.jpg",
+        "image_path": "images/10579220.jpg",
+        "title": "东西问｜霍尔木兹海峡关闭：伊朗的“核选项”还是全球经济的“窒息点”？"
+      },
+      {
+        "story_id": "26f09435a6e50c98111f3286ba18ddbe000c30ae9d5faf5547915677b39fbb3c",
+        "url": "https://www.scmp.com/week-asia/economics/article/3345098/asia-faces-oil-shock-us-iran-war-chokes-strait-hormuz",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/03/02/c4ab4ad5-5534-4ba7-a211-912a06cd1341_3460553c.jpg?itok=GiyVEDWh&v=1772431428",
+        "image_path": "images/28b9229512a7.jpg",
+        "title": "亚洲主要石油动脉几近堵塞，接下来会怎样"
+      },
+      {
+        "story_id": "369ecbd7da10abb769550973d9cb9d1bc54403ab173d19a53d4ad34db92fac17",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579598.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/02/be9b2c47d9f846a9b0712640caafc5dd.jpg",
+        "image_path": "images/10579598.jpg",
+        "title": "霍尔木兹海峡阴云密布 全球能源安全再临考验"
+      },
+      {
+        "story_id": "7023984b136412c557f34b6c617a580f4caa84398dd1cf3be11b3aa81aff12d5",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/strait-of-hormuz-must-not-be-allowed-to-shut-down-indian-american-maritime-executive/articleshow/128935054.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935064,width-1200,height-630,imgsize-211460,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/1fb83c64df33.jpg",
+        "title": "印裔美籍航运高管：绝不能让霍尔木兹海峡关闭"
+      },
+      {
+        "story_id": "949b7cce734edd9ed059205fb47bc543f544f9003c3545151f79e3052b64f88e",
+        "url": "https://apnews.com/article/strait-hormuz-iran-energy-war-5b60e82ef2fc68e2b43aa570a32404dd",
+        "image_url": "https://dims.apnews.com/dims4/default/d30d7a4/2147483647/strip/true/crop/3572x2380+0+0/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fd6%2F29%2F6c0c23bad979a08a75f4308c63b5%2F68ff8a7489b54ea39d033cf23e79ba92",
+        "image_path": "images/0f3fe4dfbbca.jpg",
+        "title": "霍尔木兹海峡：全球能源供应关键水道现状解读"
+      },
+      {
+        "story_id": "e1a828ce8109e4c806cd915c652e9bed9e3c8625d72307a1683481e9f6f71f51",
+        "url": "https://www.theguardian.com/world/2026/mar/02/iran-strait-hormuz-oil-global-prices-cost-of-living",
+        "image_url": "https://i.guim.co.uk/img/media/3f737bf16767a8af6c91e18978b9ae91b5261c07/250_0_2500_2000/master/2500.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=8fcc7fceab2728f13eba644e221a8123",
+        "image_path": "images/c778c5e4e078.jpg",
+        "title": "霍尔木兹海峡受阻或加剧全球生活成本压力"
+      },
+      {
+        "story_id": "f8af8c8b2ced2e77c72943141bb6cf5ec71346a9dd001555425cd6793a368a60",
+        "url": "https://www.aljazeera.com/news/2026/3/2/iran-says-will-attack-any-ship-trying-to-pass-through-strait-of-hormuz",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/ap_69a60d75f307c-1772490102.jpg?resize=1920%2C1440",
+        "image_path": "images/ec3bcf0f7452.jpg",
+        "title": "伊朗革命卫队称将攻击任何试图通过霍尔木兹海峡的船只"
+      },
+      {
+        "story_id": "05de9a02f77806feb4fa523fa392ca44aa90d178fc9be8b09ddad653821c2147",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10580113.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/6df4df050a4947e38e918abab5b0ce8a.jpg",
+        "image_path": "images/10580113.jpg",
+        "title": "伊朗“杀手锏”，打中美国“七寸”？| 国际识局"
+      },
+      {
+        "story_id": "b458fd11009b3a71c9896defdfbcfe7a7a1d98a7cb60d1e9b6b18e8eefde1243",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10579766.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579766.jpeg",
+        "title": "伊朗伊斯兰革命卫队：不会让一滴石油流出"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_008",
+    "title": "伊朗发起\"真实承诺4号\"行动：报复打击美军基地并首袭阿联酋",
+    "image_path": "images/4d2d1aad3c80.jpg",
+    "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/f435/live/78689930-14d0-11f1-b106-cbf633dcab7a.jpg",
+    "news": [
+      {
+        "story_id": "175d67dd2f4a821f3c97177404ac71fb5d74e83ce774b0eafd775df1e29ab804",
+        "url": "https://www.bbc.com/news/articles/cg5nm6v2p4no",
+        "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/f435/live/78689930-14d0-11f1-b106-cbf633dcab7a.jpg",
+        "image_path": "images/4d2d1aad3c80.jpg",
+        "title": "巴林遭袭引质疑：美国如何应对伊朗报复"
+      },
+      {
+        "story_id": "6d840e15f793488921aef592182839f957b4158ac562435be8d72e7cd152d6f6",
+        "url": "https://www.tehrantimes.com/news/524353/IRGC-strongly-hits-USS-MST-vessel",
+        "image_url": "https://media.mehrnews.com/d/2026/02/28/4/5921185.jpg?ts=1772300645865",
+        "image_path": "images/474d591857c7.jpg",
+        "title": "革命卫队重创美军MST舰船"
+      },
+      {
+        "story_id": "9eee65f4b3329b2fff2952e2ff5919f3d6152c543973266cbd3bd4bd81db06f6",
+        "url": "https://www.tehrantimes.com/news/524352/Iran-s-Day-1-strikes",
+        "image_url": "https://media.mehrnews.com/d/2026/02/28/4/5921176.jpg?ts=1772299176706",
+        "image_path": "images/3a7bf9ec93f1.jpg",
+        "title": "伊朗开战首日打击行动"
+      },
+      {
+        "story_id": "63b5c926d249a2f2e50e665999134418a08745c1bbbf1210fd19e55fc5929ea0",
+        "url": "https://www.tehrantimes.com/news/524357/Iran-pounds-Israel-keeps-up-attacks-on-regional-U-S-bases-overnight",
+        "image_url": "https://media.mehrnews.com/d/2026/03/01/4/5921595.jpg?ts=1772341228750",
+        "image_path": "images/b3c8b1cd146d.jpg",
+        "title": "伊朗连夜猛攻以色列并继续打击海湾美军基地"
+      },
+      {
+        "story_id": "695cfccc1dda975affcfd697c138995b05b2e9e766a7339fcc0f059a7ba2dd31",
+        "url": "https://economictimes.indiatimes.com/news/international/global-trends/iranian-missiles-strike-loud-blasts-shake-up-safe-haven-uae/articleshow/128895414.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128895403,width-1200,height-630,imgsize-61396,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/b67cf4844ec8.jpg",
+        "title": "伊朗导弹袭击阿联酋 迪拜阿布扎比连遭爆炸"
+      },
+      {
+        "story_id": "762233ab31555cde334cdcb479842904bd4fbebbdeac23f93dfe75162e253865",
+        "url": "https://economictimes.indiatimes.com/us/news/centcom-confirms-no-us-casualties-amid-us-israel-offensive-on-iran-as-state-media-confirms-death-of-ayatollah-ali-khamenei/articleshow/128903166.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128903155,width-1200,height-630,imgsize-61702,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/6eb69e14b40b.jpg",
+        "title": "美军中央司令部：对伊打击无美军伤亡，伊证实哈梅内伊身亡"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_009",
+    "title": "美以发动\"史诗之怒\"大规模空袭，哈梅内伊及数十名高层身亡",
+    "image_path": "images/484a69f28ec4.png",
+    "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/02/Interactive_Iran_US_Israel_Feb28_2026-02-1772289289.png?resize=1200%2C630",
+    "news": [
+      {
+        "story_id": "199f849f49eb3aa9e94e61d6674df04c6c1e9923899063334863d69753b501df",
+        "url": "https://www.aljazeera.com/news/2026/2/28/mapping-us-and-israeli-attacks-on-iran-and-tehrans-retaliatory-strikes",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/02/Interactive_Iran_US_Israel_Feb28_2026-02-1772289289.png?resize=1200%2C630",
+        "image_path": "images/484a69f28ec4.png",
+        "title": "美以袭击伊朗 伊朗导弹报复以色列及美军基地"
+      },
+      {
+        "story_id": "540f33f76ba5206ebf37a8861d8da5cab012519265377d9c55d5ca824fc50258",
+        "url": "https://www.theguardian.com/world/2026/feb/28/strategic-options-iran-retaliate-us-israel-analysis",
+        "image_url": "https://i.guim.co.uk/img/media/497daba91d474d76e485af8a8ffe3df5ed49c112/792_0_7920_6336/master/7920.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=39fdfed91e00e53f42b3742209e92f28",
+        "image_path": "images/91fbbdaa2eca.jpg",
+        "title": "伊朗战略选项有限，或趁尚有能力时实施报复"
+      },
+      {
+        "story_id": "647d3d82cde2f1a5c1aaa4b64f4884734dae1cc5d725f4ba6dfb2d6c58ad7127",
+        "url": "https://www.bbc.co.uk/news/articles/cx2dyz6p3weo",
+        "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/dddd/live/33c15b00-25c9-11f1-9659-a9a8987c78b0.jpg",
+        "image_path": "images/3cdc4e404361.jpg",
+        "title": "美以为何对伊朗发动打击？战争可能持续多久？"
+      },
+      {
+        "story_id": "9bf4289ca52ebe00663f6c3f2706bd983a23e3f88c856b6ae3cf3dd1f08c252c",
+        "url": "https://www.bbc.com/news/articles/c70n9wlkx3lo",
+        "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/6dd0/live/b3fefef0-14e7-11f1-b048-c9424b2cf5fd.jpg",
+        "image_path": "images/1385fe671450.jpg",
+        "title": "特朗普称伊朗最高领袖哈梅内伊在美以联合打击中身亡"
+      },
+      {
+        "story_id": "a882a7c7435dc7c4f92840db3525533a07e6d544bdfea6788fed3ebe77f66d09",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/iran-war-donald-trumps-statement-in-full/articleshow/128887337.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128887409,width-1200,height-630,imgsize-85346,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/1bbb8bc05ff2.jpg",
+        "title": "伊朗战争：特朗普声明全文"
+      },
+      {
+        "story_id": "c137c8059a42ae1dfa4dec19d08c8ab57b4c5f4a78f70fa9021e5dd3b25ffee3",
+        "url": "https://economictimes.indiatimes.com/news/international/us/us-iran-war-highlights-dubai-abu-dhabi-attacked-american-naval-forces-hit-check-latest-updates/articleshow/128893217.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128893217,width-1200,height-630,imgsize-494562,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/d66b1ae60f54.jpg",
+        "title": "美伊战争要闻：迪拜阿布扎比遭袭美海军受创"
+      },
+      {
+        "story_id": "3c4b38ee316d09032996444ebbc419d28389c9325187a6a9b8cbb91223192daf",
+        "url": "https://www.khaleejtimes.com/world/israel-claims-khamenei-killed-iran-says-no",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-02-28/1tpsotn3/2026newsmlRC21DJA6PG8U2092003365.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,2472,1648",
+        "image_path": "images/0018264679bd.jpeg",
+        "title": "以方称哈梅内伊在空袭中身亡，伊朗称其仍在指挥"
+      },
+      {
+        "story_id": "4daa153b6933c9b3c0f3daa128528ef81b319dfd5a2ccdf0e7bf814312678fd5",
+        "url": "https://economictimes.indiatimes.com/news/defence/israel-us-launched-strikes-as-irans-ayatollah-ali-khamenei-met-with-inner-circle-sources-say/articleshow/128902459.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128903179,width-1200,height-630,imgsize-69524,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/01f9c58de30f.jpg",
+        "title": "美以趁哈梅内伊与核心圈会面时发动袭击"
+      },
+      {
+        "story_id": "73ce48fc64f9467914fd42d1fea4d711348d9f2162323e173d0f1647e8e6b02b",
+        "url": "https://www.khaleejtimes.com/world/mena/iran-supreme-leader-khamenei-killed-us-israel-strikes",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/unxwdxte/2024newsmlRC20XAA0MM7M1379228168.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,2434,1623",
+        "image_path": "images/c8d97d66b5d0.jpeg",
+        "title": "伊朗官方确认最高领袖哈梅内伊在空袭中身亡"
+      },
+      {
+        "story_id": "eb299304dc68bb1542f5cb8f09208b9e77ebe830aaa45fa2f629783d72eceaef",
+        "url": "https://www.aljazeera.com/news/2026/3/1/us-israel-attacks-on-iran-day-2-khamenei-is-killed-iran-retaliates",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/AFP__20260301__99ED47T__v1__MidRes__IranIsraelUsConflict-1772347562.jpg?resize=1200%2C630",
+        "image_path": "images/67e25ea4c18b.jpg",
+        "title": "美以打击伊朗第二天：哈梅内伊身亡，伊朗实施报复"
+      },
+      {
+        "story_id": "9f9547da7d48011f994550007c84b0f1c44a60eda97c67e491c3a7c742630236",
+        "url": "https://www.cnn.com/2026/03/02/politics/iran-after-48-hours-tactical-success-strategic-uncertainty",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/ap26060314070136.jpg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/e6a0903c632d.jpg",
+        "title": "对伊开战48小时：战术成功与战略不确定性"
+      },
+      {
+        "story_id": "8836ddc4685a47ab9a4d0c0fb5424c5fe6056771c3cbd0e7270c85f029dcd214",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10580215.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/7034ed2fc29d4cf0854328e4ef607885.jpg",
+        "image_path": "images/10580215.jpg",
+        "title": "哈梅内伊遇害，专家解析“斩首”战术"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_010",
+    "title": "印度官方回应：呼吁克制，使馆提醒并筹备撤侨",
+    "image_path": "images/f22400da72db.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128888151,width-1200,height-630,imgsize-71784,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "1f4adefdf90fd5dccbce47ca268ca2fd80bc8672757f62462c609eafb3ce589b",
+        "url": "https://economictimes.indiatimes.com/news/india/iran-israel-us-war-india-reacts-urges-restraint-from-all-sides-involved/articleshow/128888052.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128888151,width-1200,height-630,imgsize-71784,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f22400da72db.jpg",
+        "title": "伊朗-以色列-美国战争：印度呼吁各方克制"
+      },
+      {
+        "story_id": "d560f33512df2afe7a13099b29f2f8aee39ea6b46cadfb2b860c800389680ccd",
+        "url": "https://economictimes.indiatimes.com/news/india/indias-nuanced-diplomacy-in-turbulent-west-asia-af-pak/articleshow/128893172.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128893286,width-1200,height-630,imgsize-50712,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/c7f47cc6b1a4.jpg",
+        "title": "印度在动荡西亚与阿巴地区的精细外交"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_011",
+    "title": "中东空域关闭：数千航班取消，疫情以来最严重航空混乱",
+    "image_path": "images/11215263d553.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/UQND64VTBNGRDCQ4PAQZAQG564?smart=true&auth=3c7ea184a29106536d05195a3abb2493ce69851721e700d65c1c0a6b47a6f8e7&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "e66deceda6cf3a391e330bba02e624f3d2c31ec181d6244fe1bd1f56f3e1b902",
+        "url": "https://www.thenationalnews.com/business/aviation/2026/02/28/airlines-suspend-flights-amid-us-israel-strikes-on-iran-and-gulf-airspace-closures/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/UQND64VTBNGRDCQ4PAQZAQG564?smart=true&auth=3c7ea184a29106536d05195a3abb2493ce69851721e700d65c1c0a6b47a6f8e7&width=1200&height=630",
+        "image_path": "images/11215263d553.jpg",
+        "title": "伊朗遭打击后海湾国家关闭空域，迪拜停飞全部航班"
+      },
+      {
+        "story_id": "5eb314398b5186afecb099fd7ab2d25faaf7324f62e308639a5f89f3a984462a",
+        "url": "https://economictimes.indiatimes.com/news/newsblogs/iran-israel-attack-live-updates-iran-us-nuclear-tensions-iran-israel-news-today-donald-trump-ayatollah-khamenei-news/liveblog/128877655.cms",
+        "image_url": "https://economictimes.indiatimes.com/thumb/msid-128877655,width-1200,height-900,resizemode-4,imglength-299174/news/newsblogs/iran-israel-attack-live-updates-iran-us-nuclear-tensions-iran-israel-news-today-donald-trump-ayatollah-khamenei-news.jpg",
+        "image_path": "images/8f6e69e87b6d.jpg",
+        "title": "美以攻伊滚动更新：印度航空取消多架欧洲航班"
+      },
+      {
+        "story_id": "219eba77286ead05e4ad7e2b40f14c43b6e3f6b9b2b39908cba04579b2e6583e",
+        "url": "https://www.theguardian.com/world/2026/mar/02/flights-cancelled-middle-east-travel-chaos-us-israeli-iran-conflictflights-cancelled-middle-east-travel-chaos-us-israeli-iran-conflict",
+        "image_url": "https://i.guim.co.uk/img/media/da2d2ab5054a56da0486ae48dc5bbad702aacdba/882_0_6885_5511/master/6885.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=2f9d9576d9576f579028b0df8fdec751",
+        "image_path": "images/dc3c5a4483b2.jpg",
+        "title": "数千航班取消，全球航空遭遇疫情以来最严重混乱"
+      },
+      {
+        "story_id": "c1d3ed9bf9537b56fbdc8ce480c2ae721d94e2fbf9bd447f77bf756af1031c27",
+        "url": "https://www.scmp.com/news/hong-kong/transport/article/3345067/cathay-pacific-halts-dubai-flights-until-thursday-amid-us-israeli-attack-iran",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/03/02/b215993a-64fe-4ad1-8803-c1979e8ae459_7940b013.jpg?itok=CcQqLo3H&v=1772431558",
+        "image_path": "images/60cbeed20020.jpg",
+        "title": "国泰航空暂停迪拜航班至周四，美以打击伊朗所致"
+      },
+      {
+        "story_id": "da6dd09efec845fa95fa1d1674d3bc78c629caf9a7bcf1efae63c8e56e6cb25e",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-gail-bel-share-price-02-march-2026/liveblog/128933492.cms",
+        "image_url": "https://economictimes.indiatimes.com/thumb/msid-128933492,width-1200,height-900,resizemode-4,imglength-2305809/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-gail-bel-share-price-02-march-2026.jpg",
+        "image_path": "images/4543cdd6af26.jpg",
+        "title": "战事冲击全球航空业 航司股价大跌航班中断"
+      },
+      {
+        "story_id": "2ee22569b7cab8491df499286e6d2fa665616b86217fc552e5ded6bbd92abdca",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10580118.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10580118.jpeg",
+        "title": "受伊朗局势影响 雅加达取消60个国际航班"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_012",
+    "title": "开盘前预测：战事或推油价跳涨至90-100美元",
+    "image_path": "images/8ba70e282351.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/JCVP4Y5BLJ2MHOCBAROKYRKNYM.jpg?auth=bacc3d1300b1e30a85a0efb8b78bea3c71325664e5db48a66c57b41b13acf5ca&smart=true&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "08331b11b4ac3e4a989c891a4917130fdcdae04ecf9dbb8ef6cd147889277ec9",
+        "url": "http://www.chinanews.com.cn/cj/2026/02-28/10578459.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10578459.jpg",
+        "title": "全球油价，在看伊朗"
+      },
+      {
+        "story_id": "281ee6ddc198f1bfca8c5db52743f41638c7de5fe4386ad354aefa328f589a15",
+        "url": "https://www.thenationalnews.com/business/energy/2026/02/28/us-iran-war-what-will-the-impact-be-on-oil/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/JCVP4Y5BLJ2MHOCBAROKYRKNYM.jpg?auth=bacc3d1300b1e30a85a0efb8b78bea3c71325664e5db48a66c57b41b13acf5ca&smart=true&width=1200&height=630",
+        "image_path": "images/8ba70e282351.jpg",
+        "title": "美伊战争对油价影响几何：分析师称或升至每桶100美元"
+      },
+      {
+        "story_id": "653dbf71b1737a488e13f121f6cfb81502a8087cc436110c35b9acab68075efb",
+        "url": "https://apnews.com/article/iran-israel-iran-strikes-oil-prices-4a4a800739e53a30ff63b5e89e84ad71",
+        "image_url": "https://dims.apnews.com/dims4/default/25d370a/2147483647/strip/true/crop/6000x3998+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F53%2F5f%2Fdb5239ddd05eb7a101307fdc3e20%2F55b28fbcc69c4429a92ede128488036b",
+        "image_path": "images/e6bb7e28b4f5.jpg",
+        "title": "美以打击引发供应不确定性，下周油价料剧烈波动"
+      },
+      {
+        "story_id": "2259efa08456c35f5f2a36e2bb2336846474c06935127f0b63dae7b9fa519b55",
+        "url": "https://gulfnews.com/business/energy/oil-set-for-sharp-jump-when-markets-reopen-after-iran-conflict-1.500459747",
+        "image_url": "https://media.assettype.com/gulfnews%2F2025-11-21%2Fk4iw7aoo%2F_1x_1.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/50e4a1238457.jpg",
+        "title": "伊朗冲突威胁霍尔木兹海峡，油价料大幅飙升"
+      },
+      {
+        "story_id": "a0d544a9652769b614723d126671fabf213c7859a2980d044525ea85b75c4739",
+        "url": "https://www.theguardian.com/business/2026/mar/01/oil-price-surge-iran-us-israel-strikes-markets",
+        "image_url": "https://i.guim.co.uk/img/media/2d7e4afffcf7fb0dc3a8676c0e3a1e8fe299c6a9/705_0_4143_3314/master/4143.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=0b471e7d8ce6195dc64f1674318ab3db",
+        "image_path": "images/40b35915ace1.jpg",
+        "title": "伊朗遭打击与霍尔木兹海峡受阻，油价预计将飙升"
+      },
+      {
+        "story_id": "be1bb8d4b1892287b2108245d80938ab45ba95d9f9d36e238d8add361a982bf9",
+        "url": "https://www.khaleejtimes.com/business/energy/oil-faces-20-spike-as-hormuz-artery-grinds-to-a-halt",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-02-28/cw5r91zn/2023newsmlRC29U4AYFESH132325647.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,3500,2333",
+        "image_path": "images/c17c995b8176.jpeg",
+        "title": "霍尔木兹海峡通行近停摆，油价或现20美元跳升"
+      },
+      {
+        "story_id": "f69a9d0750388a5ef1d7afce60c047c80b888ec3e41ecb7c16cb101fb1cad5c0",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/crude-oil-prices-to-cross-100-what-experts-predict-after-us-israel-attack-on-iran/articleshow/128910890.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128910873,width-1200,height-630,imgsize-36230,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/96ec76cf908a.jpg",
+        "title": "原油价格会否破百？专家研判美以攻伊后市"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_013",
+    "title": "卫报评论：对伊战争非法，或成危险先例",
+    "image_path": "images/fa03fe15cc81.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/4e78caac4d65b6926b274675a924b2bedc9b87bc/330_714_2865_2292/master/2865.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=d1d2bb712311d4481f3691ad293d01a3",
+    "news": [
+      {
+        "story_id": "6488f6fcbaa34528af4dc6f5f320b2a08bafff1d26d62f7f09f6b9b83f2d0b54",
+        "url": "https://www.theguardian.com/us-news/2026/feb/28/trump-unprovoked-attack-on-iran-has-no-mandate-and-no-clear-objective",
+        "image_url": "https://i.guim.co.uk/img/media/4e78caac4d65b6926b274675a924b2bedc9b87bc/330_714_2865_2292/master/2865.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=d1d2bb712311d4481f3691ad293d01a3",
+        "image_path": "images/fa03fe15cc81.jpg",
+        "title": "评论：特朗普无端攻击伊朗既无授权也无法律依据"
+      },
+      {
+        "story_id": "38015099c0914b269d32be7ff8778f6e04348da56a0588a68b1181dc6160f422",
+        "url": "https://www.theguardian.com/commentisfree/2026/mar/01/the-guardian-view-on-trumps-iranian-campaign-an-war-that-risks-becoming-the-new-normal",
+        "image_url": "https://i.guim.co.uk/img/media/e6e1e7f4fbdf40836b437b481390493ccd051300/985_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=4a2b6753ee2412ce52e214f7c76f8243",
+        "image_path": "images/b8188ae0b529.jpg",
+        "title": "《卫报》社论：特朗普的对伊之战非法，或成新常态"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_014",
+    "title": "伊朗南部女子学校遭美以空袭死亡人数升至40",
+    "image_path": "images/f86948ea595f.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128884578,width-1200,height-630,imgsize-132926,overlay-etdefence/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "0f47659b9ef7938e37b7c2467a2a8f0c932bcc1edd92bdf90657fb633e20f104",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578531.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578531.jpeg",
+        "title": "伊朗小学遭袭 死亡人数已升至70人"
+      },
+      {
+        "story_id": "1bd6954a0d8ac4ecc7a6507ae694bbefe8826099004fe2649073f1c7fcdd06f7",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578350.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578350.jpeg",
+        "title": "伊朗一学校遭以色列袭击 造成5名学生死亡"
+      },
+      {
+        "story_id": "40befb6b977940511fd979278c3632046d7a8d81f9c7e1216d288d8ca3b8cc9e",
+        "url": "https://economictimes.indiatimes.com/news/defence/iran-war-death-toll-in-strike-on-girls-school-rises-to-40-state-media-says/articleshow/128884466.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128884578,width-1200,height-630,imgsize-132926,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/f86948ea595f.jpg",
+        "title": "伊朗南部女子学校遭美以空袭死亡人数升至40"
+      },
+      {
+        "story_id": "76b7b3b9280c24b0cd60ba14fad6cadcb0ac48d22701d4a0de3a7e866dd1a521",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578539.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578539.jpeg",
+        "title": "伊朗一学校遇袭致上百人伤亡"
+      },
+      {
+        "story_id": "cd0485dd7b798ce9c69207b6a559a6b850f3903e00485e31fe21d9486b1c3f87",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578398.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578398.jpeg",
+        "title": "伊朗小学遭袭 40人死数十人伤"
+      },
+      {
+        "story_id": "cd856ed91cc2f78ef24e3f5228f11b9d91443bfeed65d572c1e4dfc3bada6a9c",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-28/10578441.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578441.jpeg",
+        "title": "伊朗小学遭袭 死亡人数已升至51人"
+      },
+      {
+        "story_id": "ed39377162f821a8317c330d90fa841cbfa517772992eedef3b2549088127b5d",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578568.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578568.jpeg",
+        "title": "伊朗一小学遭导弹袭击 已致118人死亡"
+      },
+      {
+        "story_id": "8b958c1bc099bf3740253da602e6c406d7799a2c1f04648e0e91dab29f3f422f",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579024.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579024.jpeg",
+        "title": "伊朗南部遭袭小学遇难人数升至165人"
+      },
+      {
+        "story_id": "a2a96f1fd3625b6552e5be8a7e43ea8f51c8decb3051c208564fa8cd6167f4e9",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579043.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579043.jpeg",
+        "title": "伊朗南部遭袭小学搜救工作结束 最终确认165人遇难"
+      },
+      {
+        "story_id": "209be0052ae3ea024fbc40152a147e840ba061520c3f1826b4799e6c8d2a1c9f",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10580328.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/91ab86526c4d441382c9d484df366908.jpg",
+        "image_path": "images/10580328.jpg",
+        "title": "伊朗外长公布航拍图：160余名遇难小学生集体下葬"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_015",
+    "title": "伊朗军力透视：中东最大导弹库与俄制新装备",
+    "image_path": "images/a66b64fae6e0.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/W2I6VBUIUNFJVEFICQHJJHX3BI.jpg?auth=9c7c7667a9636bd2bfbb5ad570b195e8e82877c475e92889650e89b040d1d1f0&smart=true&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "de3eaa4e593371c79675310b286a71bb56e1a4bc1c528a3a4d0df52e699642e5",
+        "url": "https://www.thenationalnews.com/news/mena/2026/02/28/us-iran-israel-missiles/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/W2I6VBUIUNFJVEFICQHJJHX3BI.jpg?auth=9c7c7667a9636bd2bfbb5ad570b195e8e82877c475e92889650e89b040d1d1f0&smart=true&width=1200&height=630",
+        "image_path": "images/a66b64fae6e0.jpg",
+        "title": "美以面临伊朗所获“改变游戏规则”导弹威胁"
+      },
+      {
+        "story_id": "fb6b6e61e61273275f9935fcb51489dfc2f7100ab79997f186a2089bf7099348",
+        "url": "https://www.aljazeera.com/news/2026/3/1/what-are-irans-weapons-as-it-fights-the-us-and-israel",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/02/2026-02-11T063136Z_1973469908_RC2IJJATTCDP_RTRMADP_3_IRAN-CRISIS-PROTEST-1770797538.jpg?resize=1920%2C1440",
+        "image_path": "images/81b6d11a43a6.jpg",
+        "title": "伊朗对抗美以动用哪些武器？"
+      },
+      {
+        "story_id": "475c5838c143dfe13687f76698d0df64f45920f5a46d08b0403ce1d8c85e4ea0",
+        "url": "https://www.aljazeera.com/news/2026/3/2/what-is-irans-military-strategy-how-it-has-changed-since-june-2025-war",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2025/11/2025-11-12T172429Z_1703850588_RC24VHA3X5R3_RTRMADP_3_IRAN-MILITARY-MISSILE-1763206748.jpg?resize=1920%2C1440",
+        "image_path": "images/006defdbeb35.jpg",
+        "title": "伊朗军事战略解析:较2025年6月战争有何变化"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_016",
+    "title": "印度能源供应：短期库存无虞，长期高度依赖海峡",
+    "image_path": "images/df761cabfd3a.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128883956,width-1200,height-630,imgsize-44942,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "e04e38206698d471af6888cdd1d80fd7f5d6b2e888dc47b97c0ba226e947ce62",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/strait-of-hormuz-on-edge-due-to-iran-israel-war-irans-leverage-is-a-cautious-tale-for-india/articleshow/128883733.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128883956,width-1200,height-630,imgsize-44942,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/df761cabfd3a.jpg",
+        "title": "伊朗以色列战争下霍尔木兹海峡告急？伊朗筹码警示印度"
+      },
+      {
+        "story_id": "52ce2c3a9e1d3f624460ac24148d4fcfd8147d32c9f92ed68f225d3d368aafe2",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/iran-crisis-no-immediate-oil-disruption-for-india-russia-pivot-possible-if-conflict-drags-on/articleshow/128910064.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128910083,width-1200,height-630,imgsize-62750,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/9d7f35ed9aeb.jpg",
+        "title": "伊朗危机：印度石油供应短期无虞，冲突持久或转购俄罗斯"
+      },
+      {
+        "story_id": "79f47d7e733f996f68ab83ba518901fa65e0798715ed8d964edabb18f82208fa",
+        "url": "https://economictimes.indiatimes.com/news/economy/indicators/iran-crisis-no-immediate-oil-disruption-for-india-price-volatility-macro-impact-seen/articleshow/128915711.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128915766,width-1200,height-630,imgsize-99902,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/22ceb979b08b.jpg",
+        "title": "伊朗关闭霍尔木兹海峡 印度短期石油供应暂不受影响"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_017",
+    "title": "图解：霍尔木兹海峡为何关乎全球能源命脉",
+    "image_path": "images/c80f28256d7f.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128883583,width-1200,height-630,imgsize-53254,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "eed64fc7ea7fdfce54bb0415f249b8aa2d9126e538c8d419d698095654f7ac00",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/iran-war-what-is-the-strait-of-hormuz-and-why-is-it-so-important-for-world-trade/articleshow/128883464.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128883583,width-1200,height-630,imgsize-53254,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/c80f28256d7f.jpg",
+        "title": "什么是霍尔木兹海峡，为何对全球贸易至关重要？"
+      },
+      {
+        "story_id": "5bd808d5b292a2aac81a2facdb065170cc0f74610e98d9f9ae8a5f4140e625fd",
+        "url": "https://www.aljazeera.com/news/2026/3/1/how-us-israel-attacks-on-iran-threaten-the-strait-of-hormuz-oil-markets",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/02/000_97WK6YJ-1771759054.jpg?resize=1200%2C675",
+        "image_path": "images/86203d702c30.jpg",
+        "title": "什么是霍尔木兹海峡？关闭将如何影响油价？"
+      },
+      {
+        "story_id": "942e7511bdb9fb8f79d66f9ecc410b0f4823e693733ae6dadfbcf2014ad101cf",
+        "url": "https://www.theguardian.com/business/2026/mar/01/us-israel-strikes-iran-oil-price",
+        "image_url": "https://i.guim.co.uk/img/media/230e585ad328995f1666d12234beb83eebf356d2/148_0_2500_2000/master/2500.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=15811637879f053b46ee2b981a29b3ff",
+        "image_path": "images/5962acf4e20e.jpg",
+        "title": "什么是霍尔木兹海峡？为何对石油供应至关重要"
+      },
+      {
+        "story_id": "c28da16ecaab80803c5b23978cd442c44af7cc5521920443d9f62d09111f659b",
+        "url": "https://economictimes.indiatimes.com/news/international/us/what-is-strait-of-hormuz-and-will-iran-close-it-now-key-global-oil-trade-route-explained-after-us-israeli-war-on-iran-middle-east-narrow-sea-route-between-iran-and-oman-liquefied-natural-gas-shipments-oil-prices-fuel-costs-global-markets/articleshow/128917629.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128917828,width-1200,height-630,imgsize-217592,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/ebe841feb975.jpg",
+        "title": "什么是霍尔木兹海峡 伊朗是否会将其关闭"
+      },
+      {
+        "story_id": "5cd70384e8ee934f0c5493a42d5145c34afe8054a605495433527175b4757715",
+        "url": "https://www.khaleejtimes.com/business/explainer-what-happens-if-iran-closes-the-strait-of-hormuz",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-02/efziwgym/2023newsmlRC29U4A8H31Z727688294.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,3500,2333",
+        "image_path": "images/122c6093be69.jpeg",
+        "title": "图解：若伊朗关闭霍尔木兹海峡会怎样"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_018",
+    "title": "伊朗导弹落入叙利亚建筑致4人死亡",
+    "image_path": "images/05b16fb47c92.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128886206,width-1200,height-630,imgsize-70120,overlay-etdefence/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "e9a3a8d367bbb35f32fa88e7360e8ef4b07605a941e56aa9d88c0576e43c1a53",
+        "url": "https://economictimes.indiatimes.com/news/defence/four-people-killed-in-syria-after-an-iranian-missile-falls-on-building-state-media-reports/articleshow/128886157.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128886206,width-1200,height-630,imgsize-70120,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/05b16fb47c92.jpg",
+        "title": "伊朗导弹落入叙利亚建筑致4人死亡"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_019",
+    "title": "罗生门：伊朗宣称导弹击中林肯号航母，美方坚决否认",
+    "image_path": "images/6026d9562fd7.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128918584,width-1200,height-630,imgsize-155506,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "138340c4ff0eb04fd4cf813f9aaf06d9c082812560428e43093fca9759b0aeb3",
+        "url": "https://economictimes.indiatimes.com/news/international/us/has-iran-attacked-uss-abraham-lincoln-with-ballistic-missiles-and-what-is-operation-true-promise-4-heres-what-is-uss-abraham-lincoln-and-its-capabilities-islamic-revolutionary-guard-corps-irgc/articleshow/128918483.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128918584,width-1200,height-630,imgsize-155506,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/6026d9562fd7.jpg",
+        "title": "伊朗革命卫队宣称导弹袭击美航母林肯号 美方否认"
+      },
+      {
+        "story_id": "37516b4e920a670b40d92563630da7dbb67d4dd8f4cfb3aee16f2adb42cb8ceb",
+        "url": "https://economictimes.indiatimes.com/news/international/us/us-sinks-iranian-warship-and-claims-tehran-missiles-did-not-even-touch-uss-abraham-lincoln-us-central-command-statement-and-uss-abraham-lincoln-current-status-explained-jamaran-class-corvette-at-a-chah-bahar-pier-irans-islamic-revolutionary-guard-corps/articleshow/128920451.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128920546,width-1200,height-630,imgsize-155506,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/c50aa86d3cdd.jpg",
+        "title": "美军在阿曼湾击沉伊朗护卫舰并否认航母遭袭"
+      },
+      {
+        "story_id": "ade757f437ac0f8c023e640d3c612e779de03388fc2861e92a1e006098eb2d73",
+        "url": "https://www.tehrantimes.com/news/524375/Iran-declares-missile-strikes-on-US-aircraft-carrier",
+        "image_url": "https://media.mehrnews.com/d/2026/03/01/4/5923339.jpg?ts=1772389237825",
+        "image_path": "images/9ee75b647597.jpg",
+        "title": "伊朗宣布导弹袭击美航母亚伯拉罕·林肯号"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_020",
+    "title": "另类声音：油价涨势或温和短暂，抛售或现买点",
+    "image_path": "images/6d68d814d765.jpg",
+    "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-160252,resizemode-75,msid-128922927/opinion/et-editorial/should-be-a-short-sputter-in-pipelines.jpg",
+    "news": [
+      {
+        "story_id": "1e88e27da2ea0f74560a2d71fd30a610558e032afa548681eb5d723fc066b929",
+        "url": "https://economictimes.indiatimes.com/opinion/et-editorial/should-be-a-short-sputter-in-pipelines/articleshow/128922927.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-160252,resizemode-75,msid-128922927/opinion/et-editorial/should-be-a-short-sputter-in-pipelines.jpg",
+        "image_path": "images/6d68d814d765.jpg",
+        "title": "分析：美以打击伊朗或仅致能源市场短暂波动"
+      },
+      {
+        "story_id": "16d8b20cd1e5a72c0bc3d5db8ee5ac117a280750b6ac9d62785b2c26c6bb809c",
+        "url": "https://economictimes.indiatimes.com/markets/expert-view/oil-markets-on-edge-crude-spike-may-be-shorter-lived-than-feared-alastair-newton/articleshow/128936210.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128936197,width-1200,height-630,imgsize-34290,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/2434a9a59a43.jpg",
+        "title": "分析师：原油涨势或较短暂 霍尔木兹海峡并未封闭"
+      },
+      {
+        "story_id": "38e8f7624330bf1c3744724805280ee10153df9dcf0c023309031cd803121cb9",
+        "url": "https://economictimes.indiatimes.com/markets/expert-view/defence-stocks-are-the-only-clear-buy-right-now-andrew-freris/articleshow/128936970.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128936950,width-1200,height-630,imgsize-28270,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/ba6939761897.jpg",
+        "title": "经济学家弗里里斯：当前唯一明确买点是国防股"
+      },
+      {
+        "story_id": "f49900f227f533e327ef3fecdc7436b6a3e84e379c38ea19c0b4491bdb5107af",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/jefferies-calls-israel-iran-conflict-a-buying-opportunity-warns-hormuz-crude-shock-risks-for-india/articleshow/128939979.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128939964,width-1200,height-630,imgsize-552151,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/6815b93aa417.jpg",
+        "title": "Jefferies称冲突或现买点 警示霍尔木兹与油价风险"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_021",
+    "title": "OPEC+八国宣布4月增产20.6万桶/日",
+    "image_path": "images/3b74c6177734.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128917247,width-1200,height-630,imgsize-12750,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "1bea133121a2dfdca3ba1958fa72d1ca4738f2da9018fc94b2b639d132bc5c8a",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/opec-hikes-oil-production-by-more-than-expected-following-outbreak-of-iran-war/articleshow/128917228.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128917247,width-1200,height-630,imgsize-12750,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/3b74c6177734.jpg",
+        "title": "伊朗开战后OPEC+超预期增产每日20.6万桶"
+      },
+      {
+        "story_id": "cfd266c24fa506483da0ec4e886451e0ad2ad099c1a9d717d71fb3e9094145e4",
+        "url": "https://economictimes.indiatimes.com/news/international/business/opec-debates-oil-output-boost-as-us-war-on-iran-disrupts-shipments/articleshow/128911211.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128911221,width-1200,height-630,imgsize-97164,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/008257a29af7.jpg",
+        "title": "OPEC+酝酿大幅增产应对美以攻伊致海湾运输中断"
+      },
+      {
+        "story_id": "ece5b6bb79bc8bcf9b7650aec933ab6a6432237b4b444f491ef26ef2b0e8f43d",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/01/opec-agrees-206000-bpd-increase-as-iran-conflict-tests-supply-routes/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/GUWQJUQS5MD25XQBI67652KIHI.jpg?smart=true&auth=0ded4d45d55e7fec8a96941d1f13bc4f33810582e1a43792fe1cfaad2f7a4ead&width=1200&height=630",
+        "image_path": "images/d7bff676b773.jpg",
+        "title": "欧佩克+同意增产20.6万桶/日，伊朗冲突考验供应路线"
+      },
+      {
+        "story_id": "6c44e0619605a541801ce29b171738f07b25ca3112f414d445f41d0b84a2ad71",
+        "url": "https://gulfnews.com/business/energy/opec-boosts-oil-production-after-attacks-on-iran-and-throughout-region-1.500460081",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-03-01%2Fqta996tx%2Fpreview.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/c86e7d6352bb.jpg",
+        "title": "OPEC+八国拟增产原油应对供应中断"
+      },
+      {
+        "story_id": "c68545c007d7a9b0365cebecd67b09c8edc254df01257eb516e6745e4423b94f",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/opec-boosts-oil-production-after-attacks-on-iran-and-throughout-region/articleshow/128933260.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128933272,width-1200,height-630,imgsize-200206,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/8629006f6077.jpg",
+        "title": "美以打击伊朗后 OPEC+决定4月增产原油"
+      },
+      {
+        "story_id": "da05824d0f083688f94c0316c583a2bbca65d0247080f93f535fbab1e85f2f67",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10580470.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/f5167e82a1ec485290874dcf782dd210.jpg",
+        "image_path": "images/10580470.jpg",
+        "title": "欧佩克增产遇航运梗阻 国际原油运力危机浮现"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_022",
+    "title": "特朗普动武决策内幕：从核谈不满到空军一号上下令",
+    "image_path": "images/333e4bf58c04.jpg",
+    "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-114806,resizemode-75,msid-128923714/opinion/et-commentary/contradictions-in-trumps-war-on-iran-are-glaring-and-unlikely-to-end-the-way-he-thinks-it-will.jpg",
+    "news": [
+      {
+        "story_id": "46bc905f94fb8ccd29536d2dc6b78c6cf9d6d9af6b4fe66b8cffd5dca49699ae",
+        "url": "https://economictimes.indiatimes.com/opinion/et-commentary/contradictions-in-trumps-war-on-iran-are-glaring-and-unlikely-to-end-the-way-he-thinks-it-will/articleshow/128923714.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-114806,resizemode-75,msid-128923714/opinion/et-commentary/contradictions-in-trumps-war-on-iran-are-glaring-and-unlikely-to-end-the-way-he-thinks-it-will.jpg",
+        "image_path": "images/333e4bf58c04.jpg",
+        "title": "评论：特朗普对伊战争矛盾重重 结局或难如预期"
+      },
+      {
+        "story_id": "d70093c1716af090c6274e1381f999b1b9d9a8c4b7eea2efec44e08bc1257c2e",
+        "url": "https://economictimes.indiatimes.com/news/international/global-trends/ayatollah-ali-khamenei-dead-trump-was-once-wary-of-ordering-regime-change-in-iran-netanyahu-middle-east-war/articleshow/128902394.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128902420,width-1200,height-630,imgsize-81452,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f9cad7ec0df3.jpg",
+        "title": "分析：特朗普对伊从谨慎到下令打击的立场转变"
+      },
+      {
+        "story_id": "24a8a5e139848d630b7df0430f2d2b8acefcf16b517d7919691b4da50039a9da",
+        "url": "https://apnews.com/article/iran-united-states-trump-strikes-6c602da7d44cb8c34fa1a9f85f352e4a",
+        "image_url": "https://dims.apnews.com/dims4/default/60f36a7/2147483647/strip/true/crop/7068x4710+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Ffb%2Fb2%2Ff6c1d54377ea048c426fd14b1a0e%2F0a8872de04c3477cbb1112bf1b929399",
+        "image_path": "images/33a14bba1fc3.jpg",
+        "title": "从核谈判不满到空军一号:特朗普下令打击伊朗内幕"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_023",
+    "title": "伊朗无人机袭击阿曼杜格姆港，海湾国家强烈谴责",
+    "image_path": "images/c97d133f93f3.png",
+    "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/o07jmpsl/OMAN.-PORT-.png?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=206,0,1113,742",
+    "news": [
+      {
+        "story_id": "27987c44c95965674f6cae8bf182b886f750b0e04b77094c8a56459a8be07ad8",
+        "url": "https://www.khaleejtimes.com/world/gulf/gcc-condemns-iranian-attack-duqm-port-oil-tanker-oman",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/o07jmpsl/OMAN.-PORT-.png?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=206,0,1113,742",
+        "image_path": "images/c97d133f93f3.png",
+        "title": "海合会强烈谴责伊朗袭击阿曼杜格姆港及油轮"
+      },
+      {
+        "story_id": "36db165b9e7169a3285c357954459aae4674c1e6367b2e33e834c7910da62b9a",
+        "url": "https://www.khaleejtimes.com/world/gulf/qatar-strong-condemnation-iranian-attacks-duqm-port-oman",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/7wuvv1cv/IMAN-PORT-STRUCK-IRAN.png?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=230,0,1113,742",
+        "image_path": "images/630d3fe9a943.png",
+        "title": "卡塔尔谴责伊朗袭击阿曼杜格姆港"
+      },
+      {
+        "story_id": "696638da8fdd8e36d6602e27fc4148ca6af2394e27f0070e0cfe5d6bb21cf7a1",
+        "url": "https://gulfnews.com/world/gulf/oman-port-and-tanker-hit-as-iran-strikes-gulf-states-1.500459743",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-03-01%2Fz40y1ksn%2FANI_20260301040541.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/6978a4ae9174.jpg",
+        "title": "伊朗袭击阿曼港口与油轮，海湾紧张局势升级"
+      },
+      {
+        "story_id": "d36f669661944adf4e54174160ddef98b6b6b29f76416a61c32e6d2ff5fa75f5",
+        "url": "https://www.khaleejtimes.com/world/gulf/one-injured-drones-target-oman-duqm-port",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2025-05-19/uvtwk8bt/Port-of-Duqm.png?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=56,0,771,514",
+        "image_path": "images/a0f1d6c1957d.png",
+        "title": "两架无人机袭击阿曼杜格姆港致一人受伤"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_024",
+    "title": "3月2日全球市场震荡：股市下挫后回稳，美元金价走强",
+    "image_path": "images/1035c3c4ca3b.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/2FRBOB27IFE4JKFIZFCMRXBNWU?smart=true&auth=bb61694ec80701de674df112968b545d301c233fe3dff8da81bd6e3b82e10551&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "6788dc32d058d15b9adefd5a0e401267d93901335db90ccfea8a7ac2994eba59",
+        "url": "https://www.thenationalnews.com/business/markets/2026/03/01/gulf-markets-open-in-volatile-trade-as-iran-conflict-jolts-region/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/2FRBOB27IFE4JKFIZFCMRXBNWU?smart=true&auth=bb61694ec80701de674df112968b545d301c233fe3dff8da81bd6e3b82e10551&width=1200&height=630",
+        "image_path": "images/1035c3c4ca3b.jpg",
+        "title": "伊朗冲突令海湾股市剧烈震荡 科威特宣布暂停交易"
+      },
+      {
+        "story_id": "7144016d3297cd01ecba314ea77a834bab962fad6a4087bbe3aa7520f331c430",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578859.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/93a7e5aad917456694f8df3db953e316.jpg",
+        "image_path": "images/10578859.jpg",
+        "title": "美以袭击伊朗，全球股市将如何走？"
+      },
+      {
+        "story_id": "332b26317a49c418027ceb532812661c459671b135d5084cc63347a86e7ad933",
+        "url": "https://economictimes.indiatimes.com/news/international/us/why-sp-500-crashing-amid-us-iran-war-and-middle-east-chaos-sp-500-down-0-65-while-oil-gold-bitcoin-and-safe-haven-assets-are-rallying-as-markets-reprice-risk/articleshow/128949749.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128950101,width-1200,height-630,imgsize-58144,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/a3d0863ee147.jpg",
+        "title": "美以空袭伊朗推油价涨逾6% 标普500等美股下挫"
+      },
+      {
+        "story_id": "5261a3bee08767c4488f3eec41428c8d2ce12fbd326a831a0e4e352086ad9bda",
+        "url": "https://economictimes.indiatimes.com/markets/expert-view/treasury-bonds-dollar-remain-reliable-safe-havens-in-crisis-peter-cardillo/articleshow/128937781.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128937758,width-1200,height-630,imgsize-28638,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/4a1c74e1cb4e.jpg",
+        "title": "专家：美伊冲突下美债与美元仍是可靠避险资产"
+      },
+      {
+        "story_id": "5bf482d358f838ec5b3cb0e19f320d12f166c131c40715ff4cfcf32ffca393f9",
+        "url": "https://economictimes.indiatimes.com/markets/forex/dollar-gains-euro-sags-as-iran-war-lifts-energy-prices/articleshow/128933217.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128933230,width-1200,height-630,imgsize-348204,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/164dd64de2b8.jpg",
+        "title": "伊朗战争推升能源价格 美元走高欧元走软"
+      },
+      {
+        "story_id": "657694866ee955d8c147ac3dc7eb29272ede71daeaefdeb381ab2182fa678556",
+        "url": "https://economictimes.indiatimes.com/news/international/us/why-russian-oil-stocks-are-rising-today-rosneft-lukoil-gazprom-neft-surge-as-brent-crude-jumps-is-higher-crude-price-and-supply-fears-now-inevitable/articleshow/128947055.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128947108,width-1200,height-630,imgsize-45058,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/e0f8b5b1cc51.jpg",
+        "title": "俄油股缘何大涨？布伦特跳涨下俄油巨头集体走强"
+      },
+      {
+        "story_id": "661f834cb3476a6ba4736815e714e43a2b257cb1c8d8f4638775477c189fc5c4",
+        "url": "https://economictimes.indiatimes.com/news/international/us/us-stock-market-big-crash-today-why-dow-sp-500-nasdaq-in-deep-red-today-oil-gas-and-gold-prices-surge-here-are-the-defence-and-energy-stocks-gaining-big/articleshow/128949438.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128949491,width-1200,height-630,imgsize-102436,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/feef45c15724.jpg",
+        "title": "美股道指、标普与纳指今日缘何大跌"
+      },
+      {
+        "story_id": "67f3d6a5a924abcd552c32a29acc9efa85d5e570037da31a78ee047b88181db6",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/analysis-fresh-middle-east-curve-ball-raises-risks-for-weary-world-markets/articleshow/128945043.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128945043,width-1200,height-630,imgsize-62738,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/5102b93ee6f6.jpg",
+        "title": "中东冲突再添变数，疲弱全球市场风险上升"
+      },
+      {
+        "story_id": "6f583d12b13bcba918ff940a501bafd63c685a007c990bc89bafabcd010db3a1",
+        "url": "https://economictimes.indiatimes.com/news/international/us/middle-east-conflict-shakes-markets-airline-stocks-fall-while-oil-and-defense-shares-surge/articleshow/128951694.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128951694,width-1200,height-630,imgsize-71994,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/97b3dc2d23a7.jpg",
+        "title": "中东冲突震动市场：航空股下挫、油气与国防股大涨"
+      },
+      {
+        "story_id": "7af401144c334be042a36fa52929354d6c8210190fbd68904da61b5f39da59c2",
+        "url": "https://apnews.com/article/stocks-markets-oil-gold-iran-trump-25fd9bfa1b20549a6cbbdee61b2ea05f",
+        "image_url": "https://dims.apnews.com/dims4/default/1c2473d/2147483647/strip/true/crop/6000x3998+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Ffd%2F30%2F2fd9ff3d8709d96f50d11edde4a1%2F5fb2db9f664b4d6091badd7c150bcd25",
+        "image_path": "images/ac989df8297a.jpg",
+        "title": "美伊开战引发油市大涨 美股先跌后涨"
+      },
+      {
+        "story_id": "7d874417711ea1127bdaac0a3d7adc8be3e2d5c851983dd6255c338a6a2c7db5",
+        "url": "https://www.thenationalnews.com/business/markets/2026/03/02/us-markets-turn-positive-in-major-comeback-amid-iran-conflict-fears/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/4OGYMZR2B4MS4U3OSYG5CXK6SY.jpg?smart=true&auth=36eeef1c84f7946826b26d3e5248620e158c92d8f7687f2e91842b0d00d6b594&width=1200&height=630",
+        "image_path": "images/7aa7b7aa2763.jpg",
+        "title": "伊朗冲突忧虑下美国股市大幅回升转涨"
+      },
+      {
+        "story_id": "95b80ffeb146b63d93a93d731cfa68928e43acded4fa8d301c60ad4499ff0dca",
+        "url": "https://gulfnews.com/business/markets/oil-jumps-gold-rallies-as-hormuz-risk-shocks-markets-and-puts-inflation-back-in-play-1.500460738",
+        "image_url": "https://media.assettype.com/gulfnews%2Fimport%2F2022%2F09%2F22%2FUS-stock-markets-rate-hike_183659b1dd1_large.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/1295fe8f181d.jpg",
+        "title": "美以伊冲突下油价金价齐涨引发通胀担忧"
+      },
+      {
+        "story_id": "c755c666d20b07bcc881b9d277bf99afab51f1737264822d807f1fa070d47c1a",
+        "url": "https://www.theguardian.com/business/2026/mar/02/us-markets-war-iran",
+        "image_url": "https://i.guim.co.uk/img/media/57676df9936ad7d74cc28cbdcd4ca5af040043ba/469_0_4255_3405/master/4255.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=aa2e97e113403cb03aeceb8c2e7e9ef8",
+        "image_path": "images/c5cd8363081b.jpg",
+        "title": "美股先跌后稳，投资者紧盯伊朗战争"
+      },
+      {
+        "story_id": "d2359dbdffc43df8410d5adee40c66d86a8ab8000cd85eb4e39f810d1469e14a",
+        "url": "https://www.scmp.com/business/china-business/article/3345062/hong-kong-stocks-fall-alongside-asian-equities-gold-oil-jump-iran-war",
+        "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/03/02/d2189b17-4eb8-4bef-8194-0cb7f0afc315_be1866ce.jpg?itok=Dotf8x8H&v=1772416553",
+        "image_path": "images/56be540faf5d.jpg",
+        "title": "香港股市随亚洲股市下挫，伊朗战争推高金价油价"
+      },
+      {
+        "story_id": "d8e9093855a760241f32f7ae9a85c210ced03852b8e4d3aeecab766044e29466",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-middle-east-shockwave-markets-brace-for-oil-inflation-and-regime-risk/articleshow/128935913.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935953,width-1200,height-630,imgsize-39678,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/1c329c4bd45b.jpg",
+        "title": "中东冲击波：市场应对油价、通胀与政权风险"
+      },
+      {
+        "story_id": "e071f0b62e3dece59551a3bb4105e6174868d739af4160964d528532383e94a1",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-oil-prices-surge-stocks-skid-in-flight-from-risk/articleshow/128932190.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932218,width-1200,height-630,imgsize-50120,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/ea34278c004a.jpg",
+        "title": "全球市场：油价飙升，股市避险走低"
+      },
+      {
+        "story_id": "e5e9bacc5a9195343bb28b2aea34c2addeb713cc1a78e29d626b461e2441b2b1",
+        "url": "https://economictimes.indiatimes.com/news/international/us/us-treasuries-slide-as-middle-east-conflict-sparks-oil-price-surge-are-inflation-fears-reducing-hopes-for-fed-rate-cuts/articleshow/128950894.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128951002,width-1200,height-630,imgsize-733458,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/a55147ac6258.jpg",
+        "title": "中东冲突引爆油价致美债下挫，通胀担忧削弱降息预期"
+      },
+      {
+        "story_id": "0526dbf06d4c7fd49731c3bef4b70f39ff4c18d3822c6575bd43bfcb4abef3e5",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10580041.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/240b319c68714434adf820052d64f915.jpg",
+        "image_path": "images/10580041.jpg",
+        "title": "受中东局势影响日韩股市暴跌"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_025",
+    "title": "美军对伊武器盘点：B-2、战斧与LUCAS自杀无人机首战",
+    "image_path": "images/3a629dbc888d.jpeg",
+    "image_url": "https://media.assettype.com/gulfnews%2F2026-02-27%2Fxgepipzn%2Flucas.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+    "news": [
+      {
+        "story_id": "7621b882541dad4c459ddbd41e18366579872c626dd977b9f80c5a9b783359ab",
+        "url": "https://gulfnews.com/world/mena/us-military-uses-kamikaze-drones-against-iran-improved-clones-of-shahed-136-1.500459182",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-02-27%2Fxgepipzn%2Flucas.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/3a629dbc888d.jpeg",
+        "title": "美军用仿伊朗沙赫德-136的“神风”无人机打击伊朗"
+      },
+      {
+        "story_id": "33707961c066b6897b28f66170c406ca79974481145e966318e59afb34e7ddb8",
+        "url": "https://www.cnn.com/2026/03/02/middleeast/us-weapons-iran-attack-intl-hnk-ml",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/260228-d-d0477-1004.jpeg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/d56da894d87e.jpeg",
+        "title": "美国对伊动武所动用高技术武器装备盘点"
+      },
+      {
+        "story_id": "df463449605c5eeac4ab05d0545ada06102e79db0d7ef2840de0e7238f4b7836",
+        "url": "https://gulfnews.com/world/mena/operation-epic-fury-from-b-2s-to-himars-here-s-how-us-is-unleashing-full-war-arsenal-on-iran-1.500460573",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-02-28%2Fr6zmszxb%2Fnewsml_afp_com_20260228T225028Z_doc_99dx4x8.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/9b6ec561754b.jpeg",
+        "title": "美国发动史诗狂怒行动，B-2轰炸机与HIMARS全面压阵"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_026",
+    "title": "驻科威特美军承包商抱怨掩体简陋与减薪：“我们被视为可消耗品”",
+    "image_path": "images/8fe0348cdfd4.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/2f1eaf6f0ef95925e478488eb228a227a290d5b3/126_0_2880_2304/master/2880.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=89a50196e74607c0e7199195b787aaa9",
+    "news": [
+      {
+        "story_id": "3aaa745df6ded597e6b14f919b5b6f141810fc56f14f5d8717ea3fdb576c45fb",
+        "url": "https://www.theguardian.com/us-news/2026/mar/01/us-contractors-stranded-kuwait",
+        "image_url": "https://i.guim.co.uk/img/media/2f1eaf6f0ef95925e478488eb228a227a290d5b3/126_0_2880_2304/master/2880.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=89a50196e74607c0e7199195b787aaa9",
+        "image_path": "images/8fe0348cdfd4.jpg",
+        "title": "驻科威特美军承包商抱怨掩体简陋与减薪：“我们被视为可消耗品”"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_027",
+    "title": "印度出口贸易受冲击：运费保险大涨，大米电子纺织品承压",
+    "image_path": "images/ae617dfbb096.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128895351,width-1200,height-630,imgsize-21156,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "61c45b65da5dadcb3edaf02c6ab31ff2192fb5c402b525bfe8642e10d137e0dc",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/iran-israel-us-war-conflict-impact-on-maritime-traffic-could-hurt-india-exports/articleshow/128895266.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128895351,width-1200,height-630,imgsize-21156,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/ae617dfbb096.jpg",
+        "title": "美以打击伊朗致海运受阻 印度对非西亚出口面临冲击"
+      },
+      {
+        "story_id": "e477b23974863d65d0d45947f474037f976c2468267b7948a8b434959652f202",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/rising-tensions-in-middle-east-may-impact-trade-push-up-freight-insurance-costs/articleshow/128917267.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128917298,width-1200,height-630,imgsize-314020,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/d9ee58ae7a82.jpg",
+        "title": "中东局势紧张或推高国际运费保险成本并冲击印度贸易"
+      },
+      {
+        "story_id": "3b93e5888e95480c179ed2754126870c4e35253333f41410b1eb2a6adb82357c",
+        "url": "https://economictimes.indiatimes.com/small-biz/trade/exports/insights/freight-fuel-and-fear-as-missiles-fly-in-west-asia-these-indian-sectors-take-the-hit/articleshow/128935755.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935888,width-1200,height-630,imgsize-64148,overlay-etrise/articleshow.jpg",
+        "image_path": "images/37ba7b4b094d.jpg",
+        "title": "货运、燃料与恐慌：海湾冲突冲击印度出口行业"
+      },
+      {
+        "story_id": "42a3450b8916413a9977c621b3a839aaa02a30a265cd59b36dc5e3972502e57e",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/iran-israel-us-war-ships-asked-to-bypass-west-asia-ports/articleshow/128926510.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128926510,width-1200,height-630,imgsize-103450,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f08016c9955c.jpg",
+        "title": "伊朗以色列战争：印度石油、大米与纺织品的代价"
+      },
+      {
+        "story_id": "4a0a28c5b7ddf208ba7c150612ed42f076890c387d6202f69fddff5b2f26f349",
+        "url": "https://economictimes.indiatimes.com/tech/technology/iran-conflict-electronics-exports-of-4-5-billion-at-risk/articleshow/128924247.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-70248,resizemode-75,msid-128924247/tech/technology/iran-israel-war-electronics-exports-of-4-5-billion-at-risk.jpg",
+        "image_path": "images/c568b67a24e0.jpg",
+        "title": "伊朗冲突：印度45亿美元电子产品出口面临风险"
+      },
+      {
+        "story_id": "6ee47eec0509c3f66687ec7951311b6a8c90bd001136a9589f01df2c317d84be",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/west-asia-conflict-sparks-oil-price-fears-india-inc-flags-hit-to-demand-and-remittances/articleshow/128925674.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128925774,width-1200,height-630,imgsize-77624,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/2c2c64ed40fd.jpg",
+        "title": "西亚冲突引发油价担忧，印度企业警示需求与侨汇受冲击"
+      },
+      {
+        "story_id": "9143fcf883ac59a77d65b8876ed0abcd148fd1e6451ae2684425cc18fed93b0f",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/oil-trade-risks-for-india-amid-iran-israel-war/articleshow/128926524.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128926543,width-1200,height-630,imgsize-176424,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/77ebbd46495e.jpg",
+        "title": "伊朗以色列战争推升印度石油与贸易风险"
+      },
+      {
+        "story_id": "9a4d59cf7bf5c3a83e4d8483d2f3daf5edce5696f7a251edaf4584397166eb2e",
+        "url": "https://economictimes.indiatimes.com/tech/technology/iran-israel-war-electronics-exports-of-4-5-billion-at-risk/articleshow/128924247.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-70248,resizemode-75,msid-128924247/tech/technology/iran-israel-war-electronics-exports-of-4-5-billion-at-risk.jpg",
+        "image_path": "images/f8f854cff0fb.jpg",
+        "title": "伊以冲突：印度45亿美元电子产品出口风险"
+      },
+      {
+        "story_id": "ae0288c436f267658eed9d2450411928b0b83e23c20ea67a80219819811abc53",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/west-asia-conflict-may-spike-dal-prices-rice-exports-to-iran-at-risk/articleshow/128925287.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128925361,width-1200,height-630,imgsize-10058,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/cb32d423808a.jpg",
+        "title": "西亚冲突或推高印度豆类价格，对伊大米出口承压"
+      },
+      {
+        "story_id": "b1182125a064b132c7a3c8cf7c8ac59f637e6bf44f6b684c0ab58f85231d72f1",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/iran-conflict-threatens-indias-4-5-billion-electronics-exports-to-gulf-via-uae-hormuz-route-disruptions/articleshow/128925525.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128925611,width-1200,height-630,imgsize-176494,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/90a0d5ffb15a.jpg",
+        "title": "伊朗冲突或影响印度45亿美元对海湾电子产品出口"
+      },
+      {
+        "story_id": "da6b82e2c8cee3094dbd7ea34e48747fc7aef35923ca28cbd059f3c53bdcd874",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/lt-foods-krbl-other-rice-stocks-fall-up-to-11-as-israel-iran-war-flares-up-heres-why/articleshow/128941117.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128941375,width-1200,height-630,imgsize-130352,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/a8cbcbf124ae.jpg",
+        "title": "以伊冲突升级，印度大米股LT Foods、KRBL等最多跌11%"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_028",
+    "title": "多艘油轮遇袭：Skylight、MKD Vyom、Athen Nova，印度船员一死多伤",
+    "image_path": "images/cb84aa62f6d0.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/MHANPDIWIOHTQSPSHTJUBVQMDU.jpg?smart=true&auth=56a07b5258bac15f3c33e0e73f398b18cc24a1670de71c9c2f38ad2a91392b95&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "4d77c009f5077660f411c4a2e0dd255289a9d999006d161f855828d283cf96b3",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/01/strait-of-hormuz-in-focus-as-iran-attacks-expose-gulf-energy-transport-risks/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/MHANPDIWIOHTQSPSHTJUBVQMDU.jpg?smart=true&auth=56a07b5258bac15f3c33e0e73f398b18cc24a1670de71c9c2f38ad2a91392b95&width=1200&height=630",
+        "image_path": "images/cb84aa62f6d0.jpg",
+        "title": "伊朗袭击凸显海湾能源运输风险，霍尔木兹海峡成焦点"
+      },
+      {
+        "story_id": "5b3794472690397f58ba1e3b8cd38cb749f504e0927f0187c43620c9074af0ea",
+        "url": "https://gulfnews.com/world/gulf/oman/oil-tanker-targeted-off-oman-coast-crew-evacuated-1.500459540",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-03-01%2Fv5np7wj5%2FOil-tanker.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/e36e6cbe6736.jpg",
+        "title": "油轮Skylight阿曼近海遭袭，船员安全撤离"
+      },
+      {
+        "story_id": "5b41639588ee1c36a4987bc9a6e23647d189512186c925847aa2707d08889b43",
+        "url": "https://economictimes.indiatimes.com/news/defence/oil-tanker-with-15-indian-crew-members-comes-under-attack-off-oman-coast/articleshow/128920895.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128920895,width-1200,height-630,imgsize-85504,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/b692f5a811dc.jpg",
+        "title": "载15名印度船员的油轮在阿曼近海遭袭"
+      },
+      {
+        "story_id": "6f1805871a140709c0e0dc5bf6c71cc65e2b57c6495111493ecaea9e40f3d3a0",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/oil-tanker-under-united-states-sanctions-hit-near-oman/articleshow/128914331.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128914406,width-1200,height-630,imgsize-85504,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/33efba1410de.jpg",
+        "title": "美制裁油轮天光号在阿曼沿岸遭袭 四人受伤"
+      },
+      {
+        "story_id": "426cb04f1e38a99c54ecc2f692d782ec7fceb957538af2aa2ee040ff1dd01103",
+        "url": "https://www.khaleejtimes.com/world/gulf/indian-killed-projectile-hits-mkd-vyom-oman",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes/import/images/820e9e89-04c9-46a5-b9f6-72c777d26f25-org.jpg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,638,425",
+        "image_path": "images/f29dac3b9484.jpg",
+        "title": "印度船员在MKD VYOM号遭袭中丧生，驻阿曼使馆致哀"
+      },
+      {
+        "story_id": "606991e7e42ae836f87cdcf1d0bc446f25dd0674cc742adfa46ab2c4c0d1d553",
+        "url": "https://gulfnews.com/world/gulf/oman/oil-tanker-attacked-off-oman-coast-one-crew-member-killed-1.500460744",
+        "image_url": "https://media.assettype.com/gulfnews%2F2025-06-25%2F6rg1okkd%2Fnewsml_afp_com_20250625T141456Z_doc_63r98g2.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/dde69291cbe4.jpeg",
+        "title": "阿曼近岸油轮遭袭一名船员遇难"
+      },
+      {
+        "story_id": "87e354ac372764d229e501713230c993d0d4e9701f1bf1467c82c844ee5a4ceb",
+        "url": "https://economictimes.indiatimes.com/news/defence/iran-vs-israel-us-war-day-3-trumps-grave-warning-israels-next-target-oil-gold-hit-new-highs-as-markets-roil-what-we-know/articleshow/128935430.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128945848,width-1200,height-630,imgsize-78410,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/7fab127ba63a.jpg",
+        "title": "伊以美战争第三天：油轮Athen Nova在霍尔木兹海峡遇袭停船"
+      },
+      {
+        "story_id": "9078366b6e4c279901b78f8b1e0930a08bd873d163f1616c6b505cc17cadc29f",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579355.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579355.jpeg",
+        "title": "三艘英美油轮遭到袭击"
+      },
+      {
+        "story_id": "9f5951c808dd804530612c77e5f260f9f536e284f2de7ebce6eccf3e57779302",
+        "url": "https://economictimes.indiatimes.com/nri/latest-updates/oil-tanker-is-attacked-in-gulf-of-oman-killing-1-indian-mariner-onboard/articleshow/128944596.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-301060,resizemode-75,msid-128944596/nri/latest-updates/oil-tanker-is-attacked-in-gulf-of-oman-killing-1-indian-mariner-onboard.jpg",
+        "image_path": "images/98a5b0b7301a.jpg",
+        "title": "阿曼湾油轮遭袭致一名印度海员丧生"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_029",
+    "title": "3月2日油价大涨：布伦特一度升破82美元创14个月新高",
+    "image_path": "images/9a05ec5852be.jpg",
+    "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/69a8/live/225b4c50-1641-11f1-9120-a910fc22c6ac.jpg",
+    "news": [
+      {
+        "story_id": "821ab9447b6b2d959cb031b46a584026e5a44bc6b609c5e09319d224e04f6bae",
+        "url": "https://www.bbc.com/news/articles/c75evve6l63o",
+        "image_url": "https://ichef.bbci.co.uk/news/1024/branded_news/69a8/live/225b4c50-1641-11f1-9120-a910fc22c6ac.jpg",
+        "image_path": "images/9a05ec5852be.jpg",
+        "title": "伊朗附近油轮遇袭，市场担忧油价飙升"
+      },
+      {
+        "story_id": "edb1b8f920aa3772e4044140c003488da06df698e5096e323ecb9adc86ded432",
+        "url": "https://apnews.com/article/iran-us-israel-war-oil-prices-energy-strait-of-hormuz-21e634acba4c35801d28dfdbcc53824a",
+        "image_url": "https://dims.apnews.com/dims4/default/f299469/2147483647/strip/true/crop/2647x1764+29+0/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fb8%2Fe8%2Fd673493fa127837cd4f7093bcad1%2Fb3b643a0f2dc46fbb020354bead45138",
+        "image_path": "images/3c2dde0cba5d.jpg",
+        "title": "中东袭击扰乱全球能源供应，油价大幅上涨"
+      },
+      {
+        "story_id": "ef0d4e66f794aefd0fbeee68cb40292399d7e42bcc98e1df516f57542fbe27bd",
+        "url": "https://www.cnn.com/2026/03/01/business/oil-prices-us-attack-iran-vis",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/20260225-iran-shipping-hp.png?c=16x9&q=w_800,c_fill",
+        "image_path": "images/9b3e72556442.png",
+        "title": "美以攻击伊朗对油价影响几何？图解说明"
+      },
+      {
+        "story_id": "27a78ca8c5fd5dc750262ab8c7b2f77849dec153312e104799271c27847a5ea8",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579351.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/02/168dfb55aa47458e973d33b6d00e8901.jpg",
+        "image_path": "images/10579351.jpg",
+        "title": "国际油价开盘大涨超10%，会突破100美元吗？"
+      },
+      {
+        "story_id": "4ca482129da31e3a5c74a8d36f60e93e9b764616f64a4e1a5bb47ba8cac48b25",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-jumps-as-iran-conflict-escalates-disrupts-shipping/articleshow/128932555.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932579,width-1200,height-630,imgsize-24526,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/cffb8e2514c2.jpg",
+        "title": "伊朗冲突升级干扰航运 油价跳涨逾7%"
+      },
+      {
+        "story_id": "67b3b10c3be5fd346ab61fe0c100a667936a105424a2823b4ff12ec93cdb2427",
+        "url": "https://economictimes.indiatimes.com/news/international/us/why-are-global-sugar-oil-and-gas-prices-surging-now-and-how-many-oil-and-liquefied-gas-tankers-are-stuck-near-strait-of-hormuz-global-oil-gas-and-sugar-rise-analysts-insights-and-market-outlook-explained-heres-what-should-investors-do-now/articleshow/128945698.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128945891,width-1200,height-630,imgsize-193642,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/cf96d28716c1.jpg",
+        "title": "全球糖油气价缘何齐涨？约200艘油轮滞留霍尔木兹海峡"
+      },
+      {
+        "story_id": "84e97b063b828c043d38f6e1a881e15846c51d143377917f505cd628b503e264",
+        "url": "https://www.theguardian.com/world/2026/mar/02/iran-strait-of-hormuz-oil-gas-visualized",
+        "image_url": "https://i.guim.co.uk/img/media/e0512d5a5115906e22b4209c19c583e9119e2dfc/0_213_3000_2400/master/3000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=3311ae119778556d0055157e8eb40622",
+        "image_path": "images/d2128e14e52b.jpg",
+        "title": "图解：伊朗冲突升级如何推高油气价格"
+      },
+      {
+        "story_id": "9388ce0f10301e5974b6801fc0f8092adb23d280e97aca596e548b18491dccbc",
+        "url": "https://www.khaleejtimes.com/business/energy/oil-rockets-on-gulf-flare-up-100-in-sight-if-hormuz-flows-stall",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/h09q5tqp/http___doc_afp_com_99GA3KE.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,3980,2653",
+        "image_path": "images/a1dbe7fc7fb5.jpeg",
+        "title": "海湾局势推升油价大涨 霍尔木兹断流或看100美元"
+      },
+      {
+        "story_id": "999b0a5ca724fd596e8346caef007069eb6edb162e3c1e3694898e1b0315ab33",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579092.shtml",
+        "image_url": "https://i2.chinanews.com/simg/hnhd/2026/03/02/51/5712067746808951611.jpg",
+        "image_path": "images/10579092.jpg",
+        "title": "布油开盘大涨13%，金价逼近5400美元关口！后续咋走？"
+      },
+      {
+        "story_id": "b616fd813066a0c32328a539d51125ba7a749e36ee1e1c2825abec87d7108a45",
+        "url": "https://www.aljazeera.com/news/2026/3/2/oil-prices-rise-sharply-after-us-israeli-attacks-on-iran",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/reuters_69a557bb-1772443580.jpg?resize=1920%2C1440",
+        "image_path": "images/81f8e3a018b7.jpg",
+        "title": "美以打击伊朗后国际油价大涨 霍尔木兹海峡通行受阻"
+      },
+      {
+        "story_id": "d4c2442d91872ee9ebe077601c247d854900458b05ec044028a753b689fa1a1a",
+        "url": "https://www.theguardian.com/world/2026/mar/02/oil-prices-iran-war-strait-of-hormuz-shipping",
+        "image_url": "https://i.guim.co.uk/img/media/52f39d7039d4589cfeb004120a0526799e7894a3/642_0_2730_2184/master/2730.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=284a832e8a9dedea24818d94c3c3998d",
+        "image_path": "images/1024f15d99d2.jpg",
+        "title": "伊朗战事威胁霍尔木兹海峡航运，油价上涨"
+      },
+      {
+        "story_id": "dbb63f2e357d0d7d753edb74ba598220e6e67c39fdf672c9f589a790c7d13373",
+        "url": "https://apnews.com/article/oil-prices-iran-us-hormuz-tanker-8a6d6fb35c89d9b0db4c4846f290c2c3",
+        "image_url": "https://dims.apnews.com/dims4/default/b1a0775/2147483647/strip/true/crop/2136x1423+93+0/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F0d%2F32%2F1ed44138582e12820d18a39f7543%2Fb0f44a27ed7b4132b2cbd3f480ecde10",
+        "image_path": "images/a8cc99671ac8.jpg",
+        "title": "油轮受阻与设施停摆冲击供应 能源价格飙升"
+      },
+      {
+        "story_id": "e4bcbc2fbccee766e47649f02cbabe1d83119feab03cf0ddf145ab0475faa4f5",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/oil-jumps-10-could-touch-100-per-barrel/articleshow/128925241.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128925297,width-1200,height-630,imgsize-111460,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/3772fdc2cecb.jpg",
+        "title": "国际油价周日大涨10%，或触及每桶100美元"
+      },
+      {
+        "story_id": "e8861e22a5e1b1569a18dff8bbdc6a40d24bddbef68f1872138b5b71ef472fac",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/oil-prices-surge-as-strait-of-hormuz-tanker-disruptions-rattle-global-supply/articleshow/128947963.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128948076,width-1200,height-630,imgsize-45528,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/15966fd96632.jpg",
+        "title": "霍尔木兹海峡油轮通行受扰，国际油价大涨"
+      },
+      {
+        "story_id": "fce2f73fb1488e90ed19086e595762473da2191e6c31707be96baae6f0a7b000",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/02/oil-prices-today-iran/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/MQJZVDAXYW5WGBXKMKDBST7QI4.jpg?smart=true&auth=c5e799a7b0a664b920139db5bb779dafa51fd839de53c62d9838522457cb6bff&width=1200&height=630",
+        "image_path": "images/4ac6f341b96d.jpg",
+        "title": "油价跳涨：伊朗冲突威胁霍尔木兹海峡供应"
+      },
+      {
+        "story_id": "0e9dc5e1a272cfcc33fa0034ce2b7d0119129104f60878ffc97f7f527fc63243",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10579937.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10579937.jpg",
+        "title": "国际油价2日大幅上涨"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_030",
+    "title": "国际社会反应：英法德联手表态，多方呼吁重回谈判",
+    "image_path": "images/da03bfa37a6d.jpg",
+    "image_url": "https://dims.apnews.com/dims4/default/ef3dd6c/2147483647/strip/true/crop/3923x2614+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Ffb%2F56%2Fe2056b7c15f51bffb4095d1b4368%2Faceb026d8a2540f39f6e23e69883381e",
+    "news": [
+      {
+        "story_id": "56fae00a0f989753072584a7f66cc2c636f9d2985dc57a3fb23f0f40913cf1d6",
+        "url": "https://apnews.com/article/iran-us-israel-reactions-03-01-2026-961f288c645f6cbc7fa9d63e0502df36",
+        "image_url": "https://dims.apnews.com/dims4/default/ef3dd6c/2147483647/strip/true/crop/3923x2614+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Ffb%2F56%2Fe2056b7c15f51bffb4095d1b4368%2Faceb026d8a2540f39f6e23e69883381e",
+        "image_path": "images/da03bfa37a6d.jpg",
+        "title": "美以击杀哈梅内伊后，多国领导人呼吁重回谈判"
+      },
+      {
+        "story_id": "577b0b6d40a3bccd1967037fa48c49c9b1be53f2c2a55aa6cd87a77fb40fa4d6",
+        "url": "https://www.aljazeera.com/news/2026/3/1/world-reacts-to-killing-of-irans-khamenei-by-us-israel-forces",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/AFP__20260301__99EB27Y__v2__MidRes__TopshotIranIsraelUsConflict-1772337072.jpg?resize=1200%2C630",
+        "image_path": "images/17a2e01d5c99.jpg",
+        "title": "国际社会对美以击杀伊朗哈梅内伊作出反应"
+      },
+      {
+        "story_id": "59588ed9714c299a1ed1a8f01af564a5fd378400ccfa7d06a26d90e8159df5f0",
+        "url": "http://www.chinanews.com.cn/gn/2026/03-02/10579386.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/53a85076-fba5-4bce-a76b-d346ac8575a5_700x1000_zsite_sl.jpg",
+        "image_path": "images/10579386.jpg",
+        "title": "伊朗关闭霍尔木兹海峡 中方回应"
+      },
+      {
+        "story_id": "5f688c7193db2fa4ebfa94882e816046f7cc08548a19da7242ed5e9c694c700d",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579104.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579104.jpeg",
+        "title": "多国政府和组织领导人就伊朗局势发表声明"
+      },
+      {
+        "story_id": "0c95fc62c81f990ac473dbd06c6d91f6746c30223185bb137e54b5ab83d494ee",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10579957.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579957.jpeg",
+        "title": "伊朗代表：美以是“蓄意侵略” 联合国必须采取行动"
+      },
+      {
+        "story_id": "3a4eac73cdb0407f0c1fecb7ce90a80d978db6e6076f8fa12c73d85d6478bb84",
+        "url": "http://www.chinanews.com.cn/gn/2026/03-03/10580078.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/53a85076-fba5-4bce-a76b-d346ac8575a5_700x1000_zsite_sl.jpg",
+        "image_path": "images/10580078.jpg",
+        "title": "中方：敦促各方立即停止军事行动，维护霍尔木兹海峡航道安全"
+      },
+      {
+        "story_id": "b83e14845a29fa25ca83d9c0b80f269e5921800f7b4d748fe435ccbe8ff6f304",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10579958.shtml",
+        "image_url": "https://i2.chinanews.com/simg/hnhd/2026/03/03/8/7428329866036347116.jpg",
+        "image_path": "images/10579958.jpg",
+        "title": "美以发动军事行动 中方接连发声反对丛林法则"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_031",
+    "title": "战事第二天：美以再袭德黑兰，伊朗连续报复海湾多国",
+    "image_path": "images/3b803bb6d460.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/97c5991bf158d848c4187e889c4e10a3b72a5778/902_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=336b6a36707876638e91e15675484cd1",
+    "news": [
+      {
+        "story_id": "5c48d8d83d4d8bccf8afee97d6121c4afacccb5413815ce6882ed05a01c92780",
+        "url": "https://www.theguardian.com/australia-news/2026/mar/02/morning-mail-monday-ntwnfb",
+        "image_url": "https://i.guim.co.uk/img/media/97c5991bf158d848c4187e889c4e10a3b72a5778/902_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=336b6a36707876638e91e15675484cd1",
+        "image_path": "images/3b803bb6d460.jpg",
+        "title": "晨报要闻：导弹持续袭伊朗引和谈呼声，警方“低致命”武器等受关注"
+      },
+      {
+        "story_id": "5eb6234ac47e022c28a8f379c050a45692762b74f1a5a68c55005f32100383a7",
+        "url": "https://www.theguardian.com/world/2026/mar/01/iran-us-israel-new-attacks-escalation-threat-middle-east",
+        "image_url": "https://i.guim.co.uk/img/media/a9022b26e036594e559423b173503777d9b7e52a/382_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f5b540c8bae63b12625b9e2982692fd1",
+        "image_path": "images/21c483107fff.jpg",
+        "title": "美以对伊朗发动新一轮打击，局势面临升级威胁"
+      },
+      {
+        "story_id": "7473abfe90b7cf481c32c6fbb80deee986a5dbf063b572fb97d054a548c68739",
+        "url": "https://www.thenationalnews.com/news/mena/2026/03/01/israel-to-escalate-iran-attacks-as-war-engulfs-region/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/B4QFQYULNJBA4VXXJUAW5XEDSM.jpg?smart=true&auth=68979e24c4d4fb8891a064d4845e94e3d1875520d7968fd5e90be30c37582a73&width=1200&height=630",
+        "image_path": "images/6715dfa69914.jpg",
+        "title": "以色列扬言升级对伊打击 海湾战事持续扩大"
+      },
+      {
+        "story_id": "8edf5ca3c903f1dcf2035fc0c2d359f42a622dee6fb25ef25ffdcefc4aa90593",
+        "url": "https://www.theguardian.com/us-news/2026/mar/01/supreme-leader-killed-as-us-and-israel-wage-war-on-iran-what-we-know-so-far-on-day-two",
+        "image_url": "https://i.guim.co.uk/img/media/11411bd79ba51a248ac3dc7516e57d9e9dc1a871/274_0_2424_1939/master/2424.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e304b32291a264d1bfdb5bebde8ed9c5",
+        "image_path": "images/144be4afdd1e.jpg",
+        "title": "特朗普称美以打击致48名伊朗领导人身亡：开战第二天汇总"
+      },
+      {
+        "story_id": "ef183303814291f2b4b5c9758141b8d7be26f4d9788e23bb2d3280252d09acd8",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/israel-iran-war-netanyahu-vows-to-strike-thousands-of-targets-in-coming-days-urges-iranians-to-rise-up/articleshow/128911168.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128911258,width-1200,height-630,imgsize-55250,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/ca07be81ae3a.jpg",
+        "title": "内塔尼亚胡誓言打击数千目标并呼吁伊朗人推翻政权"
+      },
+      {
+        "story_id": "f3a75f2ec88cbedcd07b2f4cbfecd885c6a47ca9e83a90af1f2a26cc0859c028",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579069.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579069.jpeg",
+        "title": "美以军事行动引发伊朗“最猛烈”回击 中东危局40小时一文速览"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_032",
+    "title": "勒克瑙什叶派大规模抗议美以打击伊朗及哈梅内伊身亡",
+    "image_path": "images/34e6e926c166.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128909492,width-1200,height-630,imgsize-67068,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "6fbcdb5d7edfc66eb1ec22bb2310989e2a081c151b5e43247f822c839b1673ca",
+        "url": "https://economictimes.indiatimes.com/news/india/massive-protests-hit-lucknow-streets-as-shia-community-condemns-us-israel-strikes-demands-global-justice-for-khamenei/articleshow/128909385.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128909492,width-1200,height-630,imgsize-67068,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/34e6e926c166.jpg",
+        "title": "勒克瑙什叶派大规模抗议美以打击伊朗及哈梅内伊身亡"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_033",
+    "title": "报告：美以伊冲突带来一代人级经济冲击",
+    "image_path": "images/a60c41fa401c.avif",
+    "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2025-06-17/zgpucafq/oil-tanker.avif?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,1148,765",
+    "news": [
+      {
+        "story_id": "94632018f8f2c28eaa978608a21aa93de0f9f7f1449a2bc079813ffd59873ecf",
+        "url": "https://www.khaleejtimes.com/business/usisraeliran-conflict-delivers-generationdefining-economic-shock",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2025-06-17/zgpucafq/oil-tanker.avif?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,1148,765",
+        "image_path": "images/a60c41fa401c.avif",
+        "title": "报告：美以伊冲突带来一代人级经济冲击"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_034",
+    "title": "特朗普盟友为美以打击伊朗辩护，民主党斥其“选择的战争”",
+    "image_path": "images/bfe00c05c458.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/074a09deb148771aeadcb300b15d56830dddd94b/303_0_2962_2369/master/2962.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=33066e82de263a85811622bdae771bd5",
+    "news": [
+      {
+        "story_id": "9cef3a629fe1ba2a914773b3ac19cdc85bfad8413fb3c8eed2d67ee59cd5ad47",
+        "url": "https://www.theguardian.com/world/2026/mar/01/iran-attacks-republican-democrat-reactions",
+        "image_url": "https://i.guim.co.uk/img/media/074a09deb148771aeadcb300b15d56830dddd94b/303_0_2962_2369/master/2962.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=33066e82de263a85811622bdae771bd5",
+        "image_path": "images/bfe00c05c458.jpg",
+        "title": "特朗普盟友为美以打击伊朗辩护，民主党斥其“选择的战争”"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_035",
+    "title": "美以打击伊朗：伤亡人数实时追踪",
+    "image_path": "images/cdd934f851db.png",
+    "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/Live-tracker-04-1772372283.png?resize=1200%2C630",
+    "news": [
+      {
+        "story_id": "b35df739875436475187a8b0a380d4117c0e231c84555ab062d2680ed59a6fd5",
+        "url": "https://www.aljazeera.com/news/2026/3/1/us-israel-attacks-on-iran-death-toll-and-injuries-live-tracker",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/Live-tracker-04-1772372283.png?resize=1200%2C630",
+        "image_path": "images/cdd934f851db.png",
+        "title": "美以打击伊朗：伤亡人数实时追踪"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_036",
+    "title": "Ola Electric跌出前五 AWS中东数据中心遇袭受损",
+    "image_path": "images/fa831ad9abd9.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128947874,width-1070,height-580,imgsize-34676,overlay-ettech/editionshow.jpg",
+    "news": [
+      {
+        "story_id": "0b02df673a5741dc6c64cd9996827d5e38db331d58a834e0b829a2c5a5d1e35e",
+        "url": "https://economictimes.indiatimes.com/tech/newsletters/tech-top-5/ola-electric-loses-speed-aws-ops-in-middle-east-hit/articleshow/128947874.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128947874,width-1070,height-580,imgsize-34676,overlay-ettech/editionshow.jpg",
+        "image_path": "images/fa831ad9abd9.jpg",
+        "title": "Ola Electric跌出前五 AWS中东数据中心遇袭受损"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_037",
+    "title": "冲突第三天急剧扩大：真主党参战、战火蔓延至少九国",
+    "image_path": "images/5212a5c8cd09.jpeg",
+    "image_url": "https://media.assettype.com/gulfnews%2F2026-03-02%2Fknsmscrt%2Fnewsml_afp_com_20260302T061456Z_doc_99j44cw.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+    "news": [
+      {
+        "story_id": "0e77806437d48c2982c263ab29fbf988afd76023c8175be7f66a9f489195e0f7",
+        "url": "https://gulfnews.com/world/mena/what-we-know-about-widening-war-iran-backed-militias-join-fight-as-oil-airspace-and-nuclear-risks-rise-1.500460923",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-03-02%2Fknsmscrt%2Fnewsml_afp_com_20260302T061456Z_doc_99j44cw.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/5212a5c8cd09.jpeg",
+        "title": "伊朗支持民兵参战升级：石油、空域与核风险上升"
+      },
+      {
+        "story_id": "450a98acfef604b80febdc03cecaea98fdaf17fe06a3d88be3405605bec9f60b",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579559.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579559.jpeg",
+        "title": "美以空袭伊朗核设施 伊方关闭谈判大门 战事最新情况一文速览"
+      },
+      {
+        "story_id": "4d3d771875010a6d0b08919dbc923e5e2f8f5c3638728c9219bc4e4ae02b9522",
+        "url": "https://economictimes.indiatimes.com/news/international/us/us-iran-war-highlights-over-200-killed-tehran-strikes-at-israel-american-bases-dubai-abu-dhabi-stock-markets-suspended-suez-canal-strait-of-hormuz-disrupted/articleshow/128926063.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128926063,width-1200,height-630,imgsize-83516,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/27c9ed9fe895.jpg",
+        "title": "美伊战争要点：逾200人死，伊朗反击以色列与美军基地"
+      },
+      {
+        "story_id": "5d6148ee3874a920eaf0b97e887ba55a2b22134e032fb2977f4e6a336b0d5ee7",
+        "url": "https://gulfnews.com/world/mena/iran-war-widens-militias-and-hezbollah-join-conflict-what-we-know-so-far-1.500460627",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-03-02%2F0eicsrve%2Fnewsml_afp_com_20260302T065033Z_doc_99j44fu.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/2a21a3332ad1.jpeg",
+        "title": "伊朗冲突升级：民兵与真主党参战，地区紧张加剧"
+      },
+      {
+        "story_id": "a04f7e1fecf73ff63e80f4d9ec47fa457db49681e1c5bf7d1cf6727ba49bf51d",
+        "url": "https://www.theguardian.com/world/2026/mar/02/war-middle-east-maps-video-photos-us-israel-iran",
+        "image_url": "https://i.guim.co.uk/img/media/78b88cf4e57805cb242249b2ff91a99f220fa405/35_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e6c5ca982ca292dbba75489f919d38f2",
+        "image_path": "images/77ccecc20db9.jpg",
+        "title": "地图与影像呈现中东战争扩散至海湾与黎巴嫩"
+      },
+      {
+        "story_id": "a729c7fe5131ef753536c6ea3451eee5458ac4ac99e294440b2cce8211d1c713",
+        "url": "https://economictimes.indiatimes.com/news/international/us/iran-israel-war-live-latest-updates-iranian-rockets-hit-jerusalem-irgc-hq-destroyed-us-strikes-1000-iranian-targets-uae-closes-iran-embassy-and-etihad-extends-suspension-of-flights/articleshow/128927823.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128928030,width-1200,height-630,imgsize-46730,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/bba5d829c8d2.jpg",
+        "title": "伊以战况滚动：导弹袭耶路撒冷，美军称摧毁IRGC总部与千余目标"
+      },
+      {
+        "story_id": "b0c1c7cf184535304931863a80e97dae9c2a7d1e06b120dc8ba4f405ff74664a",
+        "url": "https://www.cnn.com/world/live-news/iran-israel-us-attack-03-02-26-intl-hnk",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/ap26061467958092.jpg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/476e61a01296.jpg",
+        "title": "滚动更新：多架美军机科威特坠毁全部生还"
+      },
+      {
+        "story_id": "becaf9c1f8be69ec81c07d29d1e223e32fdbaa4b4cd303880db86368d7eb2e52",
+        "url": "https://www.cnn.com/2026/03/02/middleeast/us-israel-iran-conflict-what-we-know-intl",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2264385014.jpg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/b196fa37047d.jpg",
+        "title": "美伊战争第三天：冲突持续扩大情况汇总"
+      },
+      {
+        "story_id": "c3eb07aadf2c92696a92baf2e85399ba25f0a91045e20409a93486aeb617c44f",
+        "url": "https://www.aljazeera.com/news/2026/3/2/what-we-know-on-day-three-of-us-israeli-attacks-on-iran",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/afp_69a53caf6095-1772436655.jpg?resize=1920%2C1440",
+        "image_path": "images/2ccb60eb6982.jpg",
+        "title": "美以袭击伊朗进入第三天 已知情况汇总"
+      },
+      {
+        "story_id": "ee99d3a7c9c4665b87a3423aeb394abb48a279af107e0b63b4b5509e5a704da6",
+        "url": "https://www.theguardian.com/world/2026/mar/02/us-israel-war-on-iran-dramatically-expands-across-middle-east",
+        "image_url": "https://i.guim.co.uk/img/media/2dc2c106ae2df894ec6e20f37fa50938a0cd3cdc/674_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=b60ae2fedbc577fe343870cdbe3311ff",
+        "image_path": "images/6fd560e9f318.jpg",
+        "title": "美以对伊朗战争急剧扩大，蔓延整个中东"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_038",
+    "title": "沙特拉斯塔努拉炼厂遇袭起火，预防性停产",
+    "image_path": "images/6d9e093fb681.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/SR4LMMUPK25UWFO5UJHWFFXELQ.jpg?smart=true&auth=87923604c49f1e1b68cdd1f3781ac344b1a2aeae1db30aa616435f03056c1d05&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "10aae43f439a0d55c3e7442b557e327bfb73bc898dc30a22043cab74553b766d",
+        "url": "https://www.thenationalnews.com/business/2026/03/02/saudi-aramco-shuts-down-ras-tanura-refinery-following-drone-attack/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/SR4LMMUPK25UWFO5UJHWFFXELQ.jpg?smart=true&auth=87923604c49f1e1b68cdd1f3781ac344b1a2aeae1db30aa616435f03056c1d05&width=1200&height=630",
+        "image_path": "images/6d9e093fb681.jpg",
+        "title": "沙特阿美因无人机袭击关闭拉斯塔努拉炼厂"
+      },
+      {
+        "story_id": "151b6b32e25eda55ee88a1bb08c65363d7c9a7bb51c6f02522d64cfce45bfab2",
+        "url": "https://gulfnews.com/world/gulf/saudi/saudi-arabia-intercepts-five-drones-near-prince-sultan-air-base-amid-rising-regional-tensions-1.500460831",
+        "image_url": "https://media.assettype.com/gulfnews%2F2026-01-14%2F72zpgwl3%2F1-Eqal-Tower-Riyadh-Saudi-Arabia.jpeg?rect=0%2C182%2C5504%2C2890&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/ea271f9fc6bd.jpeg",
+        "title": "沙特拦截逼近空军基地无人机中东紧张升温"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_039",
+    "title": "中东冲突加深之际，特朗普表示愿与伊朗对话",
+    "image_path": "images/b389f01ad13b.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/6505987728a6768b01d1fde2b280bd018aa53092/1000_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f7b6a0f840fc629f492514b702f5518b",
+    "news": [
+      {
+        "story_id": "136b0173ecdf0387545b9abe32c5b6d3382c95f451e57d251e82dc164dc78ba2",
+        "url": "https://www.theguardian.com/world/2026/mar/01/trump-open-to-talks-with-iran-as-conflict-deepens-in-middle-east",
+        "image_url": "https://i.guim.co.uk/img/media/6505987728a6768b01d1fde2b280bd018aa53092/1000_0_5000_4000/master/5000.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f7b6a0f840fc629f492514b702f5518b",
+        "image_path": "images/b389f01ad13b.jpg",
+        "title": "中东冲突加深之际，特朗普表示愿与伊朗对话"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_040",
+    "title": "印度航运紧急应对：要求船只避行，27艘印籍船滞留",
+    "image_path": "images/343a8176f25d.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128941169,width-1200,height-630,imgsize-171090,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "1937241a9a249e0413b946a603d05c10f0561391566158493ee126cebcd59cca",
+        "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/iran-israel-war-cost-india-may-have-to-pay-middle-east-conflict-oil-rice-textiles-exports-prices/articleshow/128939743.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128941169,width-1200,height-630,imgsize-171090,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/343a8176f25d.jpg",
+        "title": "印度要求船只绕开西亚港口与霍尔木兹海峡"
+      },
+      {
+        "story_id": "3b8b0ca9d2b0f06925267818b4f2f9c59ffc82269bfffa10f720cebdf67bbab2",
+        "url": "https://economictimes.indiatimes.com/news/india/government-calls-urgent-meet-as-west-asia-turmoil-hits-air-cargo-shipping-routes/articleshow/128925935.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932689,width-1200,height-630,imgsize-399108,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/ef7b09b9139e.jpg",
+        "title": "印度政府紧急开会评估西亚动荡对航运与空运冲击"
+      },
+      {
+        "story_id": "4f97e522537e7a1978eb8ef839e36a7dc30a74426fc14ddc8e24929740b01695",
+        "url": "https://economictimes.indiatimes.com/industry/transportation/shipping-/-transport/indian-ship-owners-seeks-diplomatic-intervention-for-safe-passage-in-west-asia/articleshow/128952564.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128952552,width-1200,height-630,imgsize-306654,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/37652d601a5d.jpg",
+        "title": "印度船东协会请求外交干预保障商船安全通行"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_041",
+    "title": "欧洲渐被拖入战争：塞浦路斯基地遇袭、撤侨与护航升级",
+    "image_path": "images/847fde6f5e75.jpg",
+    "image_url": "https://dims.apnews.com/dims4/default/ba4e4e9/2147483647/strip/true/crop/6657x4436+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fef%2F71%2Fd7dc6750a8f9e4c123a0cb307623%2F397c0a70613a4ea6b2d5a6960c51d274",
+    "news": [
+      {
+        "story_id": "1a03a6135baba5f5757c30e62dbc163eae6f2a5fc5fc66fab06050c7c95b2022",
+        "url": "https://apnews.com/article/europe-iran-security-citizens-economy-evacuation-military-7ab528a92e969ec65521046f80bd323c",
+        "image_url": "https://dims.apnews.com/dims4/default/ba4e4e9/2147483647/strip/true/crop/6657x4436+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fef%2F71%2Fd7dc6750a8f9e4c123a0cb307623%2F397c0a70613a4ea6b2d5a6960c51d274",
+        "image_path": "images/847fde6f5e75.jpg",
+        "title": "欧洲防御基地并撤侨 渐被拖入对伊战争"
+      },
+      {
+        "story_id": "558b122f39b7995714f58b7b62d4e5ec29d45c22ececb1eb350dd42db09dce90",
+        "url": "https://www.thenationalnews.com/news/mena/2026/03/02/britain-steps-up-military-support-for-gulf-region/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/PN7EIPJVUNGJLFVAVPNYTPOC3E.jpg?smart=true&auth=a688fb92a755d7e074d67ff3f5ddbfaff84d1c0257f5c21c1323e4b2bf0f44fb&width=1200&height=630",
+        "image_path": "images/045215085d7a.jpg",
+        "title": "英国加大对海湾地区的军事支持"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_042",
+    "title": "印度市场承压：Sensex暴跌逾千点，多行业股票遭抛售",
+    "image_path": "images/ab5a878fa645.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128942855,width-1200,height-630,imgsize-32066,overlay-etmarkets/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "1e64a2f40fc0bc2282dbeb2e794323e973d0a64876d2140fdead426481ccf750",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-ports-shares-plunge-6-as-escalating-iran-israel-war-spark-concerns-around-haifa-port/articleshow/128942878.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128942855,width-1200,height-630,imgsize-32066,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/ab5a878fa645.jpg",
+        "title": "伊朗-以色列战事波及 阿达尼港口股价挫约6%"
+      },
+      {
+        "story_id": "80b2f143251171e48ca7405ec81f3078e8ec1da71908805ff69b2fbc98bd7881",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/why-stock-market-is-falling-today-stock-market-crash-rs-7-8-lakh-cr-wiped-out-as-sensex-slumps-2700-pts-nifty-below-24700-middle-east-war-among-key-factors/articleshow/128935616.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935793,width-1200,height-630,imgsize-2835013,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/0ddc5dd872ed.jpg",
+        "title": "印度股市大跌，Sensex跌逾千点，市值蒸发6.5万亿卢比"
+      },
+      {
+        "story_id": "a0b72cc5a4f6155989a52ef01668742871d3f2c1ae4fdf9948f62fa3fdb2e0b2",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/oil-shock-ai-worries-to-weigh-on-indian-markets-amid-rising-global-uncertainty/articleshow/128931962.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128931946,width-1200,height-630,imgsize-297714,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/b34fcb6970d6.jpg",
+        "title": "油价冲击叠加AI行业忧虑，印度股市本周承压"
+      },
+      {
+        "story_id": "c9a27987099c1da9d350a045113ddca9d88b7e1eb20b34ec106257a7e8844464",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/iran-israel-war-over-30-listed-indian-companies-face-middle-east-exposure-risk-are-you-holding-these-stocks/articleshow/128939432.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128939444,width-1200,height-630,imgsize-105534,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/67ab6093b6cb.jpg",
+        "title": "超30家印度上市公司面临中东地缘风险"
+      },
+      {
+        "story_id": "cdb5172be017753822e703f0191bb9d265219bea9f29f8667e6281fa6f80a58b",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/asian-paints-other-paint-stocks-plunge-up-to-6-as-israel-iran-war-fuels-rally-in-crude-oil-prices-what-lies-ahead/articleshow/128938387.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128938446,width-1200,height-630,imgsize-117109,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/3bc8bb430ec7.jpg",
+        "title": "原油大涨拖累 印度涂料股重挫逾6%"
+      },
+      {
+        "story_id": "d70a91f254cd3cf4dac48b3d6afa995b4faada1bbd79d54ff24f09cfb74ee164",
+        "url": "https://economictimes.indiatimes.com/news/economy/indicators/israel-iran-us-wars-strait-of-hormuz-fight-can-damage-one-of-indias-inflation-game-and-rupee-markets-trade-deficit-at-risk-as-missiles-hit-midde-east-gulf-bases/articleshow/128934773.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935704,width-1200,height-630,imgsize-198156,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/a104740b6689.jpg",
+        "title": "伊以战争的海峡之争或伤及印度经济防线"
+      },
+      {
+        "story_id": "ed1536f895e67ca83d52abf1b14dce076aa4badf2a9402bfbf82d7c9f1afb21d",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/explained-what-us-israel-war-on-iran-means-for-indian-stock-market-investors-crude-oil-and-exports/articleshow/128937348.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128937670,width-1200,height-630,imgsize-2930977,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/561d419c5a03.jpg",
+        "title": "解析：美以对伊战争对印度股市、原油与出口的影响"
+      },
+      {
+        "story_id": "f8f5cecba459bc2a081703506267e71fde090d43dcd803bf45d9c333e914c687",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/pre-market-action-heres-the-trade-setup-for-todays-session/articleshow/128932370.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932347,width-1200,height-630,imgsize-111647,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/194bef9ea810.jpg",
+        "title": "GIFT Nifty跌52点，今日印度市场交易前瞻"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_043",
+    "title": "对伊冲突给美国经济韧性带来新风险",
+    "image_path": "images/d9ab1dcba57d.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128951409,width-1200,height-630,imgsize-94352,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "21b39c6686fac9f562c24aff61b18f3ab04721c74aadf7045287f83c6db302dc",
+        "url": "https://economictimes.indiatimes.com/news/international/global-trends/iran-conflict-poses-new-risk-to-us-economic-resilience/articleshow/128951361.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128951409,width-1200,height-630,imgsize-94352,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/d9ab1dcba57d.jpg",
+        "title": "对伊冲突给美国经济韧性带来新风险"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_044",
+    "title": "伊朗无人机袭击卡塔尔能源设施，全球最大LNG生产商停产",
+    "image_path": "images/09bd53021e96.jpg",
+    "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/2026-02-06T074608Z_472314204_RC24MEAPCVVL_RTRMADP_3_QATARENERGY-MITSUI-LNG-1772476702.jpg?resize=1920%2C1440",
+    "news": [
+      {
+        "story_id": "2772fdd38fdcd0437a2d7815585440f8f08161a7f8b9dda288b889e700fb575c",
+        "url": "https://www.aljazeera.com/news/2026/3/2/qatarenergy-worlds-largest-lng-firm-halts-production-after-iran-attacks",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/2026-02-06T074608Z_472314204_RC24MEAPCVVL_RTRMADP_3_QATARENERGY-MITSUI-LNG-1772476702.jpg?resize=1920%2C1440",
+        "image_path": "images/09bd53021e96.jpg",
+        "title": "伊朗袭击致卡塔尔能源停产LNG 天然气价格飙升"
+      },
+      {
+        "story_id": "37c9ac49a95f1479ad8c7ef41715ad7fbf6e68fa30ef5b36754717b384ce4dfa",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/european-gas-prices-jump-45-after-qatar-halts-lng-output/articleshow/128947377.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128947377,width-1200,height-630,imgsize-59856,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/11ff842a1b46.jpg",
+        "title": "卡塔尔暂停LNG生产 欧洲天然气价格大涨50%"
+      },
+      {
+        "story_id": "6f11e9972e4b50eba7e8c672a7588e015634f5954f423ce37f6ada4b39c22656",
+        "url": "https://www.theguardian.com/business/nils-pratley-on-finance/2026/mar/02/gas-shock-oil-iran-war-qatari-lng-strait-of-hormuz",
+        "image_url": "https://i.guim.co.uk/img/media/41dfead0198d97e48caab0c2623911d4231d8f7e/218_0_2630_2106/master/2630.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=c675c51630a22472434938df86595d02",
+        "image_path": "images/48d8cd981c21.jpg",
+        "title": "伊朗战争更可能引发天然气冲击而非石油冲击"
+      },
+      {
+        "story_id": "7edb75998bc75f32c73a4939adc94ac7d37a028789b6d9d56383df89d1a2e0fe",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/02/qatar-lng-production-halt-poses-fresh-questions-for-asian-buyers/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/UCS5INGORPQAW2QALP4FWOH4PQ.jpg?smart=true&auth=56d0ef3d78f6cc6e4b1398759026b64ab47ff26feef592df34e6f4f368d4f951&width=1200&height=630",
+        "image_path": "images/89c62bfcf4e1.jpg",
+        "title": "卡塔尔LNG停产给亚洲买家带来新难题"
+      },
+      {
+        "story_id": "8096585750d3a314d3961f40c1460195c1620b4a5f4ae5cc828143b1f2e67189",
+        "url": "https://www.aljazeera.com/economy/2026/3/2/why-qatarenergys-lng-production-halt-could-shake-up-global-gas-markets",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/2026-03-02T145258Z_549060419_RC2DWJAYPJFW_RTRMADP_3_IRAN-CRISIS-QATARENERGY-LNG-1772477276.jpg?resize=1920%2C1440",
+        "image_path": "images/1bc23083279a.jpg",
+        "title": "伊朗无人机袭击致卡塔尔能源停产 全球天然气市场震动"
+      },
+      {
+        "story_id": "95edcfedde348a9ec96747791be098f5bc201788f1fda561813512d5e768c204",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/02/qatar-halts-gas-output-after-iran-strikes-top-facility/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/C2LDT4TW2DUS2KBOHXHXI7WGYI.jpg?smart=true&auth=bafe9d49917c2735fc7f39d3372fc0087e413e90dfd422c367951102fcba9aee&width=1200&height=630",
+        "image_path": "images/160b135af6c0.jpg",
+        "title": "伊朗袭击主要设施后卡塔尔暂停天然气生产"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_045",
+    "title": "巴林内政部：伊朗袭击致1人死亡、2人受伤",
+    "image_path": "images/87dc4a8b2dc1.jpeg",
+    "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/533j9r0y/http___doc_afp_com_99GY7E6.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,3600,2400",
+    "news": [
+      {
+        "story_id": "286c30bcc3a3e9910024acf6f08aad04b62ffb397777f59f02ffe873de40431a",
+        "url": "https://www.khaleejtimes.com/world/gulf/dead-injury-iranian-attacks-day-3-bahrain",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-03-01/533j9r0y/http___doc_afp_com_99GY7E6.jpeg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,0,3600,2400",
+        "image_path": "images/87dc4a8b2dc1.jpeg",
+        "title": "巴林内政部：伊朗袭击致1人死亡、2人受伤"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_046",
+    "title": "解读真主党与伊朗民兵：中东冲突的关键力量",
+    "image_path": "images/118eae9f2384.jpg",
+    "image_url": "https://media.assettype.com/gulfnews%2Fimport%2F2019%2F05%2F19%2FHezbollah-1558262170372_16acfa9c307_large.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+    "news": [
+      {
+        "story_id": "29fb6383229bc14576425ee7e295e83a9b78b6a65e238bf8ce55dbbebb67da49",
+        "url": "https://gulfnews.com/world/mena/who-are-hezbollah-and-iran-s-militias-and-how-strong-are-they-here-s-all-you-need-to-know-1.500461018",
+        "image_url": "https://media.assettype.com/gulfnews%2Fimport%2F2019%2F05%2F19%2FHezbollah-1558262170372_16acfa9c307_large.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/118eae9f2384.jpg",
+        "title": "解读真主党与伊朗民兵：中东冲突的关键力量"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_047",
+    "title": "迪拜等海湾机场有限复航，撤侨航班启动",
+    "image_path": "images/641b9d583a5a.jpg",
+    "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-22194,resizemode-75,msid-128948677/nri/latest-updates/emirates-etihad-restart-some-flights-amid-iranian-strikes.jpg",
+    "news": [
+      {
+        "story_id": "2b1bad4808e0668a48a3ac32711febb7ff96698fd3b70872285034ab6ea56356",
+        "url": "https://economictimes.indiatimes.com/nri/latest-updates/emirates-etihad-restart-some-flights-amid-iranian-strikes/articleshow/128948677.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-22194,resizemode-75,msid-128948677/nri/latest-updates/emirates-etihad-restart-some-flights-amid-iranian-strikes.jpg",
+        "image_path": "images/641b9d583a5a.jpg",
+        "title": "迪拜机场与阿联酋航空有限恢复运营 滞留旅客或得缓解"
+      },
+      {
+        "story_id": "8d8ab92dfb6d316f764c16cee56aebdd8d4f360907450fd1d0b7566c62d3d279",
+        "url": "https://www.khaleejtimes.com/business/aviation/dubai-airports-announces-limited-flight-resumption-from-dxb-and-dwc",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes/import/images/_28Ygpl76AD2-X7wAcYkxoAxYfo.jpg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=fill&fill=blur",
+        "image_path": "images/40dce4110620.jpg",
+        "title": "迪拜机场宣布DXB与DWC今晚起有限恢复航班"
+      },
+      {
+        "story_id": "c425d925a9ee11fe5356a9ce6b77ed66d58ea2a4013a174345c004ffdddbf9ec",
+        "url": "https://economictimes.indiatimes.com/news/international/us/which-air-routes-are-opening-for-flying-from-dubai-and-abu-dhabi-check-your-flight-and-updates-from-emirates-flydubai-and-etihad-airways-heres-complete-list-air-travel-gulf-region/articleshow/128950658.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128951123,width-1200,height-630,imgsize-12186,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/dbbfb48958d5.jpg",
+        "title": "迪拜与阿布扎比哪些航线恢复？三大航司最新航班清单"
+      },
+      {
+        "story_id": "f66a6d286240ef33f90938953f4d7659d0078bafa59ddd342ca97163b17ead4b",
+        "url": "https://apnews.com/article/iran-israel-us-travel-airlines-mideast-flights-93f2559eb57f05989fb1de8fda7f21ec",
+        "image_url": "https://dims.apnews.com/dims4/default/9f771a5/2147483647/strip/true/crop/8000x5331+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2F55%2F9f%2Fb289093d89d0f3e86648179ce7fa%2F5ff783af79d04be4acbdee1a14ef2d34",
+        "image_path": "images/aaace42db591.jpg",
+        "title": "海湾航司有限复飞启动撤侨 旅行混乱持续"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_048",
+    "title": "事实核查:美以打击伊朗后失实影像广泛流传",
+    "image_path": "images/2dda8f101aea.jpg",
+    "image_url": "https://dims.apnews.com/dims4/default/da48081/2147483647/strip/true/crop/8640x5757+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fe1%2F63%2F5f70fb1dba6b31b492f188c83302%2Ff9390627b1a64bd1923dcaed455fa4bf",
+    "news": [
+      {
+        "story_id": "2f7f8d480fc37fe6dfb93736207d34b997bf11304dba191c4f0e3fb21466e928",
+        "url": "https://apnews.com/article/fact-check-iran-war-khamenei-misrepresented-images-787b6a21a4fef4cc32ccca9bc59980f0",
+        "image_url": "https://dims.apnews.com/dims4/default/da48081/2147483647/strip/true/crop/8640x5757+0+1/resize/980x653!/quality/90/?url=https%3A%2F%2Fassets.apnews.com%2Fe1%2F63%2F5f70fb1dba6b31b492f188c83302%2Ff9390627b1a64bd1923dcaed455fa4bf",
+        "image_path": "images/2dda8f101aea.jpg",
+        "title": "事实核查:美以打击伊朗后失实影像广泛流传"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_049",
+    "title": "战争险撤保：国际保赔集团终止海湾高风险海域承保",
+    "image_path": "images/85468041a845.jpg",
+    "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes/import/images/rZngnNi2_XrgWlB5WLQqhaFOzhY.jpg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,30,1173,782",
+    "news": [
+      {
+        "story_id": "3654d3938364d4750f542123702474bb361db92ecc866bfa1ff95b51247ded8b",
+        "url": "https://www.khaleejtimes.com/business/war-risk-shock-insurers-pull-back-as-tankers-pile-up-off-fujairah",
+        "image_url": "https://imgengine.khaleejtimes.com/khaleejtimes/import/images/rZngnNi2_XrgWlB5WLQqhaFOzhY.jpg?width=1200&height=630&q=60&format=auto&ogImage=true&mode=crop&rect=0,30,1173,782",
+        "image_path": "images/85468041a845.jpg",
+        "title": "战争险冲击：保险商撤退，油轮在富查伊拉外海积压"
+      },
+      {
+        "story_id": "754aa03bc64c13bc817f79bb0122f7c23e84730f69896dcacab49727678601ae",
+        "url": "https://www.theguardian.com/business/2026/mar/02/maritime-insurers-war-risk-cover-gulf-iran-shipping-strait-of-hormuz",
+        "image_url": "https://i.guim.co.uk/img/media/006e982cc5fde0a5031de5808f33915e9909e424/325_0_2309_1848/master/2309.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f685d7fbf0d96065d67149c3af61431e",
+        "image_path": "images/cc364265fe27.jpg",
+        "title": "海上保险商取消海湾战争险，伊朗冲突扰乱航运"
+      },
+      {
+        "story_id": "80cbf21b5e2048070166069587d18ae3448dfaa5d13ca4ba24016ac722703d38",
+        "url": "https://www.thenationalnews.com/business/economy/2026/03/02/hormuz-iran-us-shipping-war/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/XQDIR4FTTIEEHU3Q724FOKS4DE.jpg?smart=true&auth=1b0efb0f08a19e72b6d5237cf8ea12a77877ecbc369e7ee397809fee5b0865c4&width=1200&height=630",
+        "image_path": "images/942d8a204e9e.jpg",
+        "title": "霍尔木兹海峡升级震动航运：战争附加费与保险缩减"
+      },
+      {
+        "story_id": "db09cc8e2c74b95c573725560791a885b98de0c10de159eb822922598a7b94d5",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/iran-israel-gulf-war-risk-maritime-insurance-shipping-strait-of-hormuz-middle-east-waters-turn-riskier-risk-cover-disappears/articleshow/128938613.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128938909,width-1200,height-630,imgsize-252056,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/ba3420714d4f.jpg",
+        "title": "海湾水域风险升高：主要保险商撤除船舶战争险承保"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_050",
+    "title": "海湾国家两难：反击恐站队，坐视则挨打",
+    "image_path": "images/98ab6788d907.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/608d10684b10954173a6dab78cd63f20761e706a/1182_0_6360_5088/master/6360.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=797e42b26fca6f4b83983089de4421db",
+    "news": [
+      {
+        "story_id": "5acf07c7b9b3b45caea92d9a84c7240d5d351ed2bac18ce5f308de3c2054a6af",
+        "url": "https://www.theguardian.com/world/2026/mar/02/gulf-states-iran-strikes-response",
+        "image_url": "https://i.guim.co.uk/img/media/608d10684b10954173a6dab78cd63f20761e706a/1182_0_6360_5088/master/6360.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=797e42b26fca6f4b83983089de4421db",
+        "image_path": "images/98ab6788d907.jpg",
+        "title": "海湾国家拟就伊朗鲁莽打击采取行动，回应选项仍保留"
+      },
+      {
+        "story_id": "75c5606538dd07ffd638b6f0842d5d4099d4f82d651a36d6b2b43ffd9b506522",
+        "url": "https://www.aljazeera.com/features/2026/3/2/after-irans-salvo-hit-their-skylines-will-the-gulf-states-enter-the-war",
+        "image_url": "https://www.aljazeera.com/wp-content/uploads/2026/03/2026-02-28T100535Z_1207820246_RC2XUJA1XO4R_RTRMADP_3_IRAN-CRISIS-BAHRAIN-1-1772438251.jpg?resize=1920%2C1440",
+        "image_path": "images/201120585ed7.jpg",
+        "title": "伊朗导弹袭海湾城市后 海湾国家会否参战成两难"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_051",
+    "title": "冲突冲击印度科技业：支出放缓与运营成本上升担忧",
+    "image_path": "images/cefc40494ef7.jpg",
+    "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-208340,resizemode-75,msid-128924211/tech/information-tech/iran-israel-war-ai-hit-tech-companies-fear-slowdown-in-spends.jpg",
+    "news": [
+      {
+        "story_id": "6267aaefc03c905c62a71c236c744b78955fb1c12a2400b4c963eb8af804eca9",
+        "url": "https://economictimes.indiatimes.com/tech/information-tech/iran-israel-war-ai-hit-tech-companies-fear-slowdown-in-spends/articleshow/128924211.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-208340,resizemode-75,msid-128924211/tech/information-tech/iran-israel-war-ai-hit-tech-companies-fear-slowdown-in-spends.jpg",
+        "image_path": "images/cefc40494ef7.jpg",
+        "title": "伊以冲突：受AI冲击的科技企业担忧支出放缓"
+      },
+      {
+        "story_id": "8605a247147450cf25e9998cf85fa027842c41fcb49e724c12dae542bccb388e",
+        "url": "https://economictimes.indiatimes.com/tech/information-tech/iran-conflict-ai-hit-tech-companies-fear-slowdown-in-spends/articleshow/128924211.cms",
+        "image_url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-208340,resizemode-75,msid-128924211/tech/information-tech/iran-israel-war-ai-hit-tech-companies-fear-slowdown-in-spends.jpg",
+        "image_path": "images/c89c6d872120.jpg",
+        "title": "伊朗冲突：受AI冲击的科技企业担忧支出放缓"
+      },
+      {
+        "story_id": "b44dbc40ab87948e6706d8d57f14b2e13bd99090d693ffda79529c977829711a",
+        "url": "https://economictimes.indiatimes.com/tech/newsletters/morning-dispatch/iran-crisis-india-impact-pe-firms-dial-up-saas-deals/articleshow/128932484.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128932548,width-1070,height-580,imgsize-16054,overlay-ettech/editionshow.jpg",
+        "image_path": "images/287adcc5f2c2.jpg",
+        "title": "伊朗危机冲击印度经济 私募加码SaaS交易"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_052",
+    "title": "伊朗袭击升级：海湾多国能源设施停运",
+    "image_path": "images/0e014b195284.jpg",
+    "image_url": "https://www.thenationalnews.com/resizer/v2/PDOR2WU4QVSSZQAPNEOVGAT5NI.jpg?smart=true&auth=52058bb49077c517a9071a68ad1ac5622b2ca17c41b1b14663251a6fd53883ff&width=1200&height=630",
+    "news": [
+      {
+        "story_id": "7870d61e9bcacd4af381cfda49b3c886f6f6e9fd688ddc767a542fbf8865fd76",
+        "url": "https://www.thenationalnews.com/business/energy/2026/03/02/iran-attacks-saudi-oil-qatar-gas/",
+        "image_url": "https://www.thenationalnews.com/resizer/v2/PDOR2WU4QVSSZQAPNEOVGAT5NI.jpg?smart=true&auth=52058bb49077c517a9071a68ad1ac5622b2ca17c41b1b14663251a6fd53883ff&width=1200&height=630",
+        "image_path": "images/0e014b195284.jpg",
+        "title": "伊朗新一轮袭击升级对全球最大油气枢纽的威胁"
+      },
+      {
+        "story_id": "a021e3cfc85732299c5bbc39ac1c1128f90ea58553b0d475d4d23f311ffa53f3",
+        "url": "https://economictimes.indiatimes.com/news/international/business/iran-vs-us-israel-conflict-major-saudi-refinery-iraqi-kurdish-and-israeli-oil-gas-fields-shut-amid-mideast-strikes/articleshow/128946696.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128947017,width-1200,height-630,imgsize-61468,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/0702b05e2c85.jpg",
+        "title": "美伊冲突致沙特最大炼油厂与多国能源设施停运"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_053",
+    "title": "伊以冲突背景下肯尼迪反战名言再引关注",
+    "image_path": "images/f6c8c149784b.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128948428,width-1200,height-630,imgsize-1994825,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "a9b9b544737a45caee538e117d96f521bd369ebcb11a4a3d4fe3726cefcb4758",
+        "url": "https://economictimes.indiatimes.com/news/new-updates/todays-quote-by-john-f-kennedy-amid-iran-israel-conflict-mankind-must-put-an-end-to-war-before-/articleshow/128947538.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128948428,width-1200,height-630,imgsize-1994825,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f6c8c149784b.jpg",
+        "title": "伊以冲突背景下肯尼迪反战名言再引关注"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_054",
+    "title": "伊朗沙赫德无人机将恐怖带到海湾上空",
+    "image_path": "images/bd7d3f5b1080.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/09db99767fe8d63dd504cc6afac2fcc4d3ef9613/199_6_939_751/master/939.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=53a8c9b5442cd8a6df0411262617d917",
+    "news": [
+      {
+        "story_id": "a9e20012b433e9b22085f8e0d98cb2b0ca3c478c1d033456cebb4150ad74ce4b",
+        "url": "https://www.theguardian.com/world/2026/mar/02/iran-unleashes-hundreds-of-drones-aimed-at-targets-across-middle-east",
+        "image_url": "https://i.guim.co.uk/img/media/09db99767fe8d63dd504cc6afac2fcc4d3ef9613/199_6_939_751/master/939.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=53a8c9b5442cd8a6df0411262617d917",
+        "image_path": "images/bd7d3f5b1080.jpg",
+        "title": "伊朗沙赫德无人机将恐怖带到海湾上空"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_055",
+    "title": "穆迪：海峡中断或引发亚太与新兴经济体能源通胀冲击",
+    "image_path": "images/1987f4fc1d7e.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128938327,width-1200,height-630,imgsize-72932,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "add7ae4b81c0f893288f777f39ac83c03956cdbff78e311941229fd75362ea04",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/iran-israel-war-asia-richest-economies-exposed-as-lion-share-of-middle-east-oil-flows-east-through-strait-of-hormuz/articleshow/128937789.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128938327,width-1200,height-630,imgsize-72932,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/1987f4fc1d7e.jpg",
+        "title": "穆迪分析：亚太发达经济体面临霍尔木兹中断冲击"
+      },
+      {
+        "story_id": "ed859c14e8e6b72924b4355258e88edf1b06a09ced299fce7b400babc2703220",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/israel-iran-war-escalating-hostilities-in-the-middle-east-risk-renewed-energy-inflation-shocks-moodys-says/articleshow/128940597.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128941128,width-1200,height-630,imgsize-146926,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/6e96d06b59d5.jpg",
+        "title": "穆迪：中东冲突升级或引发新一轮能源与通胀冲击"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_056",
+    "title": "全球油价飙至80美元，印度汽柴油价预计暂不调整",
+    "image_path": "images/585b2c919f69.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128950060,width-1200,height-630,imgsize-26304,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "aeff1e0ff2b5ba67ff5aede745ebe4f6e517290156a387fcfcc36a326925c8d4",
+        "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-unlikely-to-see-petrol-diesel-price-hike-despite-global-oil-prices-spiking-to-80/articleshow/128949937.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128950060,width-1200,height-630,imgsize-26304,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/585b2c919f69.jpg",
+        "title": "全球油价飙至80美元，印度汽柴油价预计暂不调整"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_057",
+    "title": "以色列空袭黎巴嫩真主党，伊朗冲突扩大",
+    "image_path": "images/288b9eef362c.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128935652,width-1200,height-630,imgsize-54382,overlay-etdefence/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "be547a72fc8a0ab10d309a7887cd0741364df4f8b0968c4e5f31235712a868ea",
+        "url": "https://economictimes.indiatimes.com/news/defence/israel-strikes-lebanon-following-hezbollah-attacks-widening-iran-conflict/articleshow/128935605.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128935652,width-1200,height-630,imgsize-54382,overlay-etdefence/articleshow.jpg",
+        "image_path": "images/288b9eef362c.jpg",
+        "title": "以色列空袭黎巴嫩真主党，伊朗冲突扩大"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_058",
+    "title": "油价会否破百？机构警告中断持续或推至100-120美元",
+    "image_path": "images/8ee860e2c7a9.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128946899,width-1200,height-630,imgsize-51298,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "c72ab756dbe7e2283aa49014a402f2bcb2c16f523ab8fd7a55af65db60c072ad",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579416.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/02/83bd74ebf4df4579b495a92966304266.jpg",
+        "image_path": "images/10579416.jpg",
+        "title": "美以袭击伊朗使油价飙升，外媒：或引发多年来最严重石油冲击"
+      },
+      {
+        "story_id": "cc8909e6aa48136a98507a1d96977f92d48f0ebbde235e29ca66d95c9c833089",
+        "url": "https://economictimes.indiatimes.com/news/international/us/can-oil-price-reach-100-and-why-are-airline-stocks-and-shares-falling-now-oil-price-prediction-analysts-insights-market-outlook-explained-heres-airline-stocks-biggest-losers-list-what-should-investors-do-now/articleshow/128946483.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128946899,width-1200,height-630,imgsize-51298,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/8ee860e2c7a9.jpg",
+        "title": "油价能否冲上100美元、航空股缘何下跌？分析师解读"
+      },
+      {
+        "story_id": "d0b630ef40ac306df6ca3fd94ee3f1b53ddcebceff82ba35377be0c677b6b5a0",
+        "url": "https://economictimes.indiatimes.com/news/international/us/oil-prices-to-touch-120-oil-price-today-surges-after-iran-strikes-saudi-aramco-refinery-brent-jumps-above-80-will-inflation-and-gasoline-prices-rise-next/articleshow/128946350.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128946412,width-1200,height-630,imgsize-183820,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/cd0dee3b6eef.jpg",
+        "title": "油价要冲120美元？伊朗袭沙特阿美炼油厂后布伦特破80"
+      },
+      {
+        "story_id": "d6cdb1ea9985c24d4f19bbf416b5e5a76d429c689b07064f9f050e0145351744",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579565.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10579565.jpg",
+        "title": "（财经天下）霍尔木兹海峡航道受阻 战事情况影响油价后市"
+      },
+      {
+        "story_id": "ebbcdd4a6bc221e8ddbbab73555a2db50dfa91d1ef1409921c6c0ff02c807eb0",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-could-top-usd-100-as-strait-of-hormuz-closure-halts-flows/articleshow/128941241.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128941241,width-1200,height-630,imgsize-109130,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/db71e42ceabf.jpg",
+        "title": "霍尔木兹海峡断流 油价或上破每桶100美元"
+      },
+      {
+        "story_id": "fbb79f1bd9c65facf0a741e534cb64c0662e9b60fed573ada9a38bbbee10bccc",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-prices-expected-to-stay-high-for-days-all-eyes-on-strait-of-hormuz-flows/articleshow/128934293.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128934315,width-1200,height-630,imgsize-50370,overlay-etmarkets/articleshow.jpg",
+        "image_path": "images/27826be30083.jpg",
+        "title": "油价料连日高企 市场紧盯霍尔木兹海峡输运"
+      },
+      {
+        "story_id": "da99619b91eb616266801174fbdbd6d489ec65299e73297d275875c46e5b2b30",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10580251.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10580251.jpg",
+        "title": "“不许一滴石油流出”！原油价格会涨到哪？"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_059",
+    "title": "美防长称不会深陷伊朗战事，但不排除派地面部队",
+    "image_path": "images/a5a05624013b.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/be809130af1bae17a09142437f90d4a4184a82d7/468_0_2506_2005/master/2506.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=fd7d6bcd67093cf032c9ea8ef4cb147b",
+    "news": [
+      {
+        "story_id": "cdda9614fb70a99603af190941e0a2beef21570fb8eef40c94ad8f72882810ba",
+        "url": "https://www.theguardian.com/world/2026/mar/02/hegseth-iran-war-first-remarks",
+        "image_url": "https://i.guim.co.uk/img/media/be809130af1bae17a09142437f90d4a4184a82d7/468_0_2506_2005/master/2506.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=fd7d6bcd67093cf032c9ea8ef4cb147b",
+        "image_path": "images/a5a05624013b.jpg",
+        "title": "美防长称不会深陷伊朗战事，但不排除派地面部队"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_060",
+    "title": "伊朗革命卫队称导弹击中以总理办公室 局势持续升级",
+    "image_path": "images/91536222f004.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128943861,width-1200,height-630,imgsize-111234,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "d05c74822266f0dc12073468ed6846f5f174c89858f9d69146be2c0cfb284b7e",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/israeli-prime-minister-benjamin-netanyahu-office-reportedly-targeted-in-iran-strike-irgc-claims-middle-east-war/articleshow/128943758.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128943861,width-1200,height-630,imgsize-111234,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/91536222f004.jpg",
+        "title": "伊朗革命卫队称导弹击中以总理办公室 局势持续升级"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_061",
+    "title": "霍尔木兹海峡紧张局势对阿联酋油价食品价影响",
+    "image_path": "images/f15c31d9dec1.jpg",
+    "image_url": "https://media.assettype.com/gulfnews%2F2025-06-22%2Fwjake7t3%2F_1x_1.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+    "news": [
+      {
+        "story_id": "ea20841a743c10d9aa97bffa97ba0fa742d3ebb1fab8732f348adb4cb97bb5a0",
+        "url": "https://gulfnews.com/business/markets/from-fuel-to-groceries-how-hormuz-tensions-could-affect-uae-households-1.500460553",
+        "image_url": "https://media.assettype.com/gulfnews%2F2025-06-22%2Fwjake7t3%2F_1x_1.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+        "image_path": "images/f15c31d9dec1.jpg",
+        "title": "霍尔木兹海峡紧张局势对阿联酋油价食品价影响"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_062",
+    "title": "私人飞机价格飙升，富人争相撤离迪拜",
+    "image_path": "images/33143a43acc2.jpg",
+    "image_url": "https://i.guim.co.uk/img/media/7f4769776b49be84257d46e6171ad971c0f836aa/510_0_6021_4817/master/6021.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=438c35a36f76cd877b57feff963b05f7",
+    "news": [
+      {
+        "story_id": "ebd8cd9bd0d975686f2492d1ce5a07c269ee75f9c4491a4466b39f7f898bb71a",
+        "url": "https://www.theguardian.com/world/2026/mar/02/dubai-private-jet-prices-soar-tourists-stuck-wealthy-leave",
+        "image_url": "https://i.guim.co.uk/img/media/7f4769776b49be84257d46e6171ad971c0f836aa/510_0_6021_4817/master/6021.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=438c35a36f76cd877b57feff963b05f7",
+        "image_path": "images/33143a43acc2.jpg",
+        "title": "私人飞机价格飙升，富人争相撤离迪拜"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_063",
+    "title": "战争推高美英零售燃油价格",
+    "image_path": "images/29026e9daf40.jpg",
+    "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2248589851-1.jpg?c=16x9&q=w_800,c_fill",
+    "news": [
+      {
+        "story_id": "ef6011de3c1baa4000e74b1ae013c82c46a607d635bebcda89f50eb5415a0336",
+        "url": "https://www.cnn.com/2026/03/02/business/gas-prices-iran-war",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2248589851-1.jpg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/29026e9daf40.jpg",
+        "title": "对伊战争持续下美国汽油价格走向观察"
+      },
+      {
+        "story_id": "f56e06722e0b8ca5b103b1b38d044de5ec79f64d6a6129e4f1abb0f8aa06442e",
+        "url": "https://www.bbc.co.uk/news/articles/c20zgjzz0e4o",
+        "image_url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/8143/live/f8d0c8b0-7572-11f1-b976-0b9c15b0ccfc.jpg",
+        "image_path": "images/fc1cd0076caf.jpg",
+        "title": "美伊达成协议后英国汽油与柴油价格变化"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_064",
+    "title": "美军称三架F-15E战机被科威特防空误击坠毁",
+    "image_path": "images/69c907949991.jpg",
+    "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/still-22413456-1734-737-still.jpg?c=16x9&q=w_800,c_fill",
+    "news": [
+      {
+        "story_id": "f306b5440fb2bc63e06cabba5715d3791a4452682b7a6577902028e89eaffc40",
+        "url": "https://www.cnn.com/2026/03/02/middleeast/us-kuwait-aircraft-crash-iran-intl-hnk",
+        "image_url": "https://media.cnn.com/api/v1/images/stellar/prod/still-22413456-1734-737-still.jpg?c=16x9&q=w_800,c_fill",
+        "image_path": "images/69c907949991.jpg",
+        "title": "美军称三架F-15E战机被科威特防空误击坠毁"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_065",
+    "title": "伊朗冲突扰乱全球航运：油轮受损搁浅，保险商撤保",
+    "image_path": "images/f4a8da6a00c2.jpg",
+    "image_url": "https://img.etimg.com/thumb/msid-128948550,width-1200,height-630,imgsize-230654,overlay-economictimes/articleshow.jpg",
+    "news": [
+      {
+        "story_id": "f9003a505e8903d3963f02282ec2602b0118928d222ebdbf03a423eb4b5f349e",
+        "url": "https://economictimes.indiatimes.com/industry/transportation/shipping-/-transport/iran-conflict-disrupts-global-shipping-as-tankers-are-stranded-damaged/articleshow/128948456.cms",
+        "image_url": "https://img.etimg.com/thumb/msid-128948550,width-1200,height-630,imgsize-230654,overlay-economictimes/articleshow.jpg",
+        "image_path": "images/f4a8da6a00c2.jpg",
+        "title": "伊朗冲突扰乱全球航运：油轮受损搁浅，保险商撤保"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_066",
+    "title": "A股油气板块暴涨：三桶油历史首次集体涨停",
+    "image_path": "images/10579887.jpg",
+    "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/0caa9ca6acc94828a24c0da23da71c33.jpg",
+    "news": [
+      {
+        "story_id": "36f3b573472940bb4b3a7489eb5f695882d2ef5cdf65fad143b38c4ab3f7a144",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579597.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/02/a227499ab9ca4a0f9c2577bfa987b6cb.jpg",
+        "image_path": "images/10579597.jpg",
+        "title": "历史首次！中国石油、中国石化、中国海油一起涨停"
+      },
+      {
+        "story_id": "6768d19bf1c75e98cf4721b8fba5faedc7f195d602cbab48fdc821321314108f",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579475.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10579475.jpg",
+        "title": "A股沪指3月“开门红” “三桶油”集体涨停"
+      },
+      {
+        "story_id": "92d1a04da24a21608f4c5c6de14faec49ce917d983a46311215f0e4707856d0f",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579352.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/02/4077977f533d4814aee9c60264415905.jpg",
+        "image_path": "images/10579352.jpg",
+        "title": "油气股午后掀涨停潮 中国石油总市值超2万亿"
+      },
+      {
+        "story_id": "294039e51a3b2609b6d995c6f5809f81eb2396a36dfecb97037464bdbd681f9c",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10579887.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/0caa9ca6acc94828a24c0da23da71c33.jpg",
+        "image_path": "images/10579887.jpg",
+        "title": "“三桶油”再爆发！石油基金LOF复牌涨停，原油期货强势"
+      },
+      {
+        "story_id": "c586187a878f485031e55f482062d11a513d6d0783cf60839922925e1fc201ea",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10579829.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/0e4da6d3cfde4865a94cdf68f4e80f48.jpg",
+        "image_path": "images/10579829.jpg",
+        "title": "多只油气主题ETF涨停，有基金年内收益超40%，还能上车吗？"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_067",
+    "title": "冲突下黄金与资产价格展望：避险与通胀双驱动",
+    "image_path": "images/10579984.jpg",
+    "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/569d286b6e09429693f6e9258d1a3212.jpg",
+    "news": [
+      {
+        "story_id": "352fbd05eb79bdfbc65e19778ae0d863a6243cfd043a139232668a762628f15d",
+        "url": "http://www.chinanews.com.cn/cj/2026/02-28/10578027.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10578027.jpg",
+        "title": "白银大涨！黄金创月内新高，油价也涨了"
+      },
+      {
+        "story_id": "7b69e1046e18501b254d6d91c41cbd7af5c928d9ffb904445ac3e9a72fe7ae15",
+        "url": "http://www.chinanews.com.cn/cj/2026/02-28/10578474.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10578474.jpg",
+        "title": "美以袭击伊朗，如何影响股市、金价、油价？"
+      },
+      {
+        "story_id": "f8ddbfabb2c40512e29ae0282941856b1977733ac37fb7d344ba57781456f3ae",
+        "url": "http://www.chinanews.com.cn/cj/2026/02-28/10578473.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/02/28/df438e7273b0454b9a267569cfd35112.png",
+        "image_path": "images/10578473.png",
+        "title": "美伊局势升级如何影响金价？专家：未来24–48小时是关键观察期"
+      },
+      {
+        "story_id": "26b158a24870de9287b0fbee572c2290dec788cab10e036b35bc254fc5d2be62",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-01/10578768.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/01/8749d60ce0764bdfaf2be2f47fb0574f.jpg",
+        "image_path": "images/10578768.jpg",
+        "title": "美以袭击伊朗后，为何黄金暗盘价格却跌了？"
+      },
+      {
+        "story_id": "9ee3a01381b6199eecfb619ae0865633f76dad7de53f05a0a8a6ca8d2154f1ba",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10579984.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/569d286b6e09429693f6e9258d1a3212.jpg",
+        "image_path": "images/10579984.jpg",
+        "title": "金价涨不动了？"
+      }
+    ],
+    "image_note": "保留原记录中的黄金资料图；只作黄金主题配图，不表示具体价格变化的现场图。"
+  },
+  {
+    "event_id": "evt_068",
+    "title": "战事第四日：德黑兰凌晨再遭袭、以色列双线打击真主党",
+    "image_path": "images/10579727.jpeg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+    "news": [
+      {
+        "story_id": "db2233e26ba5a1f0b423a2c6cd480216ba30b769237214cd259eeba95062c301",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-03/10579727.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579727.jpeg",
+        "title": "德黑兰凌晨再遭袭 美行动规模持续扩大 伊称做好长期战争准备"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://n.sinaimg.cn/finance/crawl/119/w550h369/20260303/6b6e-4752c09fbbaf3f5c7983de8e9462673e.png",
+        "article_url": "https://finance.sina.com.cn/roll/2026-03-03/doc-inhpsavw7731361.shtml",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同篇央视报道的转载页配图；替换旧库中误取的推荐栏飞机照片。"
+      }
+    ],
+    "image_note": "同篇央视报道的转载页配图；替换旧库中误取的推荐栏飞机照片。"
+  },
+  {
+    "event_id": "evt_069",
+    "title": "中东冲突推高油轮运费至历史新高：日收益达42.4万美元",
+    "image_path": "images/10580015.jpg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+    "news": [
+      {
+        "story_id": "491660ed1296b306ea7527cd37bd5aaeefb2e748e8104d23787b83f93813ddb9",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10580015.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10580015.jpg",
+        "title": "中东紧张局势推高油轮运费至历史新高"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://image.ajunews.com/content/image/2026/03/03/20260303113352533639.jpg",
+        "article_url": "https://www.ajudaily.com/view/20260303120370953",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同一运费上涨事件报道中的 VLCC 资料图；原报道署名韩华海洋。"
+      }
+    ],
+    "image_note": "同一运费上涨事件报道中的 VLCC 资料图；原报道署名韩华海洋。"
+  },
+  {
+    "event_id": "evt_070",
+    "title": "泰国暂停石油出口并设立能源紧急情况监测中心",
+    "image_path": "images/10579086.jpeg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+    "news": [
+      {
+        "story_id": "f8a3086f858b0a4ab3df8b95b6197dc6f451a9f582d52c12571e6b36863d3114",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-02/10579086.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579086.jpeg",
+        "title": "泰国暂停石油出口"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://media.nationthailand.com/uploads/images/md/2026/03/Xo0rKvIBln0t2n6ARCQ6.webp",
+        "article_url": "https://www.nationthailand.com/business/trade/40063166",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同日泰国暂停石油出口事件的当地媒体报道配图。"
+      }
+    ],
+    "image_note": "同日泰国暂停石油出口事件的当地媒体报道配图。"
+  },
+  {
+    "event_id": "evt_071",
+    "title": "高盛：霍尔木兹海峡中断一个月欧洲天然气价格或飙升130%",
+    "image_path": "images/10579113.jpg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+    "news": [
+      {
+        "story_id": "c48e3cb7370e12254ff57490ef78f099f9fa6828ddda625fa75e7f41f083de17",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-02/10579113.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/2b2d52a9-f457-4fb7-9147-bd3ba769b38a_700x1000_zsite_sl.jpg",
+        "image_path": "images/10579113.jpg",
+        "title": "高盛：若霍尔木兹海峡中断一个月 欧洲天然气价格或飙升130%"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://d32r1sh890xpii.cloudfront.net/news/1200x675/2026-03-02_kptt4c7wai.jpg",
+        "article_url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Asian-and-European-LNG-Prices-Could-Jump-130.html",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同一高盛天然气价格情景分析报道的配图，不代表价格预测已实现。"
+      }
+    ],
+    "image_note": "同一高盛天然气价格情景分析报道的配图，不代表价格预测已实现。"
+  },
+  {
+    "event_id": "evt_072",
+    "title": "野村测算：海峡封锁或使日本GDP最多下降0.65%",
+    "image_path": "images/10580424.jpg",
+    "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/6625c7ee00114b9596bae159f271e1f7.jpg",
+    "news": [
+      {
+        "story_id": "28bd5e0920da79b77bcecd1046ae942ee83ec1854d4bd9253adfcffd9d3cd3b6",
+        "url": "http://www.chinanews.com.cn/cj/2026/03-03/10580424.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/6625c7ee00114b9596bae159f271e1f7.jpg",
+        "image_path": "images/10580424.jpg",
+        "title": "美伊开战，日本先撑不住了"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_073",
+    "title": "经济学家警告：美以袭击伊朗或引发全球粮食危机",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "5a13459593b45088fe79603824eb6fc5bbd75e74630d070467ddb641f19223fa",
+        "url": "http://www.chinanews.com.cn/gj/shipin/2026/03-01/news1047526.shtml",
+        "image_url": null,
+        "image_path": null,
+        "title": "美以袭击伊朗或引发全球粮食危机丨园来如此"
+      }
+    ],
+    "image_note": "从原视频页面的视频检索元数据恢复缩略图，未下载视频。"
+  },
+  {
+    "event_id": "evt_074",
+    "title": "伊朗外长：新最高领袖或一两日内选出、伊朗无意封锁霍尔木兹海峡",
+    "image_path": "images/10579017.jpeg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+    "news": [
+      {
+        "story_id": "227c094b3c339c0310edefb198dcf87db36dfd6390d77a9f68d9e2dec45bf6a5",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10579017.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10579017.jpeg",
+        "title": "伊朗外长：新任最高领袖可能在一两天内选出，伊朗不会“封锁”霍尔木兹海峡"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://i.abcnewsfe.com/a/ec8f19fa-1225-4936-a435-ab4b30e0dc18/TW-ARAGHCHI-20260301-ABC-JH_1772377237268_hpMain_16x9.jpeg?w=1600",
+        "article_url": "https://abcnews.com/Politics/iranian-foreign-minister-defending/story?id=130650156",
+        "source_kind": "related_report_illustration",
+        "caption": "阿拉格齐同日接受 ABC 采访的画面，仅作人物资料图；不是半岛电视台原访谈截图。"
+      }
+    ],
+    "image_note": "阿拉格齐同日接受 ABC 采访的画面，仅作人物资料图；不是半岛电视台原访谈截图。"
+  },
+  {
+    "event_id": "evt_075",
+    "title": "台当局称台胞随大陆撤侨“有风险”引争议",
+    "image_path": "images/10579993.png",
+    "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/2f34c18b41f14f0c957d578e0a2a38d0.png",
+    "news": [
+      {
+        "story_id": "a5fbb7ba6e2455c7a21c8c077c5665d848509557a45fdef82f3d999d5e321c31",
+        "url": "http://www.chinanews.com.cn/gn/2026/03-03/10579993.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/cmshd/2026/03/03/2f34c18b41f14f0c957d578e0a2a38d0.png",
+        "image_path": "images/10579993.png",
+        "title": "中东战火升级，台当局竟称台胞随大陆撤侨“有风险”引争议"
+      }
+    ]
+  },
+  {
+    "event_id": "evt_076",
+    "title": "欧盟延长“阿斯皮德斯”红海护航行动期限",
+    "image_path": "images/10575600.jpeg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+    "news": [
+      {
+        "story_id": "50cd8717069b8355ba0212ed6cba38724ca133bca4b2e3d78733f54226384718",
+        "url": "http://www.chinanews.com.cn/gj/2026/02-24/10575600.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10575600.jpeg",
+        "title": "欧盟延长红海护航行动期限"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://api.brusselstimes.com/wp-content/uploads/2026/02/0f90da7b-aspides-1024x657.jpg",
+        "article_url": "https://www.brusselstimes.com/1987705/eu-extends-naval-mission-to-protect-red-sea-shipping-until-2027",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同一延长护航行动事件报道配图，原报道署名 EUNAVFOR ASPIDES。"
+      }
+    ],
+    "image_note": "同一延长护航行动事件报道配图，原报道署名 EUNAVFOR ASPIDES。"
+  },
+  {
+    "event_id": "evt_077",
+    "title": "油轮硬闯霍尔木兹海峡被击中并开始沉没",
+    "image_path": "images/10578891.jpeg",
+    "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+    "news": [
+      {
+        "story_id": "8f4f63d853bbb6597cfabc14cef1a7234a487aec7ea6147558e7b7222d5020bb",
+        "url": "http://www.chinanews.com.cn/gj/2026/03-01/10578891.shtml",
+        "image_url": "https://i2.chinanews.com.cn/simg/ypt/2026/260925/599fc970-c210-4885-8a29-dd8e9307407b_700x1000_zsite_sl.jpeg",
+        "image_path": "images/10578891.jpeg",
+        "title": "一艘试图通过霍尔木兹海峡的油轮被击中"
+      }
+    ],
+    "reject_original_image": true,
+    "editorial_review": "旧记录图片来自原站推荐/推广区域，与该新闻不匹配；原正文无内嵌图片，改用经核对的对应报道配图或明确注明的人物资料图。",
+    "recovery_images": [
+      {
+        "image_url": "https://media.bjnews.com.cn/cover/2026/03/01/5692292298973458022.jpg",
+        "article_url": "https://m.bjnews.com.cn/detail/1772372705129522.html",
+        "source_kind": "same_event_report_illustration",
+        "caption": "同一事件的新京报视频新闻封面，未下载视频或据此核验船舶身份。"
+      }
+    ],
+    "image_note": "同一事件的新京报视频新闻封面，未下载视频或据此核验船舶身份。"
+  },
+  {
+    "event_id": "evt_078",
+    "title": "视频解读：美伊开战如何冲击全球人的钱包",
+    "image_path": null,
+    "image_url": null,
+    "news": [
+      {
+        "story_id": "82cc7fe46a6ad9d1e61b197d4f6011724023d354eab0ef67847cb7a8a8b0c7b6",
+        "url": "http://www.chinanews.com.cn/shipin/2026/03-01/news1047535.shtml",
+        "image_url": null,
+        "image_path": null,
+        "title": "美伊开打，如何冲击全球人的钱包？一个视频带你看明白"
+      }
+    ],
+    "image_note": "从原视频页面的视频检索元数据恢复缩略图，未下载视频。"
+  }
+]

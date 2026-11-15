@@ -33,7 +33,7 @@ const emit = defineEmits<{
 const category = defineModel<'events' | 'ships'>({ default: 'events' })
 const shipFilter = defineModel<ShipGroup | 'all'>('shipFilter', { default: 'all' })
 const filteredShips = computed(() => props.ships.filter(ship => shipFilter.value === 'all' || shipGroup(ship.ship_type) === shipFilter.value))
-const eventView = ref<'timeline' | 'list'>('list')
+const eventView = ref<'timeline' | 'list'>('timeline')
 const failedCovers = reactive(new Set<string>())
 const sortedShips = computed(() => [...filteredShips.value].sort((a, b) => (a.name ?? a.mmsi).localeCompare(b.name ?? b.mmsi, 'zh-CN')))
 const shipListLimit = ref(100)
@@ -111,7 +111,7 @@ watch(eventView, view => { if (view === 'timeline') void nextTick(scrollToCurren
         <button v-for="event in events" :key="event.event_id" class="explorer-item event-item" :class="{ selected: selectedEventId === event.event_id }" @click="selectEvent(event)">
           <span class="explorer-item-cover" title="关联报道配图">
             <img v-if="!failedCovers.has(event.event_id)" :src="eventCoverUrl(event.event_id)" alt="" loading="lazy" decoding="async" @error="failedCovers.add(event.event_id)" />
-            <img v-else class="cover-fallback" :src="eventKind(event.event_type).icon" alt="" />
+            <span v-else class="news-cover-empty">暂无配图</span>
           </span>
           <span class="explorer-item-copy">
             <span class="explorer-item-title">{{ event.title }}</span>
@@ -132,9 +132,9 @@ watch(eventView, view => { if (view === 'timeline') void nextTick(scrollToCurren
               <button v-for="(event, i) in group.events" :key="event.event_id" class="dayline-card" :class="{ right: i % 2 === 1, selected: selectedEventId === event.event_id }" :title="`${event.title} · ${eventTimeText(event)}`" @click="selectEvent(event)">
                 <span class="event-category dayline-card-kind" :style="{ color: eventKind(event.event_type).color }"><img :src="eventKind(event.event_type).icon" alt="" />{{ eventKind(event.event_type).label }}</span>
                 <span class="dayline-card-content">
-                  <span class="dayline-card-cover" aria-hidden="true">
+                  <span class="dayline-card-cover" title="关联报道配图">
                     <img v-if="!failedCovers.has(event.event_id)" :src="eventCoverUrl(event.event_id)" alt="" loading="lazy" decoding="async" @error="failedCovers.add(event.event_id)" />
-                    <img v-else class="cover-fallback" :src="eventKind(event.event_type).icon" alt="" />
+                    <span v-else class="news-cover-empty">暂无配图</span>
                   </span>
                   <strong>{{ event.title }}</strong>
                 </span>

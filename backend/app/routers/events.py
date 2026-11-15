@@ -1,5 +1,6 @@
 import os
 import re
+import json
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -13,19 +14,27 @@ from backend.app.schemas import EventResponse, EventNewsResponse
 
 router = APIRouter(prefix="/events", tags=["events"])
 
-_COVER_PATH = re.compile(r"images/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|avif)\Z", re.IGNORECASE)
-_COVER_MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".avif": "image/avif"}
+_COVER_PATH = re.compile(r"images/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|avif|webp|gif)\Z", re.IGNORECASE)
+_COVER_MIME = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".avif": "image/avif", ".webp": "image/webp", ".gif": "image/gif"}
 
 
-def _event_cover_file(image_path: str | None) -> Path:
-    if not image_path or not _COVER_PATH.fullmatch(image_path):
-        raise HTTPException(status_code=404, detail="事件配图不存在")
+def _event_cover_file(image_path: str | None, *, event_id: str | None = None) -> Path:
     configured_root = os.getenv("NEWS_IMAGE_ROOT")
-    root = (Path(configured_root).expanduser() if configured_root else PROJECT_ROOT.parent / "news_raw_data").resolve()
-    image = (root / image_path).resolve()
-    if not image.is_relative_to(root) or not image.is_file():
+    root = (Path(configured_root).expanduser() if configured_root else PROJECT_ROOT / "data" / "news_covers").resolve()
+    manifest_path = root / "manifest.json"
+    if event_id and manifest_path.is_file():
+        try:
+            entry = json.loads(manifest_path.read_text(encoding="utf-8"))["events"].get(event_id, {})
+            if entry.get("status") == "available":
+                image_path = entry.get("image_path")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+            raise HTTPException(status_code=500, detail="事件配图索引不可用") from error
+    if not isinstance(image_path, str) or not _COVER_PATH.fullmatch(image_path):
         raise HTTPException(status_code=404, detail="事件配图不存在")
-    return image
+    image = (root / image_path).resolve()
+    if image.is_relative_to(root) and image.is_file():
+        return image
+    raise HTTPException(status_code=404, detail="事件配图不存在")
 
 
 @router.get("", response_model=list[EventResponse])
@@ -36,8 +45,10 @@ def get_events(db: Session = Depends(get_db)):
 
 @router.get("/{event_id}/cover", response_class=FileResponse)
 def get_event_cover(event_id: str, db: Session = Depends(get_db)):
-    image_path = db.scalar(select(Event.image_path).where(Event.event_id == event_id))
-    image = _event_cover_file(image_path)
+    event = db.execute(select(Event.image_path).where(Event.event_id == event_id)).first()
+    if event is None:
+        raise HTTPException(status_code=404, detail="事件不存在")
+    image = _event_cover_file(event[0], event_id=event_id)
     return FileResponse(
         image,
         media_type=_COVER_MIME[image.suffix.lower()],

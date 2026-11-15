@@ -159,7 +159,8 @@ declare const __API_BASE_URL__: string
 const API_BASE_URL = typeof __API_BASE_URL__ === 'undefined' ? 'http://127.0.0.1:8000' : __API_BASE_URL__
 
 export function eventCoverUrl(eventId: string): string {
-  return `${API_BASE_URL}/events/${encodeURIComponent(eventId)}/cover`
+  // New local assets must not reuse the previous one-hour cached illustrations.
+  return `${API_BASE_URL}/events/${encodeURIComponent(eventId)}/cover?v=20261115-project-covers`
 }
 
 export async function fetchShips():Promise<ApiShip[]>{

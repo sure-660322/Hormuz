@@ -108,6 +108,7 @@ button.primary:hover { color: #0b2639; background: #b9e8fa; border-color: transp
 .map-data-status, .snapshot-details > div, .legend-toggle, .news-edge-toggle,
 .map-instruction, .isolation-banner, .alert-toast, .area-suggest-bar,
 .workbench .leaflet-control-zoom, .workbench .leaflet-control-attribution,
+.workbench .leaflet-marker-icon.ship-cluster,
 .overview-stage .overview-section {
   background: var(--glass-fill);
   border: 1px solid var(--glass-edge);
@@ -115,6 +116,17 @@ button.primary:hover { color: #0b2639; background: #b9e8fa; border-color: transp
   backdrop-filter: var(--glass-filter);
   box-shadow: var(--shadow-panel);
 }
+/* Leaflet keeps ownership of marker position and size; only the material changes. */
+.workbench .leaflet-marker-icon.ship-cluster {
+  color: var(--ink);
+  border-radius: 50%;
+  box-shadow: var(--shadow-control);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.workbench .leaflet-marker-icon.ship-cluster:hover { border-color: var(--blue); }
+.workbench .leaflet-marker-icon.ship-cluster:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .workbench .topbar { position: relative; z-index: 3; grid-row: 1; display: grid; grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr); align-items: center; gap: 16px; margin-top: 12px; padding: 0 20px; border: 1px solid var(--glass-edge); border-radius: var(--radius-panel); background: var(--glass-fill); box-shadow: var(--shadow-panel); }
 .brand { gap: 12px; }
 .brand-logo { width: 36px; height: 36px; padding: 3px; border: 1px solid var(--glass-edge); border-radius: 12px; background: #e4f2fa; }
@@ -199,19 +211,14 @@ button.primary:hover { color: #0b2639; background: #b9e8fa; border-color: transp
 .event-category img { width: 14px; height: 14px; }
 .explorer-item.selected { border-color: var(--line); border-radius: 12px; background: var(--blue-soft); box-shadow: inset 2px 0 var(--blue); }
 .explorer-message { font-size: 14px; line-height: 1.8; }
-.dayline { padding: 8px 20px 20px; }
-.dayline::before, .dayline-card::after, .dayline-card.right::after { display: none; }
-.dayline-day h3 { justify-content: space-between; width: 100%; max-width: 100%; margin: 0 0 4px; padding: 12px 0; border: 0; border-radius: 0; background: var(--glass-content); color: var(--muted); box-shadow: none; font-size: 12px; font-weight: 500; }
-.dayline-day h3 small { font-size: 12px; }
-.dayline-day.current h3 { color: var(--blue); background: var(--glass-content); }
-.dayline-cards { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
-.dayline-card, .dayline-card.right { grid-column: 1; gap: 8px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
-.dayline-card.selected { padding-inline: 8px; border-color: var(--line); border-radius: 12px; box-shadow: inset 2px 0 var(--blue); }
-.dayline-card-content { gap: 12px; }
-.dayline-card-content strong { font-size: 14px; font-weight: 500; line-height: 1.7; }
-.dayline-card-cover { flex-basis: 56px; width: 56px; height: 56px; border-radius: 12px; }
-.dayline-card small, .dayline-card-kind, .dayline-jump, .untimed-events summary { font-size: 12px; }
-.dayline-jump { margin: 12px 20px; padding: 8px 12px; border-radius: 8px; }
+/* Keep the original date spine, connectors and width-dependent alternating cards. */
+.dayline-day h3 { border-color: var(--glass-edge); background: var(--glass-fill); box-shadow: var(--shadow-control); }
+.dayline-day.current h3 { background: var(--blue-soft); }
+.dayline-card { background: var(--glass-content); }
+.dayline-card:hover { background: var(--surface-raised); }
+.dayline-card.selected { background: var(--blue-soft); }
+.dayline-jump { background: var(--glass-control); }
+.news-cover-empty { padding: 4px; color: var(--muted); font-size: 10px; font-weight: 400; line-height: 1.5; text-align: center; }
 .workbench .news-dock .sidebar-resize-handle { right: 0; border-radius: 0; }
 
 /* Transparent reading areas preserve the same material across every panel. */
