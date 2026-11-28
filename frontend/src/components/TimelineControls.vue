@@ -198,7 +198,7 @@ onBeforeUnmount(() => {
             非实时 AIS</span
           >
         </div>
-        <div class="playback-buttons">
+        <div class="playback-buttons segmented">
           <button
             aria-label="回到起点"
             title="回到起点"
@@ -272,6 +272,7 @@ onBeforeUnmount(() => {
             :max="last"
             step="1"
             :value="modelValue"
+            :style="{ '--range-progress': last > 0 ? modelValue / last * 100 + '%' : '0%' }"
             :disabled="!hasFrames"
             aria-label="回放时间"
             :aria-valuetext="formatTime(current, true)"

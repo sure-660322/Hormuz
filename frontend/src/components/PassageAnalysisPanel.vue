@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChartColors } from '../composables/useChartColors'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts/core'
 import { BarChart } from 'echarts/charts'
@@ -337,6 +338,7 @@ async function showEvidenceOnMap(item: ApiPassageEvidence['items'][number]) {
 }
 
 // ------------------------------------------------------------- 图表
+const chartColors = useChartColors()
 const chartEl = ref<HTMLElement | null>(null)
 let chart: ReturnType<typeof echarts.init> | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -363,8 +365,8 @@ function singleSeries(): { option: ChartOption; empty: boolean } {
           ].join('<br/>')
         },
       },
-      xAxis: { type: 'category', data: daily.map((day) => day.day.slice(5)), axisLabel: { color: '#8B98A8', fontSize: 10 } },
-      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#8B98A8', fontSize: 10 }, splitLine: { lineStyle: { color: '#28323F' } } },
+      xAxis: { type: 'category', data: daily.map((day) => day.day.slice(5)), axisLabel: { color: chartColors.value.label, fontSize: 10 } },
+      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: chartColors.value.label, fontSize: 10 }, splitLine: { lineStyle: { color: chartColors.value.grid } } },
       series: [{
         type: 'bar', name: '确定通行次数', barMaxWidth: 28,
         data: daily.map((day) => day.passage_count),
@@ -408,8 +410,8 @@ function compareSeries(): { option: ChartOption; empty: boolean } {
           return lines.join('<br/>')
         },
       },
-      xAxis: { type: 'category', data: axis, axisLabel: { color: '#8B98A8', fontSize: 10 } },
-      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#8B98A8', fontSize: 10 }, splitLine: { lineStyle: { color: '#28323F' } } },
+      xAxis: { type: 'category', data: axis, axisLabel: { color: chartColors.value.label, fontSize: 10 } },
+      yAxis: { type: 'value', minInterval: 1, axisLabel: { color: chartColors.value.label, fontSize: 10 }, splitLine: { lineStyle: { color: chartColors.value.grid } } },
       series: [
         { type: 'bar', name: 'A 期', barMaxWidth: 20, itemStyle: { color: '#5AA2E8' }, data: a.map((day) => day.passage_count) },
         { type: 'bar', name: 'B 期', barMaxWidth: 20, itemStyle: { color: '#E8B14E' }, data: b.map((day) => day.passage_count) },
@@ -425,7 +427,7 @@ function renderChart() {
   chart.setOption(built.option, { replaceMerge: ['series', 'xAxis', 'yAxis'] })
 }
 
-watch([singleResult, compareResult, mode], async () => {
+watch([singleResult, compareResult, mode, chartColors], async () => {
   await nextTick()
   if (chartEl.value) renderChart()
 })
@@ -517,7 +519,7 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
 <template>
   <section class="passage-analysis" aria-label="通行分析">
     <div class="analysis-controls" @input="markDateEdit">
-      <div class="mode-switch" role="group" aria-label="分析模式">
+      <div class="mode-switch segmented" role="group" aria-label="分析模式">
         <button :class="{ active: mode === 'single' }" :aria-pressed="mode === 'single'" @click="mode = 'single'">单时段</button>
         <button :class="{ active: mode === 'compare' }" :aria-pressed="mode === 'compare'" @click="mode = 'compare'">A/B 比较</button>
       </div>
@@ -654,50 +656,49 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
 <style scoped>
 .passage-analysis { display: flex; flex-direction: column; gap: 12px; }
 .analysis-controls { display: flex; flex-direction: column; gap: 10px; }
-.mode-switch { display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: fit-content; }
+.mode-switch { display: inline-flex; gap: var(--space-1); width: fit-content; }
 .mode-switch button { padding: 6px 14px; background: transparent; color: var(--ink); border: 0; cursor: pointer; font-size: 13px; }
-.mode-switch button.active { background: var(--accent); color: #0d1117; }
 .date-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
-.date-row label, .direction-select { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8B98A8; }
+.date-row label, .direction-select { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .date-row fieldset { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
-.date-row legend { font-size: 11px; color: #8B98A8; padding: 0 4px; }
+.date-row legend { font-size: 11px; color: var(--muted); padding: 0 4px; }
 .passage-analysis input[type="date"], .passage-analysis select {
   background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px;
 }
 .type-select { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
 .type-select label { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); cursor: pointer; }
-.type-select small { color: #8B98A8; }
+.type-select small { color: var(--muted); }
 .type-all { font-weight: 600; }
 .query-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.query-row .primary { padding: 7px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #0d1117; font-weight: 600; cursor: pointer; }
+.query-row .primary { padding: 7px 18px; border-radius: 8px; border: 0; background: var(--control-strong); color: var(--on-accent); font-weight: 600; cursor: pointer; }
 .query-row .primary:disabled { opacity: 0.6; cursor: default; }
 .query-row button:not(.primary) { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.utc-note { font-size: 11px; color: #8B98A8; }
-.analysis-note { font-size: 12px; color: #8B98A8; margin: 0; }
+.utc-note { font-size: 11px; color: var(--muted); }
+.analysis-note { font-size: 12px; color: var(--muted); margin: 0; }
 .analysis-note.error { color: #E5A54B; }
 .analysis-result { display: flex; flex-direction: column; gap: 10px; }
 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .summary-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; }
 .summary-card strong { font-size: 20px; color: var(--ink); }
-.summary-card span { font-size: 11px; color: #8B98A8; }
+.summary-card span { font-size: 11px; color: var(--muted); }
 .analysis-chart { width: 100%; height: 220px; }
 .compare-table, .evidence-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .compare-table th, .compare-table td, .evidence-table th, .evidence-table td {
   border: 1px solid var(--line); padding: 5px 8px; text-align: left; color: var(--ink);
 }
-.compare-table th, .evidence-table th { background: var(--panel); color: #8B98A8; font-weight: 600; }
-.evidence-table td small { display: block; color: #8B98A8; }
-.evidence-table tr.uncertain td { color: #8B98A8; }
+.compare-table th, .evidence-table th { background: var(--panel); color: var(--muted); font-weight: 600; }
+.evidence-table td small { display: block; color: var(--muted); }
+.evidence-table tr.uncertain td { color: var(--muted); }
 .evidence-table button, .evidence-head button {
   padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px;
 }
 .evidence-block { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
 .evidence-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .evidence-head h4 { margin: 0; font-size: 13px; color: var(--ink); }
-.evidence-head label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8B98A8; }
+.evidence-head label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 .analysis-notes { margin: 0; padding-left: 18px; font-size: 12px; color: #E5A54B; display: flex; flex-direction: column; gap: 4px; }
-.limitations summary { cursor: pointer; font-size: 12px; color: #8B98A8; }
-.limitations ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: #8B98A8; display: flex; flex-direction: column; gap: 4px; }
+.limitations summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.limitations ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 .analysis-note button { margin-left: 8px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; }
 @media (max-width: 640px) {
   .summary-cards { grid-template-columns: repeat(2, 1fr); }

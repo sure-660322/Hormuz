@@ -83,13 +83,13 @@ watch(eventView, view => { if (view === 'timeline') void nextTick(scrollToCurren
       <p>查找历史新闻与船舶，点选后在地图中查看。</p>
       <ShipSearch :ships="filteredShips" :events="[...events, ...untimedEvents]" :loading="shipsLoading" @select="selectShip" @select-event="selectEvent" />
     </div>
-    <div class="explorer-tabs" role="group" aria-label="探索类别">
+    <div class="explorer-tabs segmented" role="group" aria-label="探索类别">
       <button :class="{ active: category === 'events' }" :aria-pressed="category === 'events'" @click="category = 'events'">新闻事件</button>
       <button :class="{ active: category === 'ships' }" :aria-pressed="category === 'ships'" @click="category = 'ships'">船舶</button>
     </div>
     <template v-if="category === 'events'">
       <div class="explorer-event-tools">
-      <div class="event-view-switch" role="group" aria-label="新闻事件展示方式">
+      <div class="event-view-switch segmented" role="group" aria-label="新闻事件展示方式">
         <button :class="{ active: eventView === 'timeline' }" :aria-pressed="eventView === 'timeline'" @click="eventView = 'timeline'">时间线</button>
         <button :class="{ active: eventView === 'list' }" :aria-pressed="eventView === 'list'" @click="eventView = 'list'">列表</button>
       </div>

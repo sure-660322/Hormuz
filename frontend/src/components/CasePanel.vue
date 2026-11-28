@@ -206,7 +206,7 @@ function showStageEvidence() {
         </details>
       </div>
     </header>
-    <div class="case-tabs" role="tablist" aria-label="案例阅读视图">
+    <div class="case-tabs segmented" role="tablist" aria-label="案例阅读视图">
       <button
         ref="tabProcessEl"
         type="button"
@@ -273,7 +273,7 @@ function showStageEvidence() {
               <span class="evidence-scope-label">范围：{{ scopeLabel }}</span>
               <button type="button" class="evidence-back" @click="setView('process')">返回过程</button>
             </div>
-            <div class="evidence-scope-switch" role="group" aria-label="证据范围">
+            <div class="evidence-scope-switch segmented" role="group" aria-label="证据范围">
               <button type="button" :class="{ active: scope === 'stage' }" :aria-pressed="scope === 'stage'" :disabled="!stage" @click="scopeChoice = 'stage'">当前阶段</button>
               <button type="button" :class="{ active: scope === 'all' }" :aria-pressed="scope === 'all'" @click="scopeChoice = 'all'">全部</button>
             </div>

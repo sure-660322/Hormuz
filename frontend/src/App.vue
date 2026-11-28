@@ -1370,14 +1370,14 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
 
 <template>
   <main ref="workbenchEl" class="workbench" :inert="guideOpen" :class="{ 'show-overview': workspaceMode === 'overview', 'detail-open': panelOpen, 'case-mode': caseOpen, 'case-docked': caseOpen && caseDetailsOpen, 'sidebar-collapsed': sidebarCollapsed, 'timeline-compact': timelineCompact, 'area-open': areaOpen, 'tool-open': !!rightTool, 'news-open-mobile': sidebarOpen && !sidebarCollapsed }" :style="workbenchStyle">
-    <header class="topbar">
+    <header class="topbar liquid-glass">
       <div class="brand">
         <img class="brand-logo" :src="logoUrl" alt="" aria-hidden="true" />
         <div>
           <h1 title="船舶轨迹与海事事件智能分析平台">海枢智航</h1>
         </div>
       </div>
-      <nav class="workspace-nav" aria-label="工作视图">
+      <nav class="workspace-nav segmented" :style="{ '--workspace-segment': caseOpen ? 2 : workspaceMode === 'explore' ? 1 : 0 }" aria-label="工作视图">
         <button data-tour="overview" :class="{ active: workspaceMode === 'overview' && !caseOpen }" :aria-current="workspaceMode === 'overview' && !caseOpen ? 'page' : undefined" @click="changeWorkspace('overview')">态势总览</button>
         <button :class="{ active: workspaceMode === 'explore' && !caseOpen }" :aria-current="workspaceMode === 'explore' && !caseOpen ? 'page' : undefined" @click="changeWorkspace('explore')">地图探索</button>
         <button data-tour="cases" :class="{ active: caseOpen }" :aria-current="caseOpen ? 'page' : undefined" @click="openCase">典型案例</button>
@@ -1395,7 +1395,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       v-show="!caseOpen"
       v-model="exploreCategory"
       v-model:ship-filter="shipFilter"
-      class="explorer-placement"
+      class="explorer-placement reading-surface"
       :class="{ 'mobile-open': sidebarOpen }"
       :events="filteredEvents"
       :ships="currentShips"
@@ -1437,8 +1437,8 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         @open-passage="passageOpen ? passageOpen = false : openPassageTool()"
         @open-area="areaOpen ? closeAreaPanel() : openAreaPanel()"
       />
-      <CaseNewsIndex v-if="caseOpen && caseDetailsOpen && caseNewsIndexOpen" :entries="caseNewsEntries" :loading="caseNewsLoading" :error="caseNewsError" @select="openNewsCase" @retry="loadCaseNews" @close="caseDetailsOpen = false" @exit="exitCase" />
-      <CasePanel v-else-if="caseOpen && caseDetailsOpen" :data="caseData" :news-entry="currentCaseNews" :case-id="caseId" @back="showCaseNews" :active-stage="caseStageId" :loading="caseLoading || caseSwitching" :error="caseError || realTrackError" :active="caseActive" :points-visible="realPointsVisible" :stage-status="caseStageStatus" :track="caseFullTrack" :at="time" :playing="casePlaying" :playback-stage-id="casePlaybackStageId" :playback-finished="casePlaybackFinished" @select="selectCaseStage" @play="playCaseStage" @pause="pauseCase" @seek="seekCaseTime" @locate="locateCaseTime" @toggle-points="realPointsVisible = !realPointsVisible" @close="caseDetailsOpen = false" @retry="retryCase" @exit="exitCase" />
+      <CaseNewsIndex class="reading-surface" v-if="caseOpen && caseDetailsOpen && caseNewsIndexOpen" :entries="caseNewsEntries" :loading="caseNewsLoading" :error="caseNewsError" @select="openNewsCase" @retry="loadCaseNews" @close="caseDetailsOpen = false" @exit="exitCase" />
+      <CasePanel class="reading-surface" v-else-if="caseOpen && caseDetailsOpen" :data="caseData" :news-entry="currentCaseNews" :case-id="caseId" @back="showCaseNews" :active-stage="caseStageId" :loading="caseLoading || caseSwitching" :error="caseError || realTrackError" :active="caseActive" :points-visible="realPointsVisible" :stage-status="caseStageStatus" :track="caseFullTrack" :at="time" :playing="casePlaying" :playback-stage-id="casePlaybackStageId" :playback-finished="casePlaybackFinished" @select="selectCaseStage" @play="playCaseStage" @pause="pauseCase" @seek="seekCaseTime" @locate="locateCaseTime" @toggle-points="realPointsVisible = !realPointsVisible" @close="caseDetailsOpen = false" @retry="retryCase" @exit="exitCase" />
       <button v-if="caseOpen && !caseDetailsOpen" class="case-reopen" @click="caseDetailsOpen = true">展开 {{ caseNewsIndexOpen ? '典型新闻' : caseDisplayTitle }} 案例栏</button>
       <MapView
         ref="mapView"
@@ -1565,7 +1565,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         @open-events="openExplorer('events')" @open-ships="openExplorer('ships')"
       />
     </section>
-    <div class="timeline-dock" data-tour="timeline" :class="{ compact: timelineCompact }">
+    <div class="timeline-dock liquid-glass" data-tour="timeline" :class="{ compact: timelineCompact }">
       <TimelineControls
         ref="timelineControls" :playback-end="caseActive ? caseAgentWindow?.end_at : undefined" :playback-start="caseActive ? caseAgentWindow?.start_at : undefined" :fast-duration-ms="caseActive ? CASE_PLAYBACK_DURATION_MS : undefined" @playing-change="onCasePlayingChange" @finished="casePlaybackFinished = caseActive"
         v-model="index" :frame-times="times" :snapshot-mode="isRealAis" :frame-ready="frameReady" :frame-error="snapshotError"
@@ -1575,7 +1575,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       />
     </div>
     <aside class="tool-dock" :class="{ open: !!rightTool }" :inert="!rightTool" aria-label="地图功能栏">
-      <div class="tool-dock-body">
+      <div class="tool-dock-body reading-surface">
       <LayersPopover
         v-if="layersOpen"
         v-model:layers="layers"

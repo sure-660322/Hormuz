@@ -8,31 +8,17 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --ink: #E6EDF3;
-  --muted: #8B98A8;
-  --line: #28323F;
-  --blue: #3B9EFF;
-  --panel: #151B23;
-  --page: #0D1117;
-  --subtle: #5D6B7A;
-  --wash: #1C242E;
   --amber: #D29922;
   --red: #E5534B;
   --green: #3FB950;
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / .35);
   /* 语义别名：交互选中与地图动作统一用 --accent；事件风险用 --risk（事件层自带）。 */
   --accent: var(--blue);
   --ok: var(--green);
   --warn: var(--amber);
   --danger: var(--red);
   /* 动效节奏（issue #31）：反馈 / 面板 / 地图三档，用户触发的短反馈优先。 */
-  --dur-feedback: 140ms;
-  --dur-panel: 220ms;
   --dur-map: 450ms;
   --ease-out: cubic-bezier(.2, .7, .3, 1);
-  --radius-s: 6px;
-  --radius-m: 8px;
-  --radius-l: 12px;
 }
 /* issue #55：案例栏停靠在地图工作区左侧，地图按真实剩余区域计算尺寸（ResizeObserver 自动校正）；收起后恢复默认边距。 */
 .workbench.case-mode { grid-template-columns: 0 minmax(0, 1fr); }
@@ -1546,29 +1532,18 @@ button.primary:hover {
   display: grid;
   place-items: center;
 }
-/* Mission-control tokens; map information stays brighter than the basemap. */
+/* Semantic severity colors follow the workspace theme. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --ink: #1F2328;
-  --muted: #59636E;
-  --line: #D1D9E0;
-  --wash: #EFF2F5;
-  --blue: #0969DA;
-  --panel: #FFFFFF;
-  --page: #F6F8FA;
-  --subtle: #818B98;
   --amber: #9A6700;
   --red: #CF222E;
   --green: #1A7F37;
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / .18);
 }
 .workbench { background: var(--page); color: var(--ink); }
-[data-theme='light'] button.primary { color: #fff; background: var(--blue); border-color: var(--blue); }
-[data-theme='light'] button.primary:hover { background: #0550AE; border-color: #0550AE; }
 .brand-logo { object-fit: contain; }
 .top-status { gap: 9px; }
 .top-status button { font-size: 11px; white-space: nowrap; }
-.map-legend { background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); }
+.map-legend { background: var(--panel); border: 1px solid var(--line); }
 .legend-events { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 14px; }
 .legend-event { display: inline-flex; align-items: center; gap: 5px; }
 .legend-event img { width: 15px; height: 15px; object-fit: contain; border-radius: 50%; background: color-mix(in srgb, var(--panel) 60%, transparent); border: 1px solid var(--line); }
@@ -1582,8 +1557,8 @@ button.primary:hover {
 .vessel-marker.muted, .incident-marker.muted, .ship-cluster.muted { opacity: .4; }
 .incident-marker, .incident-marker.selected { background: transparent; border: 0; box-shadow: none; text-shadow: none; }
 .incident-symbol { position: relative; width: var(--symbol, 28px); height: var(--symbol, 28px); display: grid; place-items: center; color: var(--risk); }
-/* 半透明毛玻璃底：去掉大面积纯白，深浅底图下都保留辨识度 */
-.incident-core { width: var(--core, 26px); height: var(--core, 26px); display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--panel) 48%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); border: 1.5px solid var(--risk); box-shadow: 0 1px 5px rgb(0 0 0 / .38); }
+/* 事件符号用半透明衬底保留地图细节。 */
+.incident-core { width: var(--core, 26px); height: var(--core, 26px); display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--panel) 48%, transparent); border: 1.5px solid var(--risk); box-shadow: 0 1px 5px rgb(0 0 0 / .38); }
 .incident-marker.selected .incident-core { background: color-mix(in srgb, var(--panel) 78%, transparent); }
 .incident-icon { width: var(--icon, 20px); height: var(--icon, 20px); object-fit: contain; display: block; filter: drop-shadow(0 0 1.5px rgb(0 0 0 / .35)); }
 .selection-corners { position: absolute; inset: -8px; background: linear-gradient(currentColor,currentColor) left top / 9px 2px no-repeat, linear-gradient(currentColor,currentColor) left top / 2px 9px no-repeat, linear-gradient(currentColor,currentColor) right top / 9px 2px no-repeat, linear-gradient(currentColor,currentColor) right top / 2px 9px no-repeat, linear-gradient(currentColor,currentColor) left bottom / 9px 2px no-repeat, linear-gradient(currentColor,currentColor) left bottom / 2px 9px no-repeat, linear-gradient(currentColor,currentColor) right bottom / 9px 2px no-repeat, linear-gradient(currentColor,currentColor) right bottom / 2px 9px no-repeat; }

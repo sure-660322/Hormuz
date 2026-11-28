@@ -14,10 +14,10 @@ defineEmits<{
 </script>
 
 <template>
-  <nav class="tool-rail" aria-label="地图工具栏">
+  <nav class="tool-rail liquid-glass" aria-label="地图工具栏">
     <button
       type="button"
-      :class="{ active: layersActive }"
+      :class="{ active: layersActive }" :aria-pressed="layersActive"
       title="图层"
       aria-label="图层"
       @click="$emit('open-layers')"
@@ -27,7 +27,7 @@ defineEmits<{
     </button>
     <button
       type="button"
-      :class="{ active: areaActive }"
+      :class="{ active: areaActive }" :aria-pressed="areaActive"
       title="区域分析"
       aria-label="区域分析"
       data-testid="tool-area"
@@ -36,13 +36,13 @@ defineEmits<{
       <img src="/icons/area-query.png" alt="" width="20" height="20" aria-hidden="true" />
       <span>区域</span>
     </button>
-    <button type="button" :class="{ active: passageActive }" title="通行分析" aria-label="通行分析" data-testid="tool-passage" @click="$emit('open-passage')">
+    <button type="button" :class="{ active: passageActive }" :aria-pressed="passageActive" title="通行分析" aria-label="通行分析" data-testid="tool-passage" @click="$emit('open-passage')">
       <img src="/icons/passage-analysis.png" alt="" width="20" height="20" aria-hidden="true" />
       <span>通行</span>
     </button>
     <button
       type="button"
-      :class="{ active: agentActive }"
+      :class="{ active: agentActive }" :aria-pressed="agentActive"
       title="智能体"
       aria-label="智能体"
       @click="$emit('open-agent')"

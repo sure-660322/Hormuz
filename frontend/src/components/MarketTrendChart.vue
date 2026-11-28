@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChartColors } from '../composables/useChartColors'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts/core'
 import { LineChart } from 'echarts/charts'
@@ -73,6 +74,7 @@ type CurveId = 'brent-price' | 'tanker-traffic'
 const exits = new Map<CurveId, { frame: number; started: number; opacity: number }>()
 const EXIT_DURATION = 400
 
+const chartColors = useChartColors()
 const chartEl = ref<HTMLElement | null>(null)
 let chart: ReturnType<typeof echarts.init> | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -92,8 +94,8 @@ function buildOption(): ChartOption {
       tooltip: { show: false },
       markLine: props.time ? {
         silent: true, symbol: 'none',
-        lineStyle: { color: '#A8B6C6', type: 'dashed', width: 1 },
-        label: { show: true, position: 'insideEndTop', formatter: '当前回放', color: '#A8B6C6', fontSize: 10 },
+        lineStyle: { color: chartColors.value.label, type: 'dashed', width: 1 },
+        label: { show: true, position: 'insideEndTop', formatter: '当前回放', color: chartColors.value.label, fontSize: 10 },
         data: [{ xAxis: Date.parse(props.time) }],
       } : undefined,
       markArea: {
@@ -102,7 +104,7 @@ function buildOption(): ChartOption {
         label: {
           show: true,
           position: 'insideTop',
-          color: '#8B98A8',
+          color: chartColors.value.label,
           fontSize: 10,
           formatter: 'AIS 回放窗口',
         },
@@ -174,21 +176,21 @@ function buildOption(): ChartOption {
       splitNumber: (chartEl.value?.clientWidth ?? 800) < 550 ? 4 : 10,
       min: Date.parse(categories[0]! + 'T00:00:00Z'),
       max: Date.parse(categories.at(-1)! + 'T00:00:00Z'),
-      axisLabel: { color: '#8B98A8', fontSize: 10, formatter: (value: number) => new Date(value).toISOString().slice(5, 10) },
-      axisLine: { lineStyle: { color: '#28323F' } },
+      axisLabel: { color: chartColors.value.label, fontSize: 10, formatter: (value: number) => new Date(value).toISOString().slice(5, 10) },
+      axisLine: { lineStyle: { color: chartColors.value.grid } },
     },
     yAxis: [
       {
         type: 'value',
         min: 65,
-        axisLabel: { color: '#8B98A8', fontSize: 10 },
-        splitLine: { lineStyle: { color: '#28323F' } },
+        axisLabel: { color: chartColors.value.label, fontSize: 10 },
+        splitLine: { lineStyle: { color: chartColors.value.grid } },
       },
       {
         type: 'value',
         min: 0,
         position: 'right',
-        axisLabel: { color: '#8B98A8', fontSize: 10 },
+        axisLabel: { color: chartColors.value.label, fontSize: 10 },
         splitLine: { show: false },
       },
     ],
@@ -276,6 +278,12 @@ function resizeChart() {
 }
 watch([() => props.time, () => props.rangeStart, () => props.rangeEnd], applyWindow)
 watch(direction, () => applySeries('tanker-traffic'))
+watch(chartColors, () => {
+  if (!chart) return
+  const { xAxis, yAxis } = buildOption()
+  chart.setOption({ xAxis, yAxis })
+  applyWindow()
+})
 onMounted(() => {
   if (!chartEl.value) return
   motionQuery.addEventListener('change', onMotionPreferenceChange)

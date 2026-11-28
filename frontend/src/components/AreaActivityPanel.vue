@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChartColors } from '../composables/useChartColors'
 // 区域船舶活动面板（issue #41 阶段二-A）：三模式（时刻在场/时段活动/两时段比较）。
 // 展示层只做两件事：调用 api.ts 的 area 函数取后端结果 + 按后端字段渲染。
 // 不在前端重算在场/进入/离开/时长，不自己拼 URL，不硬编码船型列表。
@@ -662,6 +663,7 @@ function useAreaInDialog() {
 // —— ECharts 每日趋势（按需引入，尊重 prefers-reduced-motion，窄屏减少刻度） ——
 type AreaChartOption = ComposeOption<LineSeriesOption | GridComponentOption | LegendComponentOption | TooltipComponentOption>
 
+const chartColors = useChartColors()
 const chartEl = ref<HTMLElement | null>(null)
 let chart: ReturnType<typeof echarts.init> | null = null
 let chartObserver: ResizeObserver | null = null
@@ -705,20 +707,20 @@ function buildDailyOption(series: ReturnType<typeof dailySeries>): AreaChartOpti
     animation: motionAllowed.value,
     animationDuration: motionAllowed.value ? 500 : 0,
     grid: { top: 30, right: 14, bottom: 24, left: 44 },
-    legend: { top: 0, textStyle: { color: '#8B98A8', fontSize: 10 }, itemWidth: 12, itemHeight: 8 },
+    legend: { top: 0, textStyle: { color: chartColors.value.label, fontSize: 10 }, itemWidth: 12, itemHeight: 8 },
     tooltip: { trigger: 'axis', confine: true },
     xAxis: {
       type: 'category',
       data: series.dates.map(date => date.slice(5)),
-      axisLabel: { color: '#8B98A8', fontSize: 10, interval, hideOverlap: true },
-      axisLine: { lineStyle: { color: '#28323F' } },
+      axisLabel: { color: chartColors.value.label, fontSize: 10, interval, hideOverlap: true },
+      axisLine: { lineStyle: { color: chartColors.value.grid } },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
       minInterval: 1,
-      axisLabel: { color: '#8B98A8', fontSize: 10 },
-      splitLine: { lineStyle: { color: '#28323F' } },
+      axisLabel: { color: chartColors.value.label, fontSize: 10 },
+      splitLine: { lineStyle: { color: chartColors.value.grid } },
     },
     series: [
       { name: '去重船数', type: 'line', data: series.shipsObserved, symbolSize: 5, lineStyle: { width: 2, color: '#3B9EFF' }, itemStyle: { color: '#3B9EFF' } },
@@ -732,7 +734,7 @@ watch(chartEl, (element, previous) => {
   if (previous && !element) disposeChart()
   if (element) void nextTick().then(renderDailyChart)
 })
-watch([() => activityResult.value, narrow, motionAllowed], () => { void nextTick().then(renderDailyChart) })
+watch([() => activityResult.value, narrow, motionAllowed, chartColors], () => { void nextTick().then(renderDailyChart) })
 
 onMounted(() => {
   motionQuery.addEventListener('change', onMotionChange)
@@ -789,7 +791,7 @@ onBeforeUnmount(() => {
       <!-- 分析模式 -->
       <section class="aa-section" aria-labelledby="aa-mode-heading">
         <h3 id="aa-mode-heading">分析模式</h3>
-        <div class="aa-modes" role="group" aria-label="分析模式">
+        <div class="aa-modes segmented" role="group" aria-label="分析模式">
           <button
             v-for="item in AREA_PANEL_MODES"
             :key="item.value"
