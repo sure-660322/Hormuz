@@ -20,12 +20,13 @@
 
 ## 桌面液态玻璃（2026-11-28）
 
-- 负责人 Codex。基线 `43d6bd4`，分支 `codex/liquid-glass-ui`，独立工作树 `D:/my_project/Hormuz-liquid-glass-ui`。修改范围为 `frontend/src/` 的视觉样式、组件标记、图表主题与 README、工作台说明及本计划。保留业务接口、数据、地图来源、导航结构和事件处理。
+- 负责人 Codex。基线 `43d6bd4`，分支 `codex/liquid-glass-ui`，原独立工作树 `D:/my_project/Hormuz-liquid-glass-ui` 已清理。修改范围为 `frontend/src/` 的视觉样式、组件标记、图表主题与 README、工作台说明及本计划。保留业务接口、数据、地图来源、导航结构和事件处理。
 - 按用户反馈恢复基线 `43d6bd4` 的深浅渐变、边缘高光、船舶聚合圈与事件标记材质。导航、新闻栏、案例栏、工具面板、回放轴和总览卡片共用原有的 10px 模糊与 135% 饱和度。保留按压回弹、导航滑动、浮层过渡、连续曲角和无障碍回退。图表读取主题颜色，回放刻线让出滑条的指针事件。
-- 预览前端 `127.0.0.1:5189` 使用独立依赖，Vite 默认代理复用本机 8000 后端及其现有应用库。后端 `/health`、`/docs` 返回 200。数据库、代理配置和服务启动参数沿用现有设置。
-- 验证于 2026-11-28 执行。前端 `npm run build`、`npm run check:workbench`、`git diff --check` 通过。构建保留既有包体积提示。Playwright 使用 Chrome 在 1536×960 检查深浅主题、导航与总览图表换色、案例载入和播放、图层键盘操作、区域边界、通行模式、智能体输入、地图图例，以及回放滑条鼠标和键盘定位。另在 1280×800 检查工具栏、滑条、引导、按压回弹和顶栏选中块滑动，模拟减少动态效果、高对比度及强制颜色。该轮浏览器检查无页面异常或 HTTP 错误。验证记录和截图位于工作树的 `output/playwright/restored-liquid-verification.log`、`output/playwright/restored-liquid-spring.log` 和 `output/playwright/restored-liquid-{dark,light,overview,cases,layers-light,passage-light,guide}.png`。
+- 任务验收期间，预览前端 `127.0.0.1:5189` 使用独立依赖，Vite 默认代理复用本机 8000 后端及其现有应用库。后端 `/health`、`/docs` 返回 200。数据库、代理配置和服务启动参数沿用现有设置。
+- 验证于 2026-11-28 执行。前端 `npm run build`、`npm run check:workbench`、`git diff --check` 通过。构建保留既有包体积提示。Playwright 使用 Chrome 在 1536×960 检查深浅主题、导航与总览图表换色、案例载入和播放、图层键盘操作、区域边界、通行模式、智能体输入、地图图例，以及回放滑条鼠标和键盘定位。另在 1280×800 检查工具栏、滑条、引导、按压回弹和顶栏选中块滑动，模拟减少动态效果、高对比度及强制颜色。该轮浏览器检查无页面异常或 HTTP 错误。验证记录与截图归档于主工作区 `output/playwright/archive-liquid-glass-ui-20261128/`，其中 `restored-liquid-verification.log` 和 `restored-liquid-spring.log` 记录恢复版验收。
 - 用户指定桌面验收。Safari、Firefox、真实模型调用、全量分析查询及持续性能尚未覆盖。状态为已验证，设计分支的两个实现提交已快进合入本地 `main`，实现版本 `bf073a4`。
-- 2026-11-28 合并后核验：主工作区 `npm run build`、`npm run check:workbench`、`git diff --check` 通过。构建 CSS 的 SHA-256 与已验收任务工作树一致，`http://localhost:5174` 已提供恢复版材质资源。桌面浏览器交互记录来自 5189。主工作区原有未跟踪文件及任务工作树保留，远端及部署状态无变化。
+- 2026-11-28 合并后核验：主工作区 `npm run build`、`npm run check:workbench`、`git diff --check` 通过。构建 CSS 的 SHA-256 与已验收任务工作树一致，`http://localhost:5174` 已提供恢复版材质资源。桌面浏览器交互记录来自 5189。主工作区原有未跟踪文件保留，远端及部署状态无变化。
+- 2026-11-28 清理：按用户指示归档并校验本轮 27 份截图、日志和测试记录，关闭 5189 预览，移除本轮工作树登记和目录。主工作区 5174 预览返回 200，保留已合并的任务分支和其他工作树。
 
 ## 新闻配图恢复与项目内归档（2026-11-15）
 
