@@ -553,7 +553,6 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
           {{ loading ? '正在查询…' : '查询通行统计' }}
         </button>
         <button v-if="loading" type="button" @click="cancelQuery">取消</button>
-        <span class="utc-note">日期按 UTC 自然日；结束日期当日含在区间内（后端为半开区间）</span>
       </div>
     </div>
 
@@ -561,7 +560,7 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
 
     <div v-if="singleResult" class="analysis-result">
       <p class="analysis-note" :class="{ error: singleResult.status === 'no_data' }">
-        状态：{{ singleResult.status === 'no_data' ? '时段内无观测（不能解释为真实零通行）' : singleResult.status === 'partial' ? '含不确定候选（不计入确定量）' : '正常' }}
+        状态：{{ singleResult.status === 'no_data' ? '时段内无观测' : singleResult.status === 'partial' ? '含不确定候选' : '正常' }}
         · 判定版本 {{ singleResult.determination_version }}
         <template v-if="resultStamp && resultStamp.key !== currentConditionsKey()">· 条件已修改，结果对应上次查询</template>
       </p>
@@ -570,7 +569,7 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
           <strong>{{ card.value }}</strong><span>{{ card.label }}</span>
         </div>
       </div>
-      <p v-if="noObservationDays" class="analysis-note">其中 {{ noObservationDays }} 天无门线观测，日均与汇总不代表完整覆盖。</p>
+      <p v-if="noObservationDays" class="analysis-note">{{ noObservationDays }} 天无门线观测。</p>
       <div ref="chartEl" class="analysis-chart" role="img" aria-label="按日通行次数柱状图"></div>
       <p v-if="!singleResult.daily.length" class="analysis-note">该时段没有可统计的自然日。</p>
     </div>
@@ -614,7 +613,7 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
       </div>
       <p v-if="evidenceError" class="analysis-note error" role="alert">{{ evidenceError }}</p>
       <p v-else-if="evidence" class="analysis-note">
-        确定通行 {{ evidence.confirmed_count }} 次{{ evidence.uncertain_candidate_count ? `，不确定候选 ${evidence.uncertain_candidate_count} 条（不含在本表，除非勾选）` : '' }}
+        确定通行 {{ evidence.confirmed_count }} 次{{ evidence.uncertain_candidate_count ? `，不确定候选 ${evidence.uncertain_candidate_count} 条` : '' }}
         · 第 {{ evidence.page }}/{{ evidence.page_count || 1 }} 页
         <template v-if="evidence.matched_count > evidence.returned_count">
           <button type="button" :disabled="evidencePage <= 1" @click="nextEvidencePage(evidencePage - 1)">上一页</button>
@@ -639,7 +638,7 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
         </tbody>
       </table>
       <p v-else-if="evidence" class="analysis-note">
-        {{ evidence.confirmed_count === 0 && evidence.uncertain_candidate_count > 0 ? '该日只有不确定候选（勾选「含不确定候选」查看），不计入确定量。' : '该筛选条件下没有确定通行证据。' }}
+        {{ evidence.confirmed_count === 0 && evidence.uncertain_candidate_count > 0 ? '仅有不确定候选，勾选「含不确定候选」查看。' : '该筛选条件下没有确定通行证据。' }}
       </p>
       <p v-if="mapMessage" class="analysis-note" role="status">{{ mapMessage }}</p>
     </div>
@@ -673,7 +672,6 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
 .query-row .primary { padding: 7px 18px; border-radius: 8px; border: 0; background: var(--control-strong); color: var(--on-accent); font-weight: 600; cursor: pointer; }
 .query-row .primary:disabled { opacity: 0.6; cursor: default; }
 .query-row button:not(.primary) { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.utc-note { font-size: 11px; color: var(--muted); }
 .analysis-note { font-size: 12px; color: var(--muted); margin: 0; }
 .analysis-note.error { color: #E5A54B; }
 .analysis-result { display: flex; flex-direction: column; gap: 10px; }

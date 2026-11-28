@@ -80,7 +80,6 @@ watch(eventView, view => { if (view === 'timeline') void nextTick(scrollToCurren
   <aside class="explorer-sidebar" aria-label="事件与船舶探索">
     <div class="explorer-intro">
       <h2>海峡动态</h2>
-      <p>查找历史新闻与船舶，点选后在地图中查看。</p>
       <ShipSearch :ships="filteredShips" :events="[...events, ...untimedEvents]" :loading="shipsLoading" @select="selectShip" @select-event="selectEvent" />
     </div>
     <div class="explorer-tabs segmented" role="group" aria-label="探索类别">
@@ -103,7 +102,7 @@ watch(eventView, view => { if (view === 'timeline') void nextTick(scrollToCurren
         </select>
       </div>
       </div>
-      <p class="explorer-count">截至当前回放时刻 {{ events.length }} / {{ totalEvents }} 条新闻事件</p>
+      <p class="explorer-count">截至回放时刻 · {{ events.length }} / {{ totalEvents }} 条</p>
 
       <div v-if="eventsLoading" class="explorer-message" role="status">正在加载新闻事件…</div>
       <div v-else-if="eventsError" class="explorer-message" role="alert">{{ eventsError }} <button v-if="eventsAvailable" @click="emit('retry')">重试</button></div>

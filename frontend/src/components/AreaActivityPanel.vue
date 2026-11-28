@@ -334,7 +334,6 @@ const statusLine = computed(() => {
   if (mode.value === 'activity') return hasActivity.value ? `时段活动结果：${statusLabel(activityView.value.status)}` : '尚未查询'
   return hasCompare.value ? `两时段比较结果：${statusLabel(compareView.value.status)}` : '尚未查询'
 })
-const currentModeHint = computed(() => AREA_PANEL_MODES.find(item => item.value === mode.value)?.hint ?? '')
 
 // —— 请求版本守卫 + AbortController：切模式、改条件、连续查询、区域变更都会作废旧响应 ——
 let requestSeq = 0
@@ -755,7 +754,6 @@ onBeforeUnmount(() => {
   <aside v-show="open" class="aa-panel" aria-label="区域船舶活动分析">
     <header class="aa-head">
       <h2>区域活动分析</h2>
-      <span class="aa-head-note">UTC · 判定与汇总由后端算法给出</span>
       <button type="button" class="aa-icon-btn" aria-label="关闭区域活动分析" @click="emit('close')">✕</button>
     </header>
 
@@ -766,24 +764,22 @@ onBeforeUnmount(() => {
           <h3 id="aa-area-heading">分析区域</h3>
           <span class="aa-chip" :class="props.areaIsDefault ? 'aa-chip-ok' : 'aa-chip-warn'">{{ props.areaIsDefault ? '默认区域' : '自定义矩形' }}</span>
         </div>
-        <p class="aa-area-name">当前区域：{{ props.areaIsDefault ? '默认区域' : '自定义区域' }}</p>
         <p class="aa-muted">{{ dash(props.areaLabel) }}</p>
         <label class="aa-boundary-switch">
           <input type="checkbox" role="switch" aria-label="显示区域边界" :checked="boundaryVisible" :aria-checked="boundaryVisible" @change="emit('update:boundary-visible', ($event.target as HTMLInputElement).checked)" />
           <span>显示区域边界</span><strong>{{ boundaryVisible ? '开启' : '关闭' }}</strong>
         </label>
-        <p v-if="!boundaryVisible" class="aa-muted" role="status">边界已隐藏，分析范围不变</p>
         <details class="aa-advanced">
-          <summary>区域详情（非官方航道边界）</summary>
+          <summary>区域坐标</summary>
           <p class="aa-mono aa-muted">{{ boundsText(props.bounds) }}</p>
-          <p class="aa-muted">包含规则（半开矩形）：west ≤ 经度 &lt; east，south ≤ 纬度 &lt; north；默认范围为项目分析区域，自定义范围来自用户圈选，均不是官方航道边界。</p>
+          <p class="aa-muted">包含西、南边界。</p>
         </details>
         <div class="aa-row">
           <button type="button" class="aa-btn" :disabled="resolving" @click="emit('update:bounds')">重新圈选</button>
           <button type="button" class="aa-btn" :disabled="resolving" @click="emit('restore-default')">恢复默认区域</button>
           <button v-if="drawing || resolving" type="button" class="aa-btn" @click="emit('cancel-draw')">取消绘制</button>
         </div>
-        <p v-if="drawing" class="aa-notice" role="status">在地图上拖拽圈选；Esc 或取消绘制保留原区域。</p>
+        <p v-if="drawing" class="aa-notice" role="status">在地图上拖拽圈选。</p>
         <p v-if="resolving" class="aa-muted" role="status">正在校验新区域…</p>
         <p v-if="areaNotice" class="aa-notice" role="status">{{ areaNotice }}</p>
       </section>
@@ -803,7 +799,6 @@ onBeforeUnmount(() => {
             @click="setMode(item.value)"
           >{{ item.label }}</button>
         </div>
-        <p class="aa-muted">{{ currentModeHint }}</p>
       </section>
 
       <!-- 船型筛选 -->
@@ -860,7 +855,7 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="shipTypeHintIgnored" class="aa-warn" role="status">对话上下文给出的船型不在当前列表中，已回退为全选。</p>
         <details class="aa-advanced"><summary>船型来源与口径说明</summary>
-        <p v-if="shipTypeSource || shipTypeTotal !== null" class="aa-muted">列表来源：{{ dash(shipTypeSource) }}；船舶总数 {{ formatCount(shipTypeTotal) }}。计数口径见各船型标注，保留值（缺失/未知）来自后端 reserved。</p>
+        <p v-if="shipTypeSource || shipTypeTotal !== null" class="aa-muted">{{ dash(shipTypeSource) }} · {{ formatCount(shipTypeTotal) }} 艘</p>
         <ul v-if="shipTypeLimitations.length" class="aa-limits">
           <li v-for="(item, index) in shipTypeLimitations" :key="index">{{ item }}</li>
         </ul>
@@ -870,19 +865,17 @@ onBeforeUnmount(() => {
       <!-- 查询条件 -->
       <form class="aa-section" aria-labelledby="aa-cond-heading" @submit.prevent="runQuery">
         <h3 id="aa-cond-heading">查询条件</h3>
-        <p class="aa-muted">时间按 UTC 输入；默认时段取自已加载的 AIS 数据，修改后保留。</p>
 
         <template v-if="mode === 'snapshot'">
           <div class="aa-field">
             <label for="aa-snapshot-at">时刻（UTC）</label>
             <input id="aa-snapshot-at" v-model="snapshotAt" type="datetime-local" step="60">
           </div>
-          <p class="aa-muted">取该时刻之前每艘船的最新报位；龄期超过新鲜度阈值的报位记为过期，不计入在场，也不回退到更早的区内报位。</p>
           <details class="aa-advanced">
-            <summary>高级参数（可选）</summary>
+            <summary>高级参数</summary>
             <div class="aa-field">
-              <label for="aa-freshness">新鲜度阈值（秒，1–86400）</label>
-              <input id="aa-freshness" v-model="freshnessSeconds" type="number" min="1" max="86400" inputmode="numeric" placeholder="留空用后端默认 3600">
+              <label for="aa-freshness">最大报位龄期（秒）</label>
+              <input id="aa-freshness" v-model="freshnessSeconds" type="number" min="1" max="86400" inputmode="numeric" placeholder="默认 3600">
             </div>
           </details>
         </template>
@@ -896,12 +889,11 @@ onBeforeUnmount(() => {
             <label for="aa-activity-end">结束时刻（UTC，不含）</label>
             <input id="aa-activity-end" v-model="activityEnd" type="datetime-local" step="60">
           </div>
-          <p class="aa-muted">半开区间 [start, end)：结束时刻本身不计入；单窗最长 7 天（后端校验）。默认按 UTC 自然日。</p>
           <details class="aa-advanced">
-            <summary>高级参数（可选）</summary>
+            <summary>高级参数</summary>
             <div class="aa-field">
-              <label for="aa-visit-limit">访问明细上限 visit_limit（1–2000）</label>
-              <input id="aa-visit-limit" v-model="visitLimit" type="number" min="1" max="2000" inputmode="numeric" placeholder="留空用后端默认 500">
+              <label for="aa-visit-limit">访问明细上限</label>
+              <input id="aa-visit-limit" v-model="visitLimit" type="number" min="1" max="2000" inputmode="numeric" placeholder="默认 500">
             </div>
           </details>
         </template>
@@ -923,12 +915,11 @@ onBeforeUnmount(() => {
             <label for="aa-compare-end-b">B 期结束（UTC，不含）</label>
             <input id="aa-compare-end-b" v-model="compareWindows.endB" type="datetime-local" step="60">
           </div>
-          <p class="aa-muted">两期使用同一区域、同一船型筛选与同一算法版本，允许不等长；比较模式不返回访问明细。</p>
           <details class="aa-advanced">
-            <summary>高级参数（可选）</summary>
+            <summary>高级参数</summary>
             <div class="aa-field">
-              <label for="aa-compare-visit-limit">访问明细上限 visit_limit（1–2000）</label>
-              <input id="aa-compare-visit-limit" v-model="visitLimit" type="number" min="1" max="2000" inputmode="numeric" placeholder="留空用后端默认 500">
+              <label for="aa-compare-visit-limit">访问明细上限</label>
+              <input id="aa-compare-visit-limit" v-model="visitLimit" type="number" min="1" max="2000" inputmode="numeric" placeholder="默认 500">
             </div>
           </details>
         </template>
@@ -938,7 +929,7 @@ onBeforeUnmount(() => {
           <button type="submit" class="aa-btn aa-btn-primary" :disabled="loading || !shipTypeFilterReady">查询</button>
           <button v-if="loading" type="button" class="aa-btn" @click="cancelQuery">取消</button>
         </div>
-        <p v-if="!shipTypeFilterReady" class="aa-warn" role="status">已清空船型：后端把「空船型」解释为全部，请先勾选船型或点「全选」再查询。</p>
+        <p v-if="!shipTypeFilterReady" class="aa-warn" role="status">已清空船型，请至少选择一种。</p>
       </form>
 
       <!-- 状态 -->
@@ -956,7 +947,7 @@ onBeforeUnmount(() => {
           <h3 id="aa-meta-heading">结果概览</h3>
           <span class="aa-chip" :class="`aa-chip-${statusTone(resultMeta.status)}`">{{ statusLabel(resultMeta.status) }}</span>
         </div>
-        <p class="aa-muted">{{ statusDescription(resultMeta.status) }}</p>
+        <p v-if="resultMeta.status === 'partial'" class="aa-muted">{{ statusDescription(resultMeta.status) }}</p>
         <dl class="aa-facts">
           <div>
             <dt>区域</dt>
@@ -983,7 +974,7 @@ onBeforeUnmount(() => {
       <!-- 时刻在场结果 -->
       <section v-if="mode === 'snapshot' && hasSnapshot" class="aa-section aa-result" aria-labelledby="aa-snapshot-heading">
         <h3 id="aa-snapshot-heading">时刻在场</h3>
-        <p v-if="isNoData(snapshotView.status)" class="aa-empty" role="status">无数据（no_data）：{{ statusDescription('no_data') }}</p>
+        <p v-if="isNoData(snapshotView.status)" class="aa-empty" role="status">{{ statusDescription('no_data') }}</p>
         <template v-else>
           <p v-if="isEmptyResult(snapshotView.status, snapshotView.summary.in_area_count)" class="aa-empty" role="status">{{ emptyResultText('snapshot') }}</p>
           <dl class="aa-facts aa-grid">
@@ -1033,7 +1024,7 @@ onBeforeUnmount(() => {
       <!-- 时段活动结果 -->
       <section v-else-if="mode === 'activity' && hasActivity" class="aa-section aa-result" aria-labelledby="aa-activity-heading">
         <h3 id="aa-activity-heading">时段活动</h3>
-        <p v-if="isNoData(activityView.status)" class="aa-empty" role="status">无数据（no_data）：{{ statusDescription('no_data') }}</p>
+        <p v-if="isNoData(activityView.status)" class="aa-empty" role="status">{{ statusDescription('no_data') }}</p>
         <template v-else>
           <p v-if="isEmptyResult(activityView.status, activityView.summary.ships_observed)" class="aa-empty" role="status">{{ emptyResultText('activity') }}</p>
           <h4>全窗汇总</h4>
@@ -1055,7 +1046,6 @@ onBeforeUnmount(() => {
             <div><dt>前置状态未知</dt><dd>{{ formatCount(activityView.summary.prior_state_unknown_visit_count) }}</dd></div>
             <div><dt>边界近邻事件</dt><dd>{{ formatCount(activityView.summary.near_boundary_event_count) }}</dd></div>
           </dl>
-          <p class="aa-muted">出现船数按各自范围去重，每日数字不可相加当作全窗去重；进入次数不要求等于离开次数（窗外进入、窗内离开、缺报都会造成差额）。</p>
           <p v-if="activityTruncation" class="aa-warn" role="status">{{ activityTruncation }}</p>
         </template>
       </section>
@@ -1063,7 +1053,7 @@ onBeforeUnmount(() => {
       <!-- 两时段比较结果 -->
       <section v-else-if="mode === 'compare' && hasCompare" class="aa-section aa-result" aria-labelledby="aa-compare-heading">
         <h3 id="aa-compare-heading">两时段比较</h3>
-        <p v-if="isNoData(compareView.status)" class="aa-empty" role="status">无数据（no_data）：{{ statusDescription('no_data') }}</p>
+        <p v-if="isNoData(compareView.status)" class="aa-empty" role="status">{{ statusDescription('no_data') }}</p>
         <template v-else>
           <dl class="aa-facts aa-grid">
             <div><dt>A 期窗口</dt><dd class="aa-mono">{{ utcRangeText(compareView.windows.a.start, compareView.windows.a.end) }}<small v-if="compareView.windows.a.days !== null">覆盖 {{ compareView.windows.a.days }} 个 UTC 自然日 · 实际长度 {{ formatDecimal(compareView.windows.a.length_hours, 1) }} 小时</small></dd></div>
@@ -1118,7 +1108,6 @@ onBeforeUnmount(() => {
               </tbody>
             </table>
           </div>
-          <p class="aa-muted">比较模式只返回两期的 summary、coverage 与 daily，不含访问明细；不输出无条件的「活动增减」结论。</p>
         </template>
       </section>
 
@@ -1165,14 +1154,13 @@ onBeforeUnmount(() => {
         <div v-if="chartVisible" class="aa-chart-block">
           <h4>每日趋势</h4>
           <div ref="chartEl" class="aa-chart" role="img" :aria-label="chartLabel"></div>
-          <p class="aa-muted">纵轴为每日去重船数（船）与观测进入/离开次数（次）；累计船时见上表。窄屏自动减少横轴刻度，趋势图不替代表格数字。</p>
         </div>
       </section>
 
       <!-- 访问明细（仅时段活动） -->
       <section v-if="mode === 'activity' && hasActivity && !isNoData(activityView.status)" class="aa-section aa-result" aria-labelledby="aa-visits-heading">
         <h3 id="aa-visits-heading">访问明细</h3>
-        <p class="aa-muted">访问 = 序列中一段极大连续的区域内报位；证据报位 id 为源表 id。表内时间为 UTC。</p>
+        <p class="aa-muted">表内时间为 UTC。</p>
         <p v-if="activityTruncation" class="aa-warn" role="status">{{ activityTruncation }}</p>
         <div v-if="activityView.visits.length" class="aa-table-wrap" tabindex="0" role="region" aria-label="访问明细表（窄屏可横向滚动）">
           <table class="aa-table">
@@ -1293,7 +1281,7 @@ onBeforeUnmount(() => {
             </tbody>
           </table>
         </div>
-        <p v-else class="aa-muted">明细为空（可能未产生访问，或窗口内没有区域内报位）。</p>
+        <p v-else class="aa-muted">暂无访问明细。</p>
       </section>
     </div>
   </aside>
@@ -1312,8 +1300,7 @@ onBeforeUnmount(() => {
   border-left: 1px solid var(--line);
 }
 .aa-head { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; height: 48px; padding: 0 14px; border-bottom: 1px solid var(--line); }
-.aa-head h2 { margin: 0; font-size: 13px; font-weight: 600; }
-.aa-head-note { flex: 1; color: var(--muted); font-size: 10px; }
+.aa-head h2 { flex: 1; margin: 0; font-size: 13px; font-weight: 600; }
 .aa-icon-btn { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: var(--radius-s); width: 24px; height: 24px; cursor: pointer; }
 .aa-icon-btn:hover, .aa-icon-btn:focus-visible { color: var(--ink); border-color: var(--accent); outline: 0; }
 .aa-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 14px 28px; }
@@ -1327,7 +1314,6 @@ onBeforeUnmount(() => {
 .aa-boundary-switch { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 12px; cursor: pointer; min-height: 32px; }
 .aa-boundary-switch strong { margin-left: auto; color: var(--accent); font-size: 11px; }
 .aa-boundary-switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.aa-area-name { margin: 0 0 2px; font-size: 12px; }
 .aa-muted { margin: 4px 0; color: var(--muted); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
 .aa-mono { font-family: Consolas, 'Courier New', monospace; font-variant-numeric: tabular-nums; }
 .aa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }

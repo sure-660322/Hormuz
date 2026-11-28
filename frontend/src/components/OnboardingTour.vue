@@ -4,44 +4,36 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 const emit = defineEmits<{ step: [index: number]; close: [completed: boolean] }>()
 const steps = [
   {
-    title: '从这里开始了解海峡态势',
-    text: '用几步认识海枢智航：查看霍尔木兹海峡历史船位、浏览新闻，再按时间和区域展开调查。',
-    hint: '引导中只介绍功能，不会发起分析。随时可以跳过，稍后从顶栏「使用引导」重新打开。',
+    title: '使用引导',
+    text: '查看船位、新闻和典型案例，按时间或区域查询。',
   },
   {
     title: '先看态势总览', target: '[data-tour="overview"]',
     text: '在「态势总览」查看船舶构成、历史通行趋势与关键新闻。点击感兴趣的船型或事件，可以继续进入地图调查。',
-    hint: '顶部三个入口分别用于查看总览、探索地图和阅读典型案例。',
   },
   {
     title: '查找新闻与船舶', target: '[data-tour="explorer"]', maxHeight: 170,
     text: '在左侧切换「新闻事件」和「船舶」。新闻可按类型筛选；船舶可按船名、MMSI 或 IMO 搜索，选中后查看详情。',
-    hint: '窄屏时用顶栏「查找」展开列表。船舶列表随当前回放时刻更新。',
   },
   {
     title: '在地图上查看位置与轨迹', target: '[data-tour="map"]',
     text: '拖动、缩放地图，点击船舶查看详情和轨迹；点击新闻标记阅读摘要，再打开详情查看报道来源。',
-    hint: '船位来自历史 AIS，新闻来自独立报道。两者在地图上接近，不代表存在真实关联。',
   },
   {
     title: '沿时间回看海峡动态', target: '[data-tour="timeline"]',
     text: '拖动时间滑杆选择时刻，或使用播放与步进按钮回看船位变化。新闻会按已知事件日期逐步出现。',
-    hint: '留意当前时区；日期级新闻只表达日期顺序，不代表精确发生时刻。',
   },
   {
     title: '按区域查看船舶活动', target: '[data-tour="tools"] [data-testid="tool-area"]',
     text: '点击「区域」打开分析面板，使用默认区域或在地图拖拽圈选矩形，查询时刻在场、时段活动，或比较两个时段。',
-    hint: '旁边的「图层」调整地图显示，「通行」统计或比较过航。工具在右侧展开，左边小三角可重新打开新闻栏。结果以已有 AIS 观测和覆盖范围为限。',
   },
   {
     title: '跟着典型案例阅读证据', target: '[data-tour="cases"]',
-    text: '在「典型案例」点击一条中文新闻，查看相关船舶的轨迹，再从证据页访问报道原文。虚线仅示意缺报区间。退出案例后可返回原来的探索状态。',
-    hint: '案例区分报道内容与 AIS 观测，缺报不代表沉没或主动关闭 AIS。',
+    text: '在「典型案例」点击一条中文新闻，查看相关船舶的轨迹，再从证据页访问报道原文。虚线标记缺报区间。',
   },
   {
     title: '让智能体协助调查', target: '[data-tour="tools"] [aria-label="智能体"]',
     text: '点击「智能体」，用自然语言提出问题。尽量给出船名、时间或区域，例如「这艘船在这个时段有哪些报位？」',
-    hint: '结合工具结果和来源核对结论。现在可以开始探索，顶栏「使用引导」随时为你保留。',
   },
 ]
 const index = ref(0)
@@ -143,12 +135,11 @@ onBeforeUnmount(() => {
   <Teleport to="body">
     <div class="tour-overlay" :class="{ 'tour-centered': !rect }" data-testid="onboarding">
       <div v-if="rect" class="tour-spotlight" :style="{ left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` }" aria-hidden="true"></div>
-      <section ref="dialog" class="tour-card" :style="cardPosition" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description tour-hint">
-        <div class="tour-meta"><span>使用引导</span><span aria-live="polite">{{ index + 1 }} / {{ steps.length }}</span></div>
+      <section ref="dialog" class="tour-card" :style="cardPosition" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description">
+        <div class="tour-meta"><span aria-live="polite">{{ index + 1 }} / {{ steps.length }}</span></div>
         <div class="tour-progress" aria-hidden="true"><span v-for="(_, i) in steps" :key="i" :class="{ reached: i <= index }"></span></div>
         <h2 id="tour-title">{{ step.title }}</h2>
         <p id="tour-description">{{ step.text }}</p>
-        <p id="tour-hint" class="tour-hint">{{ step.hint }}</p>
         <footer class="tour-actions">
           <button type="button" class="tour-skip" @click="emit('close', false)">跳过引导</button>
           <button v-if="index > 0" type="button" @click="index--">上一步</button>
@@ -171,7 +162,6 @@ onBeforeUnmount(() => {
 .tour-progress .reached { background: #428cde; }
 .tour-card h2 { font-size: 22px; line-height: 1.45; margin-bottom: 14px; }
 .tour-card p { line-height: 1.85; font-size: 14px; }
-.tour-card .tour-hint { margin-top: 16px; padding: 11px 13px; border: 1px solid #c5ddeb; border-radius: 8px; background: #d9eaf7; color: #45647d; font-size: 12px; }
 .tour-actions { display: flex; align-items: center; gap: 8px; margin-top: 24px; }
 .tour-actions button { padding: 8px 12px; border-color: #b4cfe4; background: #f0f7fc; color: #304f67; white-space: nowrap; }
 .tour-actions button:hover { background: #edf5fd; border-color: #91bce5; }

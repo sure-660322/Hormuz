@@ -46,7 +46,6 @@ const composition = computed(() => shipComposition(props.viewShips))
         {{ totalShips }} 艘船舶 · {{ totalEvents }} 条新闻事件 · 快照
         {{ formatTime(time, true) }}
       </p>
-      <p>历史快照 · 非实时数据；新闻与船位来源独立，不因时空接近建立关联。</p>
     </header>
     <div class="overview-chips">
       <span
@@ -60,20 +59,18 @@ const composition = computed(() => shipComposition(props.viewShips))
     <section class="overview-section overview-chart" aria-label="油价与油轮通行量">
       <div class="section-title">
         <h3>油价 · 油轮通行量</h3>
-        <span>完整历史窗口 · 双轴折线</span>
       </div>
       <MarketTrendChart :time="time" :range-start="rangeStart" :range-end="rangeEnd" />
-      <p class="chart-source">
-        数据来源：<a :href="BRENT_SOURCE_URL" target="_blank" rel="noopener noreferrer">EIA · Europe Brent Spot Price FOB (Daily)</a>
-        · 油轮通行量为历史独立复核对照（UTC 归日，虚拟门线口径，固定批次，非动态查询结果）
-      </p>
-      <p class="chart-source chart-note">注：Brent 现货价仅工作日发布，周末无报价显示为断点；通行量 02-24 与 03-03 为部分日窗，03-03 的 0 表示“无确定通行”，不证明实际零通行。</p>
+      <details class="chart-source">
+        <summary>数据来源与口径</summary>
+        <p>布伦特现货价来自 <a :href="BRENT_SOURCE_URL" target="_blank" rel="noopener noreferrer">美国能源信息署（EIA）</a>，工作日发布。</p>
+        <p>油轮通行量按 UTC 日期统计，取自固定复核批次。2 月 24 日和 3 月 3 日仅覆盖部分时段，3 月 3 日未确认通行。</p>
+      </details>
       <KeyEventBand :events="allEvents" :start="rangeStart" :end="rangeEnd" :loading="eventsLoading" @select="emit('selectKeyEvent', $event)" />
     </section>
     <section class="overview-section" aria-label="热点事件">
       <div class="section-title">
         <h3>热点事件</h3>
-        <span>按报道数排序</span>
       </div>
       <p v-if="eventsLoading" class="empty compact" role="status">正在加载事件…</p>
       <template v-else>
@@ -94,12 +91,10 @@ const composition = computed(() => shipComposition(props.viewShips))
         </button>
       </template>
     </section>
-    <section class="overview-section composition-section" aria-label="当前快照船舶构成">
-      <div class="section-title"><h3>当前快照船舶构成</h3><span>{{ viewShips.length }} 艘 · 全部快照</span></div>
-      <p class="composition-time">{{ formatTime(time, true) }} {{ zoneLabel() }} · 不随地图视野筛选</p>
+    <section class="overview-section composition-section" aria-label="船舶构成">
+      <div class="section-title"><h3>船舶构成</h3><span>{{ viewShips.length }} 艘</span></div>
+      <p class="composition-time">{{ formatTime(time, true) }} {{ zoneLabel() }}</p>
       <ShipCompositionChart :groups="composition" @select="emit('openShipGroup', $event)" />
-      <p v-if="!viewShips.length" class="empty compact">当前时刻暂无船位快照。</p>
-      <p class="composition-note">货船含集装箱与散货船；缺失或未识别船型归为类型未知。</p>
       <button class="overview-more" @click="emit('openShips')">查看全部船舶 ›</button>
     </section>
   </section>

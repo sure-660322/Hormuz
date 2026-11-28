@@ -458,7 +458,6 @@ onBeforeUnmount(() => { request?.abort(); cancelMap(); stopClock() })
       <div v-if="!turns.length && !loading" class="chat-empty">
         <IconSparkles :size="22" aria-hidden="true" />
         <strong>从一个问题开始</strong>
-        <p>可询问海峡通行、船舶轨迹或新闻事件。回答会附上可用证据和来源。</p>
         <div class="example-questions" aria-label="示例问题">
           <button
             v-for="(example, exampleIndex) in exampleQuestions"
@@ -512,7 +511,6 @@ onBeforeUnmount(() => { request?.abort(); cancelMap(); stopClock() })
           >
             {{ action.query.mode === 'compare' ? '查看通行比较分析' : '查看通行分析' }}
           </button>
-          <p class="caption">在总览打开「通行分析」面板，恢复本次条件与统计结果，可继续手动调整。</p>
         </section>
 
         <section v-if="areaAnalysisActions(turn.response).length" class="facts-block">
@@ -526,7 +524,6 @@ onBeforeUnmount(() => { request?.abort(); cancelMap(); stopClock() })
           >
             {{ action.mode === 'snapshot' ? '查看时刻在场分析' : action.mode === 'compare' ? '查看两时段比较' : '查看时段活动分析' }}
           </button>
-          <p class="caption">在地图区打开「区域分析」面板，恢复本次区域、模式与筛选条件后可继续手动调整。</p>
         </section>
 
         <section v-if="turn.response.map_actions?.length" class="facts-block">
@@ -627,7 +624,6 @@ onBeforeUnmount(() => { request?.abort(); cancelMap(); stopClock() })
 
         <section v-if="eventResult(turn.response)?.events.length" class="facts-block">
           <h3>事件（{{ eventResult(turn.response)!.returned_event_count }}）</h3>
-          <p class="caption">新闻事件为已采集报道的聚合，与船位数据相互独立。</p>
           <ul class="event-list">
             <li v-for="event in eventResult(turn.response)!.events" :key="event.event_id">
               <div class="event-head">
@@ -699,10 +695,10 @@ onBeforeUnmount(() => { request?.abort(); cancelMap(); stopClock() })
       </details>
       <p v-else-if="contextSummary" class="context-chip" :title="contextSummary.detail">{{ contextSummary.label }}</p>
       <details class="advanced">
-        <summary><IconSettings :size="17" aria-hidden="true" /> 高级设置：封锁窗口（可留空）<IconChevronDown class="chevron" :size="14" aria-hidden="true" /></summary>
+        <summary><IconSettings :size="17" aria-hidden="true" /> 封锁时间<IconChevronDown class="chevron" :size="14" aria-hidden="true" /></summary>
         <label>封锁开始时间<input v-model="closureAt" type="text" placeholder="例如 2026-02-28T14:00:00Z" aria-label="封锁开始时间" /></label>
         <label>封锁结束时间<input v-model="endAt" type="text" placeholder="例如 2026-02-28T15:00:00Z" aria-label="封锁结束时间" /></label>
-        <p class="caption">时间须带时区，窗口不超过 24 小时。船位/轨迹问题留空时按地图回放时刻附近窗口查询，实际起止以结果为准。</p>
+        <p class="caption">填写带时区的时间，最长 24 小时。</p>
       </details>
       <div class="composer">
         <textarea v-model="question" rows="2" maxlength="2000" placeholder="询问海峡通行、船舶轨迹或新闻事件…" aria-label="智能体问题" @keydown="onQuestionKeydown"></textarea>

@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <p class="chart-window-note">完整历史窗口 · 日统计按 UTC 归日<span>当前回放 {{ formatTime(time, true) }} {{ zoneLabel() }}</span></p>
+  <p class="chart-window-note">日统计 · UTC<span>当前回放 {{ formatTime(time, true) }} {{ zoneLabel() }}</span></p>
   <div class="chart-toggles">
     <button
       type="button"

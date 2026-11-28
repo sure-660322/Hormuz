@@ -149,11 +149,10 @@ const points = computed(() => {
         ><button @click="emit('locate')">定位</button>
       </div>
       <p v-if="speedColor" class="speed-legend">
-        {{ realAis ? '抽稀轨迹按线段起点的实测航速着色，无速度插值：' : '派生层着色（数据库插值结果）：' }}<span style="color: #8a97a3">■</span> &lt;3 kn
+        航速<span style="color: #8a97a3">■</span> &lt;3 kn
         <span style="color: #2e9e5b">■</span> 3–8
         <span style="color: #e6a23c">■</span> 8–12
-        <span style="color: #d64f4f">■</span> &gt;12 kn<span v-if="!realAis"> ·
-        {{ speedColorRecent24h ? '仅回放时刻前 24 小时' : '范围与当前显示的轨迹一致' }}</span>
+        <span style="color: #d64f4f">■</span> &gt;12 kn
       </p>
       <nav class="detail-tabs" aria-label="船舶详情分类">
         <button
@@ -174,21 +173,18 @@ const points = computed(() => {
         </button>
       </nav>
       <section v-if="section === 'track'" class="detail-section">
-        <p v-if="!trackAvailable" class="empty compact">当前为单时刻船位快照。单船轨迹将在下一阶段接入。</p>
+        <p v-if="!trackAvailable" class="empty compact">暂无轨迹。</p>
         <div v-else-if="realAis" class="real-track-details">
-          <div class="section-title"><h3>单船历史轨迹</h3><span>最长 24 小时</span></div>
+          <div class="section-title"><h3>单船轨迹</h3></div>
           <div class="track-range" role="group" aria-label="轨迹时间范围">
             <button v-for="hours in ([1, 6, 24] as const)" :key="hours" :aria-pressed="realTrackHours === hours" @click="emit('update:realTrackHours', hours)">最近 {{ hours }} 小时</button>
           </div>
-          <p v-if="realTrackLoading" class="caption" role="status">正在读取并抽稀该船报位…</p>
+          <p v-if="realTrackLoading" class="caption" role="status">正在加载轨迹…</p>
           <p v-else-if="realTrackError" class="empty compact" role="alert">{{ realTrackError }}</p>
           <template v-else-if="realTrack">
-            <p class="caption">窗口内原始报位 {{ realTrack.source_count }} 条，地图采样 {{ realTrack.point_count }} 点、{{ realTrack.segments.length }} 段。相邻报位超过 {{ realTrack.gap_minutes }} 分钟即断开；各段首尾保留，段间不连线。</p>
-            <p class="caption">“显示报位点”仅显示返回的采样点；线段着色使用起点报位的航速。原始报位仍保存在数据库中。</p>
-            <p v-if="realTrack.gaps.length" class="track-note">发现 {{ realTrack.gaps.length }} 处断档，最长 {{ Math.max(...realTrack.gaps.map(g => g.minutes)).toFixed(1) }} 分钟。断档并不代表船舶停止航行。</p>
+            <p v-if="realTrack.gaps.length" class="track-note">缺报 {{ realTrack.gaps.length }} 处，最长 {{ Math.max(...realTrack.gaps.map(g => g.minutes)).toFixed(1) }} 分钟。</p>
             <p v-if="!realTrack.source_count" class="empty compact">此时段没有该船报位，可调整时间轴或时间范围。</p>
           </template>
-          <p v-else class="caption">点击“查看轨迹”后按所选时段加载。</p>
         </div>
         <template v-else>
         <div class="section-title">
@@ -227,16 +223,7 @@ const points = computed(() => {
           {{
             peak.toFixed(1)
           }}
-          kn<br />仅统计已回放的船位采样，不推断异常或航行状态。
-        </p>
-        <p class="track-note">
-          {{
-            trackVisible
-              ? trackRecent24h
-                ? '地图仅显示回放时刻前 24 小时的轨迹。'
-                : '地图已显示全部已航行轨迹。悬停采样点查看时间、位置与航速。'
-              : '点击“查看轨迹”在地图上显示历史采样。'
-          }}
+          kn
         </p>
         <label v-if="trackVisible" class="track-scope"
           ><input
@@ -250,9 +237,6 @@ const points = computed(() => {
       </section>
       <section v-else-if="section === 'events'" class="detail-section">
         <h3>船舶事件关联</h3>
-        <p class="caption">
-          新闻事件与船舶身份需分别核验；时空接近不能证明真实关联。
-        </p>
         <p v-if="eventsLoading || eventsError" class="empty">
           {{ eventsError || '正在加载事件…' }}
         </p>
@@ -274,16 +258,12 @@ const points = computed(() => {
         </button>
       </section>
       <section v-else class="detail-section empty">
-        <h3>船舶新闻关联暂不可用</h3>
-        <p v-if="!trackAvailable">当前仅展示历史 AIS 船位快照；尚未核验该船与报道的身份对应关系。</p>
-        <p v-else>船舶与报道的身份对应关系尚未核验。</p>
-        <p>已采集新闻可在事件详情中查看；船舶与新闻的身份和因果关系需独立核验。</p>
+        <p>暂无已核验的船舶报道。</p>
       </section>
     </template>
     <template v-else
       ><header class="panel-heading">
         <h2>船舶目录</h2>
-        <p>按采样陈旧程度排序；暂无真实船舶风险评级。</p>
       </header>
       <div class="directory-toolbar"><span>{{ ships.length }} 艘船舶</span><button @click="compact = !compact" :aria-pressed="compact">{{ compact ? '紧凑' : '舒适' }}</button></div>
       <table class="ship-table" :class="{ compact }"><thead><tr><th>船舶 / MMSI</th><th>kn</th><th>采样</th></tr></thead><tbody>

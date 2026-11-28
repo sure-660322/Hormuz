@@ -69,5 +69,4 @@ onBeforeUnmount(() => { motionQuery.removeEventListener('change', onMotionPrefer
       </button>
     </div>
   </div>
-  <p v-if="total" class="composition-note">点击扇区或类别，查看对应船舶。</p>
 </template>

@@ -22,13 +22,11 @@ function jumpToGroup(day: string) {
 </script>
 <template>
   <section class="key-event-band" aria-label="关键事件带">
-    <header><h4>关键事件对照</h4><span>完整 AIS 历史窗口 · 按报道数选取最多 6 条</span></header>
-    <p class="chart-note">包含当前回放时刻之后的历史事件；标记为来源发生日期，仅作时间对照，不推断因果。</p>
+    <header><h4>关键事件</h4></header>
     <p v-if="loading" class="empty compact" role="status">正在加载事件…</p>
     <template v-else>
       <nav v-if="groups.length" class="event-date-navigation" aria-label="按事件发生日期跳转">
-        <span>按发生日期跳转</span>
-        <a v-for="group in groups" :key="group.day" :href="`#key-event-${group.day}`" @click="jumpToGroup(group.day)"><time>{{ group.day.slice(5).replace('-', '/') }}</time><span>{{ group.events.length }} 条</span><span>跳转 ↓</span></a>
+        <a v-for="group in groups" :key="group.day" :href="`#key-event-${group.day}`" @click="jumpToGroup(group.day)"><time>{{ group.day.slice(5).replace('-', '/') }}</time><span>{{ group.events.length }} 条</span></a>
       </nav>
       <div class="key-event-groups">
         <details v-for="group in groups" :id="`key-event-${group.day}`" :key="group.day" :ref="element => { if (element) groupElements.set(group.day, element as HTMLDetailsElement); else groupElements.delete(group.day) }" open>
@@ -36,11 +34,11 @@ function jumpToGroup(day: string) {
           <button v-for="event in group.events" :key="event.event_id" class="key-event-card" @click="emit('select', event)">
             <span :style="{ color: eventKind(event.event_type).color }">{{ eventKind(event.event_type).label }}</span>
             <strong>{{ event.title }}</strong>
-            <small>{{ event.coverage_count }} 篇报道 · 首次报道 {{ event.publish_date_min || '日期未提供' }} · 查看详情 ›</small>
+            <small>{{ event.coverage_count }} 篇<template v-if="event.publish_date_min"> · 首次报道 {{ event.publish_date_min }}</template></small>
           </button>
         </details>
       </div>
-      <p v-if="!groups.length" class="empty compact">此历史窗口暂无发生日期明确的新闻事件。</p>
+      <p v-if="!groups.length" class="empty compact">该时段暂无关键事件。</p>
     </template>
   </section>
 </template>

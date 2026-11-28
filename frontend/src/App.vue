@@ -348,8 +348,8 @@ const caseStageStatus = computed(() => {
   if (caseSwitching.value) return '正在加载完整案例轨迹…'
   if (!caseActive.value || caseStageId.value === 'overview') return ''
   if (snapshotError.value) return '阶段快照加载失败，可点击地图状态中的重试。'
-  if (snapshotLoading.value || !frameReady.value) return '阶段已选中：等待快照与轨迹…'
-  return casePlaying.value ? '正在回放本阶段；亮线随观测时间推进。' : '已定位；点击曲线查看过程，或从阶段起点播放。'
+  if (snapshotLoading.value || !frameReady.value) return '正在加载阶段…'
+  return ''
 })
 async function retryPlayback() {
   if (caseActive.value) await initializeCase()
@@ -729,8 +729,6 @@ function chooseEvent(event: ApiEvent) {
   panelOpen.value = true
   sidebarOpen.value = false
   layers.value.events = true
-  if (!event.occurred_at) notice.value = '发生日期未明确：可阅读详情，但地图回放不显示此事件点。'
-  else if (!hasEventLocation(event)) notice.value = '该新闻事件没有可定位的代表坐标，详情仍可阅读。'
 }
 function chooseKeyEvent(event: ApiEvent) {
   if (eventOccurredBy(event, time.value)) { chooseEvent(event); return }
@@ -1471,7 +1469,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         :area-bounds="areaBounds"
         :area-visible="areaBoundaryEffective"
         :area-label="areaLabel"
-        :area-meta="areaIsDefault ? `area_id hormuz_core_v1 · v${areaVersionLabel ?? '—'}` : '自定义矩形（未做权威性核验）'"
+        :area-meta="areaIsDefault ? `area_id hormuz_core_v1 · v${areaVersionLabel ?? '—'}` : '自定义矩形'"
         :area-is-default="areaIsDefault"
         :area-drawing="areaDrawing"
         :locate-point="caseLocatePoint"
@@ -1495,24 +1493,22 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         </button>
       </div>
       <div v-if="isRealAis && (!caseOpen || caseActive) && !caseSwitching && !loading" class="ais-snapshot-strip" role="status">
-        <strong class="snapshot-source">{{ caseActive ? '案例 AIS' : '历史 AIS' }}</strong>
-        <time>{{ formatTime(time, true) }} {{ zoneLabel() }}</time>
-        <span>快照 {{ currentShips.length }} 艘，视野内 {{ viewShips.length }} 艘</span>
+        <strong class="snapshot-source">AIS</strong>
+        <span>船位 {{ currentShips.length }} 艘</span>
+        <span v-if="viewShips.length !== currentShips.length">视野内 {{ viewShips.length }} 艘</span>
         <details class="snapshot-details"><summary>ⓘ<span>数据说明</span></summary><div>
-          <p v-if="caseActive">案例窗口仅包含{{ caseData?.display_title ?? caseData?.title }}，非海峡全量船舶。</p>
-          <p>{{ caseActive ? '使用已载入的案例采样报位；超过 1 小时缺报不显示船位。' : '仅采用此前 1 小时内的最新报位，非实时 AIS。' }}</p>
-          <p>船位观测与新闻报道分别呈现，不据空间邻近推断事件关联。</p>
+          <p v-if="caseActive">案例船舶：{{ caseData?.display_title ?? caseData?.title }}</p>
+          <p>船位取回放时刻前 1 小时内的最新报位。</p>
         </div></details>
-        <span v-if="caseActive && !currentShips.length">该时刻缺少有效报位，不表示船舶不存在</span>
-        <span v-if="snapshotLoading && requestedTime !== time">正在获取 {{ formatTime(requestedTime, true) }} 的快照</span>
+        <span v-if="caseActive && !currentShips.length">该时刻暂无有效报位</span>
       </div>
       <div v-if="areaSuggestedAction && !caseOpen" class="area-suggest-bar" role="status">
-        <span>本轮回答可用区域分析复现：{{ areaSuggestedLabel }}（{{ areaSuggestedAction.tool }}）</span>
+        <span>{{ areaSuggestedLabel }}</span>
         <button type="button" class="area-btn" data-testid="open-area-analysis" @click="openSuggestedArea">查看区域分析</button>
         <button type="button" class="area-btn" @click="dismissAreaSuggestion">忽略</button>
       </div>
       <div v-if="areaCaseNotice && caseOpen" class="alert-toast area-case-notice" role="status">
-        <span>区域分析使用海峡全量数据。请先点击「地图探索」退出典型案例，再打开区域分析。</span>
+        <span>请在地图探索中打开区域分析。</span>
         <button type="button" @click="changeWorkspace('explore')">地图探索</button>
         <button type="button" aria-label="关闭区域分析提示" @click="areaCaseNotice = false">×</button>
       </div>
@@ -1521,7 +1517,6 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         仅显示选中船舶 <button @click="isolated = false">恢复全部</button>
       </div>
       <div class="map-hud">
-        <span v-if="isRealAis" title="历史 AIS；每艘船采用所选时刻前一小时内最新报位"><strong>历史 AIS</strong> · {{ formatTime(time, true) }} {{ zoneLabel() }} · 1 小时有效窗</span>
         <span
           ><strong>{{ viewShips.length }}</strong> 船</span
         ><span
@@ -1533,8 +1528,8 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       <button
         class="legend-toggle"
         :aria-expanded="legendOpen"
-        aria-label="图例与数据说明"
-        title="图例与数据说明"
+        aria-label="图例"
+        title="图例"
         @click="legendOpen = !legendOpen"
       >
         ⓘ
@@ -1545,10 +1540,8 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
             ><img :src="kind.icon" alt="">{{ kind.label }}</span
           >
         </div>
-        <span><b class="vessel-key">▲</b> 当前船位</span
-        ><span><b class="track-key">─•─</b> 已航行轨迹</span
-        ><span>船位来源以接入数据为准；事件为代表点，非精确事发位置</span
-        ><span>新闻按事件发生时间随回放出现；日期级记录不代表精确时刻</span>
+        <span><b class="vessel-key">▲</b> 当前船位</span>
+        <span><b class="track-key">─•─</b> 已航行轨迹</span>
       </div>
       <div v-if="loading || error || snapshotLoading || snapshotError" class="map-data-status" role="status">
         {{ error || snapshotError || (isRealAis ? '正在查询所选时刻的船位快照…' : '正在载入船舶与历史采样…')
@@ -1556,7 +1549,16 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       </div>
     </section>
     <section class="overview-stage" aria-label="态势总览">
-      <header class="overview-stage-head"><div><p class="eyebrow">霍尔木兹海峡 · 历史船位与新闻</p><h2>从海峡动态，进入地图调查</h2><details class="overview-scope"><summary>数据范围与口径说明</summary><p>{{ isRealAis ? `当前接入历史 AIS：${formatTime(times[0], true)} 至 ${formatTime(times.at(-1), true)} ${zoneLabel()}；地图为所选时刻前 1 小时内的最新报位。` : '计划接入船位时段：2026-02-25 至 2026-03-03（UTC）；实际回放范围以入库数据为准。' }} 新闻事件来自独立报道，两类资料分别浏览，不据时空邻近推断真实关联。</p></details></div><button class="primary" @click="workspaceMode = 'explore'">进入地图探索</button></header>
+      <header class="overview-stage-head">
+        <div>
+          <h2>霍尔木兹海峡态势</h2>
+          <details v-if="isRealAis && times.length" class="overview-scope">
+            <summary>AIS 数据范围</summary>
+            <p>{{ formatTime(times[0], true) }} 至 {{ formatTime(times.at(-1), true) }} {{ zoneLabel() }}</p>
+          </details>
+        </div>
+        <button class="primary" @click="workspaceMode = 'explore'">进入地图探索</button>
+      </header>
       <OverviewPanel
         :time="time" :view-ships="currentShips" :view-events="mapEvents" :events="filteredEvents" :all-events="events" :range-start="times[0]" :range-end="times.at(-1)"
         :total-ships="currentShips.length" :total-events="events.length" :average-speed="snapshotAverageSpeed"
@@ -1584,7 +1586,6 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         :harbour-status="harbourStatus"
         :country-status="countryStatus"
         :effective-vector="effectiveVector"
-        :real-ais="isRealAis"
         @close="layersOpen = false"
       />
       <div v-if="areaPanelInitialized" v-show="areaOpen && !caseOpen" class="area-panel-placement" :class="{ 'is-drawing': areaDrawing }">

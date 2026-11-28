@@ -52,7 +52,7 @@ function onTabKeydown(event: KeyboardEvent) {
 // 长摘要默认收起（约三行）并提供「展开摘要」，不用 CSS 截断制造不可读内容。
 const SUMMARY_LIMIT = 66
 const summaryExpanded = ref(false)
-const summaryText = computed(() => stage.value?.summary ?? props.data?.overview_summary ?? '沿历史航迹查看航行过程；报道与AIS分别提供证据。')
+const summaryText = computed(() => stage.value?.summary ?? props.data?.overview_summary ?? '')
 const summaryLong = computed(() => summaryText.value.length > SUMMARY_LIMIT)
 const summaryShown = computed(() => (!summaryLong.value || summaryExpanded.value) ? summaryText.value : summaryText.value.slice(0, SUMMARY_LIMIT) + '…')
 // 切阶段后摘要回到阅读位置（过程视图内容区顶部），收起上一阶段的摘要展开状态与定位反馈。
@@ -237,7 +237,7 @@ function showStageEvidence() {
         <p v-if="!data.ready" role="status">{{ data.unavailable_reason ?? '轨迹尚未导入，可先阅读报道。' }}</p>
         <div v-show="view === 'process'" id="case-view-process" role="tabpanel" aria-labelledby="case-tab-process">
           <div class="case-view-controls">
-            <button :class="{ active: activeStage === 'overview' }" :aria-pressed="activeStage === 'overview'" :disabled="loading" @click="$emit('select', 'overview')"><strong>全程</strong><span>完整轨迹与全部阶段</span></button>
+            <button :class="{ active: activeStage === 'overview' }" :aria-pressed="activeStage === 'overview'" :disabled="loading" @click="$emit('select', 'overview')">全程</button>
           </div>
           <nav class="case-stages" aria-label="航行阶段">
             <button
@@ -251,19 +251,18 @@ function showStageEvidence() {
               <span class="case-step-copy"><span class="case-step-date">{{ stageDate(item.id, item.date) }}<span v-if="playbackStageId === item.id" class="case-step-progress">{{ playing ? '正在经过' : '播放至此' }}</span></span><strong>{{ item.title }}</strong></span><span class="step-arrow" aria-hidden="true">›</span>
             </button>
           </nav>
-          <p v-if="playbackFinished" class="case-playback-complete" role="status"><strong>播放完成</strong><span>点击上方阶段可细看对应过程与证据。</span></p>
+          <p v-if="playbackFinished" class="case-playback-complete" role="status">播放完成</p>
           <p v-else-if="playbackStage" class="case-playback-caption" role="status">{{ playing ? '正在经过' : '已暂停于' }}：{{ playbackStage.title }}</p>
           <section class="case-detail" aria-live="polite">
             <div class="detail-heading"><span>{{ stage && stageIndex >= 0 ? `第 ${stageIndex + 1} 段 / 共 ${navigation.length} 段` : '案例概况' }}</span><span>{{ stage ? stageDate(stage.id, stage.date) : data.date_label }}</span></div>
-            <h3>{{ stage?.title ?? (isArctic ? '首次折返与再次通过' : '历史轨迹与观测') }}</h3>
-            <p class="case-summary">{{ summaryShown }}<button v-if="summaryLong" type="button" class="summary-toggle" @click="summaryExpanded = !summaryExpanded">{{ summaryExpanded ? '收起摘要' : '展开摘要' }}</button></p>
-            <p class="case-note">虚线连接缺报区间两端，仅为过程示意，不是实测航线；阶段日期是浏览窗口。</p>
-            <div class="case-play-actions"><button class="primary" :disabled="!ready" @click="playing ? $emit('pause') : $emit('play', activeStage)">{{ playing ? '暂停回放' : stage ? '从本段开始播放' : '从故事起点播放' }}</button><button :disabled="!ready" @click="$emit('select', activeStage)">查看{{ stage ? '本段' : '完整' }}轨迹</button><button @click="showStageEvidence">查看相关证据</button></div>
+            <h3>{{ stage?.title ?? (isArctic ? '首次折返与再次通过' : '航行过程') }}</h3>
+            <p v-if="summaryShown" class="case-summary">{{ summaryShown }}<button v-if="summaryLong" type="button" class="summary-toggle" @click="summaryExpanded = !summaryExpanded">{{ summaryExpanded ? '收起摘要' : '展开摘要' }}</button></p>
+            <div class="case-play-actions"><button class="primary" :disabled="!ready" @click="playing ? $emit('pause') : $emit('play', activeStage)">{{ playing ? '暂停回放' : stage ? '播放本段' : '播放全程' }}</button><button :disabled="!ready" @click="$emit('select', activeStage)">查看{{ stage ? '本段' : '完整' }}轨迹</button><button @click="showStageEvidence">查看相关证据</button></div>
             <p v-if="stageStatus" class="case-stage-status" role="status">{{ stageStatus }}</p>
-            <div class="case-legend"><span><i class="legend-full" />完整观测轨迹</span><span><i />{{ stage ? '本段' : '故事' }}已回放 · 航速着色</span><span><i class="legend-gap" />缺报示意（非实测）</span><label><input type="checkbox" :checked="pointsVisible" @change="$emit('togglePoints')">报位点</label></div>
+            <div class="case-legend"><span><i class="legend-full" />观测轨迹</span><span><i />已回放航速</span><span><i class="legend-gap" />缺报区间</span><label><input type="checkbox" :checked="pointsVisible" @change="$emit('togglePoints')">报位点</label></div>
           </section>
           <details v-if="period.from && period.to" class="case-speed">
-            <summary>航速与观测<span>曲线与采样说明按需展开</span></summary>
+            <summary>航速曲线</summary>
             <CaseSpeedPlot :track="track" :from="period.from" :to="period.to" :at="at" :disabled="!ready" @seek="$emit('seek', $event)" />
           </details>
         </div>
@@ -277,7 +276,6 @@ function showStageEvidence() {
               <button type="button" :class="{ active: scope === 'stage' }" :aria-pressed="scope === 'stage'" :disabled="!stage" @click="scopeChoice = 'stage'">当前阶段</button>
               <button type="button" :class="{ active: scope === 'all' }" :aria-pressed="scope === 'all'" @click="scopeChoice = 'all'">全部</button>
             </div>
-            <p v-if="scope === 'stage'" class="evidence-scope-note">同时列出案例级证据（适用于整个案例）。</p>
           </div>
           <p v-if="!data.ready" role="status" class="case-note">{{ data.unavailable_reason ?? '轨迹尚未导入，可先阅读报道；AIS证据定位不可用。' }}</p>
           <p v-if="!scopedRows.length" class="case-empty" role="status"><strong>这个范围没有登记的证据</strong><span>可切换到「全部」查看案例级资料与全部报道。</span></p>
@@ -300,8 +298,7 @@ function showStageEvidence() {
                   <p v-if="row.boundary" class="evidence-boundary">{{ row.boundary }}</p>
                   <p class="evidence-stages">{{ row.stageIds.length ? `适用阶段：${row.stageIds.map(stageName).join('；')}` : '适用阶段：整个案例' }}</p>
                   <template v-if="row.article">
-                    <img v-if="row.article.image_url && !failedImages.has(row.article.url)" :src="row.article.image_url" alt="原文配图，非船舶身份依据" loading="lazy" referrerpolicy="no-referrer" @error="imageFailed(row.article.url)">
-                    <p v-if="row.article.image_url" class="image-note">配图来自对应原文，仅作报道配图，非船舶身份依据；加载失败时不影响阅读。</p>
+                    <img v-if="row.article.image_url && !failedImages.has(row.article.url)" :src="row.article.image_url" alt="报道配图" loading="lazy" referrerpolicy="no-referrer" @error="imageFailed(row.article.url)">
                   </template>
                 </details>
               </div>
@@ -309,9 +306,9 @@ function showStageEvidence() {
           </section>
           <p v-if="scope === 'stage' && !reportCountInScope" class="case-empty"><strong>本阶段无单独报道</strong><span>可查看AIS观测或切换到「全部」证据。</span></p>
           <section v-if="!stage && followup" class="case-followup"><small>03.31 / 后续回应</small><h3>后续报道</h3><p>{{ followup.summary }}</p></section>
-          <details class="case-limitations" open>
-            <summary>观测缺口与证据边界</summary>
-            <p>轨迹断线表示缺报，不代表停船或消失。阶段日期是浏览窗口，不是精确事件时刻。</p>
+          <details class="case-limitations">
+            <summary>数据说明</summary>
+            <p>虚线连接缺报区间两端。阶段日期为轨迹浏览范围。</p>
             <p v-for="note in data.limitations" :key="note">{{ note }}</p>
           </details>
         </div>
@@ -339,7 +336,7 @@ function showStageEvidence() {
 .case-tabs button:hover { background: var(--wash) }
 .case-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: #59c7bd; background: var(--wash) }
 .case-content { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 16px; scrollbar-width: thin; scrollbar-color: var(--subtle) transparent }
-.case-view-controls { margin: 12px 0 6px }.case-view-controls button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-color: transparent; background: transparent }.case-view-controls button.active { border-color: var(--line); color: var(--ink); background: var(--wash) }.case-view-controls strong { font-size: 13px }.case-view-controls span { color: var(--muted); font-size: 11px }
+.case-view-controls { margin: 12px 0 6px }.case-view-controls button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-color: transparent; background: transparent }.case-view-controls button.active { border-color: var(--line); color: var(--ink); background: var(--wash) }
 .case-stages { display: flex; flex-direction: column; gap: 3px; border-bottom: 1px solid var(--line); padding-bottom: 12px }.case-stages button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-color: transparent; background: transparent; text-align: left; transition: border-color var(--dur-feedback) var(--ease-out), background var(--dur-feedback) var(--ease-out) }.case-stages button.active { border-color: var(--line); background: var(--wash) }.case-step-copy { display: flex; align-items: baseline; gap: 8px; min-width: 0 }.case-step-date { font-size: 11px; color: var(--muted); flex: none }.case-stages strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere }.step-arrow { margin-left: auto; color: var(--muted); font-size: 18px; flex: none }.case-stages button.active .step-arrow { color: #59c7bd }
 .case-detail { padding: 13px 0 12px; border-bottom: 1px solid var(--line) }
 .detail-heading { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px }
@@ -350,7 +347,7 @@ h3 { font-size: 15px; line-height: 1.6; margin: 6px 0 }
 .case-note { margin-top: 6px; font-size: 11px; line-height: 1.6; color: var(--muted) }
 .case-play-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0 }.case-play-actions button { font-size: 12px; padding: 8px 9px }.case-play-actions .primary { flex: 1; background: #59c7bd; border-color: #59c7bd; color: #102724; font-weight: 600 }.case-detail .case-stage-status { font-size: 11px; color: var(--muted); margin: 8px 0 0 }
 .case-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin-top: 10px; color: var(--muted); font-size: 11px }.case-legend span { display: flex; align-items: center; gap: 4px }.case-legend i { width: 12px; height: 2px; background: linear-gradient(90deg, #66b99a, #dca653, #db6363) }.case-legend i.legend-full { background: #7a91a5; opacity: .6 }.case-legend label { display: flex; align-items: center; gap: 3px; margin-left: auto }
-.case-speed summary { cursor: pointer; padding: 12px 0 0; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline }.case-speed summary span { color: var(--muted); font-size: 11px }
+.case-speed summary { cursor: pointer; padding: 12px 0 0; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline }
 .evidence-toolbar { margin: 12px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line) }
 .evidence-scope-row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 .evidence-scope-label { font-size: 12px; color: var(--ink); font-weight: 600; min-width: 0; overflow-wrap: anywhere }
@@ -358,7 +355,6 @@ h3 { font-size: 15px; line-height: 1.6; margin: 6px 0 }
 .evidence-scope-switch { display: flex; gap: 6px; margin-top: 8px }
 .evidence-scope-switch button { flex: 1; font-size: 12px; padding: 6px 8px }
 .evidence-scope-switch button.active { background: var(--wash); border-color: var(--line); color: var(--ink); font-weight: 600 }
-.evidence-scope-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.6 }
 .evidence-group { border-bottom: 1px solid var(--line); padding-bottom: 4px }
 .evidence-group h3 { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; margin: 12px 0 2px }
 .evidence-group h3 span { font-size: 11px; color: var(--muted); font-weight: 400 }
@@ -380,7 +376,6 @@ h3 { font-size: 15px; line-height: 1.6; margin: 6px 0 }
 .evidence-boundary { margin: 6px 0 0; line-height: 1.8; color: var(--muted) }
 .evidence-stages { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.7 }
 .evidence-detail img { display: block; margin-top: 8px; max-width: 100%; border-radius: var(--radius-s) }
-.image-note { margin: 6px 0 0; font-size: 11px; color: var(--muted); line-height: 1.7 }
 .case-empty { display: flex; flex-direction: column; gap: 3px; margin: 12px 0; font-size: 12px; color: var(--muted); line-height: 1.8 }
 .case-empty strong { font-weight: 500; color: var(--ink) }
 .case-followup { margin: 18px 0; padding-left: 12px; border-left: 2px solid #59c7bd }.case-followup small { font-size: 11px; color: var(--muted) }.case-followup h3 { font-size: 13px }.case-followup p { font-size: 12px; line-height: 1.8 }
@@ -404,7 +399,6 @@ button:disabled { opacity: .45; cursor: not-allowed }button:focus-visible, a:foc
   .case-play-actions button { padding: 7px 9px }
   .case-legend { margin-top: 6px }
   .case-speed summary { padding-top: 4px; font-size: 12px }
-  .case-speed summary span { font-size: 10px }
   .evidence-toolbar { margin-top: 8px; padding-bottom: 6px }
   .evidence-row { padding: 7px 0 }
 }

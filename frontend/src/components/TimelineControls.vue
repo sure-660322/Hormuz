@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { displayZone, formatTime, zoneLabel } from '../domain/maritime'
+import { IconChevronDown, IconChevronUp } from '@tabler/icons-vue'
 import { fastCaseFrame } from '../domain/casePlayback'
 const props = defineProps<{
   frameTimes: string[]
@@ -163,7 +164,7 @@ watch(() => props.fastDurationMs, () => { stop() })
 onMounted(() => {
   window.addEventListener('keydown', keyboard)
   observer = new ResizeObserver(() => {
-    if (body.value) laneWidth.value = Math.max(100, body.value.clientWidth - 88)
+    if (body.value) laneWidth.value = Math.max(100, body.value.clientWidth)
   })
   // The body mounts after async data; observe the stable parent section.
   if (body.value) observer.observe(body.value)
@@ -171,7 +172,7 @@ onMounted(() => {
 watch(body, (el) => {
   if (el) {
     observer?.observe(el)
-    laneWidth.value = Math.max(100, el.clientWidth - 88)
+    laneWidth.value = Math.max(100, el.clientWidth)
   }
 })
 onBeforeUnmount(() => {
@@ -192,11 +193,7 @@ onBeforeUnmount(() => {
     <template v-else>
       <div class="timeline-toolbar">
         <div class="replay-title">
-          <strong>{{ snapshotMode ? '历史 AIS 回放' : '船舶回放' }}</strong
-          ><span
-            >{{ formatTime(frameTimes[0], true).split(' ')[0] }} ·
-            非实时 AIS</span
-          >
+          <strong>{{ snapshotMode ? 'AIS 回放' : '船舶回放' }}</strong>
         </div>
         <div class="playback-buttons segmented">
           <button
@@ -216,7 +213,6 @@ onBeforeUnmount(() => {
           ><button
             class="primary play-button"
             :disabled="!hasFrames || (snapshotMode && !!frameError)"
-            :title="fastDurationMs ? '案例快速回放：5 秒内播放到所选范围终点' : snapshotMode ? '按 5 分钟推进；目标快照未就绪时暂停等待' : undefined"
             @click="play"
           >
             {{ playing ? 'Ⅱ 暂停' : '▶ 播放' }}</button
@@ -227,7 +223,7 @@ onBeforeUnmount(() => {
             @click="move(modelValue + 1)"
           >
             ›</button
-          ><span v-if="fastDurationMs" class="case-playback-speed">案例 ≤5秒</span><select v-else v-model.number="speed" aria-label="播放速度">
+          ><select v-if="!fastDurationMs" v-model.number="speed" aria-label="播放速度">
             <option :value="0.5">0.5×</option>
             <option :value="1">1×</option>
             <option :value="2">2×</option>
@@ -239,18 +235,18 @@ onBeforeUnmount(() => {
         ><button
           class="timeline-compact-toggle"
           type="button"
-          :aria-pressed="compact"
-          :title="compact ? '展开日期刻度' : '收起日期刻度，保留播放与时间滑块'"
+          :aria-expanded="!compact"
+          aria-controls="replay-scale"
+          :aria-label="compact ? '展开时间刻度' : '收起时间刻度'"
+          :title="compact ? '展开时间刻度' : '收起时间刻度'"
           @click="emit('toggleCompact')"
         >
-          {{ compact ? '展开轴' : '紧凑轴' }}</button
-        ><span class="frame-count"
-          >{{ modelValue + 1 }} / {{ frameTimes.length }} 帧</span
-        >
+          <IconChevronUp v-if="compact" :size="16" aria-hidden="true" />
+          <IconChevronDown v-else :size="16" aria-hidden="true" />
+        </button>
       </div>
       <div ref="body" class="timeline-body">
-        <div class="timeline-scale">
-          <span>{{ multiDayScale ? '日期' : '时间' }}</span>
+        <div id="replay-scale" class="timeline-scale">
           <div class="tick-track">
             <time
               v-for="tick in ticks"
@@ -264,8 +260,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="time-slider-row">
-          <label for="replay-time">船位采样</label
-          ><input
+          <input
             id="replay-time"
             type="range"
             :min="0"

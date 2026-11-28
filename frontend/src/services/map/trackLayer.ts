@@ -282,7 +282,7 @@ export class TrackLayerManager {
         color: '#9daebb', weight: 2, opacity: 0.8, dashArray: '7 7',
         renderer: this.gapRenderer, className: 'case-gap-connector', interactive: true,
       }).bindTooltip(safeText(
-        `缺报约 ${(gap.minutes / 60).toFixed(1)} 小时 · ${formatTime(gap.from.recorded_at, true)} 至 ${formatTime(gap.to.recorded_at, true)}；虚线仅为端点连线，并非实测航迹`,
+        `缺报约 ${(gap.minutes / 60).toFixed(1)} 小时 · ${formatTime(gap.from.recorded_at, true)} 至 ${formatTime(gap.to.recorded_at, true)}`,
       )).addTo(this.gapLayer)
     }
     this.renderedGapConnectors = links

@@ -47,10 +47,9 @@ function locate(event: MouseEvent) {
       <label class="scrub-label">定位时间 <span>{{ label(cursor, true) }} 北京时间</span>
         <input type="range" :min="start" :max="end" :value="cursor" step="300000" :disabled="disabled" aria-label="定位案例航速曲线时间" @change="emit('seek', new Date(Number(($event.target as HTMLInputElement).value)).toISOString())">
       </label>
-      <p class="reading">此前一小时内最新采样航速 <strong>{{ reading }}</strong></p>
-      <p class="plot-note">点击曲线或拖动滑块定位地图。{{ track?.bucket_seconds ?? 120 }} 秒桶采样报位，断线保留缺报，不代表全量航速统计。</p>
+      <p class="reading">采样航速 <strong>{{ reading }}</strong></p>
     </template>
-    <p v-else class="plot-note">此范围暂无轨迹采样，可先阅读报道。</p>
+    <p v-else class="plot-note">该时段暂无航速采样。</p>
   </section>
 </template>
 <style scoped>
