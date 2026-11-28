@@ -1,54 +1,28 @@
-/* Map furniture: transmitted chart colors, a specular upper edge and a weaker lower caustic. */
-.liquid-glass,
-.workbench :is(.leaflet-control-zoom, .legend-toggle, .news-edge-toggle, .case-reopen, .map-tool),
+/* The floating surfaces share the original gradient and live map backdrop. */
+.workbench .liquid-glass,
+.workbench .news-dock .liquid-glass,
+.workbench .map-workspace > .liquid-glass,
+.workbench .overview-stage :is(.overview-section, .overview-stage-head),
+.workbench :is(.leaflet-control-zoom, .leaflet-control-attribution, .legend-toggle, .news-edge-toggle, .case-reopen, .map-tool),
 .workbench :is(.ais-snapshot-strip, .map-legend, .map-data-status, .map-instruction, .isolation-banner, .alert-toast, .area-suggest-bar),
 .workbench .snapshot-details > div,
+.workbench .leaflet-marker-icon.ship-cluster,
 .tour-overlay .tour-card {
-  --optical-shadow: inset 0 1px 1px var(--glass-highlight), inset 1px 0 2px var(--glass-inset),
-    inset 0 -1px 2px var(--glass-caustic), inset -1px -2px 4px var(--glass-reflection);
   border: 1px solid var(--glass-edge);
-  background:
-    radial-gradient(ellipse 76% 54% at 17% -12%, var(--glass-sheen), transparent 100%),
-    radial-gradient(ellipse 58% 75% at 88% 168%, var(--glass-caustic), transparent 100%),
-    var(--liquid-tint, var(--glass-tint));
-  box-shadow: var(--optical-shadow), var(--liquid-shadow, var(--shadow-panel));
+  background: var(--glass-fill);
+  box-shadow: var(--liquid-shadow, var(--shadow-panel));
   -webkit-backdrop-filter: var(--glass-backdrop);
   backdrop-filter: var(--glass-backdrop);
   corner-shape: squircle;
 }
-.workbench :is(.map-legend, .map-data-status, .alert-toast, .area-suggest-bar),
-.workbench .snapshot-details > div,
-.tour-overlay .tour-card {
-  --liquid-tint: var(--glass-thick-tint);
-  --liquid-shadow: var(--shadow-overlay);
-}
-.workbench :is(.legend-toggle, .map-tool, .case-reopen, .news-edge-toggle, .leaflet-control-zoom) {
-  --liquid-shadow: 0 4px 12px var(--shadow-ambient);
-}
+.workbench .snapshot-details > div { --liquid-shadow: var(--shadow-overlay); }
+.workbench :is(.map-tool, .tool-rail, .ais-snapshot-strip, .case-reopen, .leaflet-control-zoom),
+.workbench .leaflet-marker-icon.ship-cluster { --liquid-shadow: var(--shadow-control); }
+.workbench .leaflet-marker-icon.ship-cluster { corner-shape: round; }
+.workbench .leaflet-marker-icon.ship-cluster:hover,
 .workbench :is(.map-tool, .case-reopen, .legend-toggle, .news-edge-toggle):hover {
-  --liquid-tint: var(--glass-hover-tint);
+  border-color: var(--blue);
 }
-
-/* One steady reading surface per panel, with native controls above it. */
-.reading-surface,
-.workbench .news-dock .reading-surface,
-.workbench .map-workspace > .reading-surface,
-.workbench .overview-stage .overview-section,
-.workbench.show-overview .overview-stage-head {
-  background: var(--reading-fill);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-panel);
-  corner-shape: squircle;
-}
-.workbench .overview-stage :is(.overview-section, .overview-stage-head) {
-  background: var(--surface-solid);
-  box-shadow: none;
-}
-.workbench .leaflet-marker-icon.ship-cluster {
-  background: var(--reading-fill);
-  border: 1px solid var(--glass-edge);
-}
-.workbench .leaflet-marker-icon.ship-cluster:hover { border-color: var(--blue); }
 
 /* Nested controls use one inset and an inner radius measured from the outer radius. */
 .segmented {
@@ -74,17 +48,20 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  box-shadow: inset 0 1px 3px var(--shadow-ambient);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
 }
 .workspace-nav::before {
   position: absolute;
   content: '';
   z-index: 0;
+  box-sizing: border-box;
   inset-block: var(--segment-inset);
   inset-inline-start: var(--segment-inset);
   width: calc((100% - 2 * var(--segment-inset)) / 3);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--segment-inner-radius);
-  background: var(--control-fill);
+  background: var(--nav-indicator-fill);
   box-shadow: var(--shadow-control);
   corner-shape: squircle;
   pointer-events: none;
@@ -101,7 +78,7 @@
   color: var(--ink);
   background: var(--surface-raised);
 }
-.workspace-nav.segmented > button.active { color: var(--ink); background: transparent; font-weight: 650; }
+.workspace-nav.segmented > button.active { color: var(--blue); background: transparent; font-weight: 650; }
 
 .workbench .tool-rail button.active,
 .workbench .segmented > button:is(.active, [aria-selected='true'], [aria-pressed='true']):not(.workspace-nav > button) {
@@ -140,11 +117,11 @@ button:not(:disabled), a.leaflet-control-zoom-in, a.leaflet-control-zoom-out {
 .workbench :is(.map-legend, .case-reopen, .map-workspace > .case-panel),
 .workbench .snapshot-details[open] > div,
 .tour-overlay .tour-card {
-  animation: overlay-appear var(--dur-panel) var(--spring) both;
+  animation: overlay-appear var(--dur-panel) var(--spring) backwards;
 }
 .workbench .map-legend,
 .workbench .snapshot-details > div { transform-origin: bottom left; }
-.workbench.show-overview .overview-stage { animation: overlay-appear var(--dur-panel) var(--spring) both; }
+.workbench.show-overview .overview-stage { animation: overlay-appear var(--dur-panel) var(--spring) backwards; }
 
 /* The form input remains the focusable switch and owns its checked state. */
 .workbench :is(.layer-row input[type='checkbox']:enabled, .aa-boundary-switch input) {
@@ -229,8 +206,7 @@ button:not(:disabled), a.leaflet-control-zoom-in, a.leaflet-control-zoom-out {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root, :root[data-theme='light'] {
-    --glass-tint: var(--surface-solid);
-    --glass-thick-tint: var(--surface-solid);
+    --glass-fill: var(--surface-solid);
   }
 }
 @media (forced-colors: active) {

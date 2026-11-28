@@ -92,16 +92,16 @@ button.primary:hover { color: var(--on-accent); background: var(--control-strong
 .workbench .news-edge-toggle { width: 20px; height: 58px; border-radius: var(--radius-m); }
 .workbench .news-edge-toggle:is(:hover, :focus-visible) { width: 32px; }
 .workbench .leaflet-control-zoom { margin: 0 16px 24px 0 !important; border-radius: var(--radius-m); overflow: hidden; }
-.workbench .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; border-color: var(--line); background: transparent; color: var(--ink); font-weight: 400; }
+.workbench .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; border-color: var(--line); background: var(--glass-control); color: var(--ink); font-weight: 400; }
 .workbench .leaflet-control-zoom a:hover { background: var(--control-fill); }
-.workbench .leaflet-control-attribution { color: var(--muted); background: var(--reading-fill) !important; }
+.workbench .leaflet-control-attribution { color: var(--muted); background: var(--glass-fill) !important; }
 .workbench .leaflet-control-attribution a { color: var(--blue); }
 .workbench .leaflet-control-scale { margin-left: 16px !important; }
 .incident-marker.urgent .incident-halo, .case-locate-marker .case-locate-ring { animation: none; }
 .map-data-status { max-width: calc(100% - 40px); padding: var(--space-4) var(--space-5); border-radius: 16px; font-size: 14px; }
 .map-instruction, .isolation-banner, .alert-toast, .area-suggest-bar { border-radius: var(--radius-m); }
 
-/* News keeps a single reading surface behind the list and search. */
+/* News content shares the outer glass surface. */
 .explorer-intro { padding: var(--space-5) var(--space-5) var(--space-4); }
 .explorer-intro h2 { font-size: 18px; font-weight: 600; }
 .explorer-intro p { margin: 6px 0 16px; font-size: 12px; }
@@ -273,9 +273,9 @@ button.primary:hover { color: var(--on-accent); background: var(--control-strong
 .workbench .timeline-dock.compact .time-slider-row { height: 24px; }
 .workbench .timeline-status { padding: 20px 0; font-size: 14px; }
 
-/* Overview uses opaque chart surfaces. */
+/* Charts share the translucent workbench surface. */
 .workbench.show-overview, .workbench.timeline-compact.show-overview { grid-template-rows: 76px minmax(0, 1fr) 0; }
-.workbench .overview-stage { padding: var(--space-5) clamp(12px, 3vw, 44px) 32px; background: var(--page); border-radius: var(--radius-panel); }
+.workbench .overview-stage { padding: var(--space-5) clamp(12px, 3vw, 44px) 32px; background: transparent; }
 .overview-stage-head { padding: 16px 0 24px; }
 .overview-stage-head h2 { margin: 8px 0; font-size: 28px; font-weight: 600; }
 .overview-stage-head .eyebrow { font-size: 14px; color: var(--muted); }

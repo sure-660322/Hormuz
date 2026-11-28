@@ -1395,7 +1395,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       v-show="!caseOpen"
       v-model="exploreCategory"
       v-model:ship-filter="shipFilter"
-      class="explorer-placement reading-surface"
+      class="explorer-placement liquid-glass"
       :class="{ 'mobile-open': sidebarOpen }"
       :events="filteredEvents"
       :ships="currentShips"
@@ -1437,8 +1437,8 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
         @open-passage="passageOpen ? passageOpen = false : openPassageTool()"
         @open-area="areaOpen ? closeAreaPanel() : openAreaPanel()"
       />
-      <CaseNewsIndex class="reading-surface" v-if="caseOpen && caseDetailsOpen && caseNewsIndexOpen" :entries="caseNewsEntries" :loading="caseNewsLoading" :error="caseNewsError" @select="openNewsCase" @retry="loadCaseNews" @close="caseDetailsOpen = false" @exit="exitCase" />
-      <CasePanel class="reading-surface" v-else-if="caseOpen && caseDetailsOpen" :data="caseData" :news-entry="currentCaseNews" :case-id="caseId" @back="showCaseNews" :active-stage="caseStageId" :loading="caseLoading || caseSwitching" :error="caseError || realTrackError" :active="caseActive" :points-visible="realPointsVisible" :stage-status="caseStageStatus" :track="caseFullTrack" :at="time" :playing="casePlaying" :playback-stage-id="casePlaybackStageId" :playback-finished="casePlaybackFinished" @select="selectCaseStage" @play="playCaseStage" @pause="pauseCase" @seek="seekCaseTime" @locate="locateCaseTime" @toggle-points="realPointsVisible = !realPointsVisible" @close="caseDetailsOpen = false" @retry="retryCase" @exit="exitCase" />
+      <CaseNewsIndex class="liquid-glass" v-if="caseOpen && caseDetailsOpen && caseNewsIndexOpen" :entries="caseNewsEntries" :loading="caseNewsLoading" :error="caseNewsError" @select="openNewsCase" @retry="loadCaseNews" @close="caseDetailsOpen = false" @exit="exitCase" />
+      <CasePanel class="liquid-glass" v-else-if="caseOpen && caseDetailsOpen" :data="caseData" :news-entry="currentCaseNews" :case-id="caseId" @back="showCaseNews" :active-stage="caseStageId" :loading="caseLoading || caseSwitching" :error="caseError || realTrackError" :active="caseActive" :points-visible="realPointsVisible" :stage-status="caseStageStatus" :track="caseFullTrack" :at="time" :playing="casePlaying" :playback-stage-id="casePlaybackStageId" :playback-finished="casePlaybackFinished" @select="selectCaseStage" @play="playCaseStage" @pause="pauseCase" @seek="seekCaseTime" @locate="locateCaseTime" @toggle-points="realPointsVisible = !realPointsVisible" @close="caseDetailsOpen = false" @retry="retryCase" @exit="exitCase" />
       <button v-if="caseOpen && !caseDetailsOpen" class="case-reopen" @click="caseDetailsOpen = true">展开 {{ caseNewsIndexOpen ? '典型新闻' : caseDisplayTitle }} 案例栏</button>
       <MapView
         ref="mapView"
@@ -1575,7 +1575,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       />
     </div>
     <aside class="tool-dock" :class="{ open: !!rightTool }" :inert="!rightTool" aria-label="地图功能栏">
-      <div class="tool-dock-body reading-surface">
+      <div class="tool-dock-body liquid-glass">
       <LayersPopover
         v-if="layersOpen"
         v-model:layers="layers"

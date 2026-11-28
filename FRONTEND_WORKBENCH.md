@@ -4,7 +4,7 @@
 
 ## 桌面液态玻璃（2026-11-28）
 
-地图继续铺满工作台。顶栏、浮动工具、回放轴、地图图例及提示采用带边缘高光、内阴影和柔和投影的玻璃材质。浅色和深色主题使用各自的透明度、模糊、饱和度与文字颜色，底图移动时玻璃实时传递底下的色彩。新闻、案例、工具正文、总览图表和聚合圈采用稳定的阅读底色。设计参考 [Apple 材质指南](https://developer.apple.com/design/human-interface-guidelines/materials)。
+地图继续铺满工作台。按用户反馈，恢复升级前的主题玻璃渐变、内高光和 `blur(10px) saturate(135%)` 实时背景过滤。顶栏、新闻栏、案例栏、工具面板、回放轴、总览卡片和船舶聚合圈共用这套材质。底图移动时，玻璃会实时呈现底下的色彩与轮廓。
 
 `frontend/src/design-tokens.css` 定义深浅配色、阴影、间距、圆角和弹簧曲线。小、中、大、工具条、面板圆角为 8、12、18、22、26px，分段选中块按外圆角减去内边距与边框取值。浏览器支持时采用 `corner-shape: squircle`，其他浏览器沿用同档 `border-radius`。背景过滤不可用时回退到实底，高对比度与减少透明度偏好会关闭背景过滤。减少动态效果时取消回弹与浮层动画，强制颜色模式下滑条和开关恢复原生外观。
 
@@ -80,7 +80,7 @@
 | --- | --- |
 | `frontend/src/App.vue` | 工作台布局、查询与案例状态编排 |
 | `frontend/src/design-tokens.css` | 配色、材料、间距、圆角及动效参数 |
-| `frontend/src/liquid-glass.css` | 玻璃、分段控件、阅读面板及无障碍回退 |
+| `frontend/src/liquid-glass.css` | 玻璃材质、分段控件、交互动效及无障碍回退 |
 | `frontend/src/sea-glass.css` | 现有工作台布局、排版和组件样式 |
 | `frontend/src/api.ts` | API 与前端类型 |
 | `frontend/src/composables/usePlayback.ts` | 普通分窗回放 |
