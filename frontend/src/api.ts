@@ -375,7 +375,7 @@ export interface AgentTurn {
   content: string
 }
 
-// issue #40：分析面板动作（passage_analysis），打开「通行分析」并恢复该次调用的条件与结果。
+// issue #40：通行分析动作保留工具的 ISO 8601 端点和偏移，end_at 不含。
 export interface AgentAnalysisAction {
   type: 'passage_analysis'
   trigger: 'suggested'

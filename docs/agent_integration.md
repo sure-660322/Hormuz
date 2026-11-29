@@ -64,6 +64,8 @@
 
 `analysis_actions` 支持 passage_analysis 与 area_activity，来自成功工具结果并绑定该次参数；区域动作另带 mode/tool/call_id。前端不得用当前条件覆盖历史结果。详细字段以 `backend/app/schemas_agent.py` 与 `frontend/src/api.ts` 为准。
 
+通行统计/比较起点的 UTC 偏移决定 `daily.day` 和证据日期。按北京时间查询时，工具传入 `+08:00`。通行动作保留工具端点，面板将自然日末界转换为含尾日期，具体时段按原偏移显示和重查。[通行统计口径](agent_tool_strait_statistics.md)
+
 `get_event_context` 同时查询 news.event_id 主关联与 events.story_ids 引用，共享报道去重；不由新闻关联生成 observed 因果证据。四新闻入口是[人工审核案例](case_news_entries.md)，不等于模型可自动识别任意文章。
 
 ## 验证与限制

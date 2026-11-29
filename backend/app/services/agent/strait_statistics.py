@@ -6,17 +6,17 @@
 前端与模型不得重新判断通行。
 
 口径（与 strait_passages.py 完全一致）：
-- 逐日拆分：UTC 自然日子窗 [day, day+1)，每个子窗 ≤24h，复用单窗判定并保留
+- 逐日拆分：按时段起点的 UTC 偏移划分自然日子窗 [day, day+1)，每个子窗 ≤24h，复用单窗判定并保留
   24 小时前置侧别回看；跨日通行由完成观测时间归入唯一一天，稳定证据键
   ship_id:start_fix_id:completion_fix_id 消除任何分窗重复。
-- 归日：按完成侧首次报位（观测完成时间）的 UTC 日期，不称为精确越线时刻。
+- 归日：按完成侧首次报位（观测完成时间）所在自然日，不称为精确越线时刻。
 - 候选（离开走廊/长间隔/跳点）不计入确定量，逐日保留数量与原因。
 - 全部船型与互斥船型（含未知/缺失）分组共用同一 SQL 过滤口径。
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import hashlib
 
 from sqlalchemy import text
@@ -153,9 +153,9 @@ def _normalize_direction(direction) -> str | None:
 
 def _validate_period(start_at: datetime, end_at: datetime) -> None:
     if start_at.tzinfo is None or start_at.utcoffset() is None:
-        raise ValueError("start_at 必须包含显式时区（带时区的 ISO 8601 时间，统一 UTC）")
+        raise ValueError("start_at 必须包含显式 UTC 偏移（带时区的 ISO 8601 时间）")
     if end_at.tzinfo is None or end_at.utcoffset() is None:
-        raise ValueError("end_at 必须包含显式时区（带时区的 ISO 8601 时间，统一 UTC）")
+        raise ValueError("end_at 必须包含显式 UTC 偏移（带时区的 ISO 8601 时间）")
     if not start_at < end_at:
         raise ValueError("start_at 必须早于 end_at")
     if end_at - start_at > MAX_STATS_PERIOD:
@@ -165,10 +165,12 @@ def _validate_period(start_at: datetime, end_at: datetime) -> None:
         )
 
 
-def _split_utc_days(start_at: datetime, end_at: datetime) -> list[tuple[datetime, datetime]]:
-    """把 [start_at, end_at) 拆成 UTC 自然日子窗，每窗 ≤24h。"""
+def _split_days(start_at: datetime, end_at: datetime) -> list[tuple[datetime, datetime]]:
+    """按起点的 UTC 偏移拆分 [start_at, end_at)，每窗 ≤24h。"""
     days: list[tuple[datetime, datetime]] = []
-    cursor = start_at
+    day_zone = timezone(start_at.utcoffset())
+    cursor = start_at.astimezone(day_zone)
+    end_at = end_at.astimezone(day_zone)
     while cursor < end_at:
         next_midnight = (cursor + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
         day_end = min(next_midnight, end_at)
@@ -186,7 +188,7 @@ def _run_period(
 ) -> StatisticsResult:
     """单时段统计：服务端逐日编排，同一请求会话内完成（只读）。"""
     _validate_period(start_at, end_at)
-    days = _split_utc_days(start_at, end_at)
+    days = _split_days(start_at, end_at)
 
     daily: list[DailyStats] = []
     seen_keys: set[str] = set()
@@ -271,7 +273,7 @@ def _period_limitations(result: StatisticsResult, side_direction: str | None) ->
     limitations = [
         "虚拟双门线为纬度 25.8–27.1°N 内的 56.2°E 西侧与 56.7°E 东侧；"
         "仅使用经度 55.8–57.1°E、来源 nnu_ais 的历史报位",
-        "按完成侧首次报位的观测完成时间（UTC）归日，不是精确越线时刻；"
+        f"按完成侧首次报位的观测完成时间归日（起点 UTC 偏移 {result.start_at:%z}）；"
         "前置侧别最多回看 24 小时，未观测到通行不证明船舶未通过",
         f"判定版本 {DETERMINATION_VERSION}；长间隔阈值 {LONG_GAP_THRESHOLD}、"
         f"跳点阈值 {JUMP_SPEED_KN} kn 尚未用真实 AIS 独立校准",
@@ -388,11 +390,11 @@ def query_strait_passage_evidence(
     selected_types = _normalize_ship_types(ship_types)
     side_direction = _normalize_direction(direction)
 
-    days = _split_utc_days(start_at, end_at)
+    days = _split_days(start_at, end_at)
     if day is not None:
         days = [(d0, d1) for d0, d1 in days if d0.date() == day]
         if not days:
-            raise ValueError("day 必须落在 [start_at, end_at) 的 UTC 日期范围内")
+            raise ValueError("day 必须落在按 start_at 的 UTC 偏移计算的日期范围内")
 
     items: list[PassageEvidence] = []
     seen_keys: set[str] = set()

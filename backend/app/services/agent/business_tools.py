@@ -342,8 +342,8 @@ def make_business_tools(
         "description": "ISO 8601，必须带时区（统一 UTC）；省略时用后端默认封锁时刻与 24 小时窗口",
     }
     stats_window_params = {
-        "start_at": {**time_param, "description": "统计时段开始，ISO 8601，必须带时区（统一 UTC），如 2026-02-26T00:00:00+00:00"},
-        "end_at": {**time_param, "description": "统计时段结束（半开区间，不含），ISO 8601，必须带时区；单时段最长 7 天"},
+        "start_at": {**time_param, "description": "ISO 8601 起点（含），起点的 UTC 偏移决定每日分组。按北京时间统计时使用 +08:00，按 UTC 时使用 Z"},
+        "end_at": {**time_param, "description": "ISO 8601 终点（不含），与起点使用相同偏移。含末日的日期范围以末日次日 00:00 为终点，单时段最长 7 天"},
     }
     window_params = {
         "closure_at": {**time_param, "description": "封锁起始时刻，ISO 8601，必须带时区（统一 UTC），如 2026-02-28T15:00:00+00:00"},

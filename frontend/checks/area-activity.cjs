@@ -109,7 +109,7 @@ check('请求版本守卫 + AbortController', () => {
   assert.match(source, /controller\.abort\(\)/, '缺少取消在途请求')
   assert.match(source, /function isAbortError/, '缺少取消异常识别')
   assert.match(source, /watch\(\(\) => props\.bounds,/, '区域变更未作废在途请求')
-  assert.match(source, /区域已变更，待查询/, '缺少区域变更后的旧结果标注')
+  assert.match(source, /区域已变更，当前显示.*的结果/, '缺少区域变更后的旧结果归属')
 })
 
 check('船型筛选来自接口、默认全选、不在前端硬编码', () => {
@@ -123,7 +123,7 @@ check('船型筛选来自接口、默认全选、不在前端硬编码', () => {
 
 check('清空船型时不提交（后端空船型=全部）', () => {
   assert.match(source, /shipTypeFilterReady/, '缺少船型就绪判断')
-  assert.match(source, /已清空船型/, '缺少清空船型的提示')
+  assert.match(source, /请选择船型/, '缺少清空船型的提示')
 })
 
 check('no_data 与有效零结果分开渲染', () => {
@@ -147,7 +147,8 @@ check('截断提示读后端 limits 标志', () => {
   assert.match(source, /visit_limit/, '组件未暴露/提示 visit_limit')
 })
 
-check('结果区展示区域名称/版本/默认标记、算法版本、coverage、limitations 全文', () => {
+check('查询详情可展开查看区域、算法、覆盖和限制全文', () => {
+  assert.match(source, /<details v-if="hasResult"[^>]*>\s*<summary>查询详情<\/summary>/, '诊断信息应默认折叠')
   assert.match(source, /resultMeta\.area\.name/, '缺少结果区域名称')
   assert.match(source, /resultMeta\.area\.version/, '缺少区域版本')
   assert.match(source, /resultMeta\.area\.is_default/, '缺少默认区域标记')
@@ -189,7 +190,10 @@ check('无障碍与窄屏：label/aria-live/表格 caption+scope/横向滚动', 
   assert.match(source, /<caption>/, '表格缺少 caption')
   assert.match(source, /scope="col"/, '表头缺少 scope=col')
   assert.match(source, /scope="row"/, '行首缺少 scope=row')
-  assert.match(source, /:for="`aa-ship-type-\$\{index\}`"/, '船型复选缺少 label/for 关联')
+  assert.match(source, /<AnalysisShipTypeFilter v-model="selectedShipTypes"/, '船型筛选未接入区域表单')
+  const filters = readFileSync(path.join(root, 'src/components/AnalysisShipTypeFilter.vue'), 'utf8')
+  assert.match(filters, /<label v-for="option in groups\.primary"[^>]*>\s*<input v-model="selected"/, '船型复选缺少关联标签')
+  assert.match(filters, /:aria-expanded="expanded"/, '其他船型的折叠状态未提供给辅助技术')
   assert.match(source, /overflow-x: auto/, '缺少窄屏横向滚动')
   assert.match(source, /@media \(max-width: 640px\)/, '缺少窄屏媒体查询')
 })
