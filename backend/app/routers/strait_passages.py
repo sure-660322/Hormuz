@@ -9,7 +9,7 @@ services/agent/strait_statistics.py 的同一统计/比较服务：
 - POST /api/strait-passages/compare     A/B 两期比较（差值/变化率/可比性）
 - GET  /api/strait-passages/evidence    证据明细分页（不影响汇总完整性）
 
-时间参数必须带时区（统一 UTC），后端使用半开区间 [start_at, end_at)。
+时间参数必须带 UTC 偏移，后端使用半开区间 [start_at, end_at)，按起点的偏移归日。
 查询只读：不触发导入、迁移或派生重建。
 """
 import uuid
@@ -34,7 +34,7 @@ def _error(status_code: int, code: str, message: str) -> None:
 
 
 class StatisticsRequest(BaseModel):
-    start_at: str = Field(description="ISO 8601，必须带时区（统一 UTC）")
+    start_at: str = Field(description="带 UTC 偏移的 ISO 8601 时间，起点偏移决定自然日分组")
     end_at: str = Field(description="ISO 8601，必须带时区；区间半开 [start_at, end_at)")
     ship_types: list[str] | None = Field(default=None, description="船型多选；省略=全部；含 __unknown__ 表示含未知/缺失")
     direction: str | None = Field(default=None, description="inbound=入湾 / outbound=出湾 / 省略=全部")
@@ -105,7 +105,7 @@ def passage_compare(request: CompareRequest, db: Session = Depends(get_db)):
 def passage_evidence(
     start_at: str = Query(description="ISO 8601，必须带时区"),
     end_at: str = Query(description="ISO 8601，必须带时区"),
-    day: str | None = Query(default=None, description="UTC 日期 YYYY-MM-DD，限定该日明细"),
+    day: str | None = Query(default=None, description="按 start_at 的 UTC 偏移解释 YYYY-MM-DD，限定该日明细"),
     ship_types: list[str] | None = Query(default=None),
     direction: str | None = Query(default=None),
     include_uncertain: bool = Query(default=False),

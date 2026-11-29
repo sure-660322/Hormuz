@@ -30,7 +30,7 @@
 
 ## 动态通行统计与比较（issue #40）
 
-query_strait_passage_statistics：单时段（最长 7 天）按 UTC 自然日统计与全窗汇总，
+query_strait_passage_statistics：单时段（最长 7 天）按起点的 UTC 偏移划分自然日并汇总，北京时间用 +08:00，
 支持全船型/多船型（含 __unknown__ 未知/缺失桶）与入湾/出湾方向筛选，服务端一次调用
 完成多日编排，逐日子窗 ≤24h 并保留 24 小时前置回看；稳定证据键
 ship_id:起始报位id:完成报位id 消除分窗重复，不按 P1/P2 编号去重。

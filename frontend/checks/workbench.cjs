@@ -18,6 +18,7 @@ execFileSync(
     'src/domain/trackArrows.ts',
     'src/domain/overview.ts',
     'src/domain/tankerPassages.ts',
+    'src/domain/passageWindow.ts',
     '--ignoreConfig',
     '--target',
     'ES2022',
@@ -44,6 +45,18 @@ const { nextTick } = require('vue')
 const { hasEventLocation, eventOccurredBy, eventTimeText, safeNewsUrl } = require(path.join(out, 'domain/maritime.js'))
 
 async function main() {
+  const { restorePassageWindow, passageBounds, passageWindowLabel } = require(path.join(out, 'domain/passageWindow.js'))
+  const beijing = restorePassageWindow('2026-02-25T00:00:00+08:00', '2026-02-27T16:00:00Z')
+  assert.deepEqual(beijing, { start: '2026-02-25', end: '2026-02-27', offset: '+08:00', timed: false })
+  assert.equal(passageWindowLabel('2026-02-25T00:00:00+08:00', '2026-02-27T16:00:00Z'), '2026-02-25 至 2026-02-27（北京时间）')
+  assert.equal(Date.parse(passageBounds(beijing).end), Date.parse('2026-02-27T16:00:00Z'))
+  const utc = restorePassageWindow('2026-03-01T00:00:00Z', '2026-03-04T00:00:00Z')
+  assert.equal(utc.end, '2026-03-03')
+  assert.equal(utc.timed, false)
+  const partial = restorePassageWindow('2026-02-24T16:00:00Z', '2026-02-27T16:00:00Z')
+  assert.equal(partial.timed, true)
+  assert.equal(Date.parse(passageBounds(partial).start), Date.parse('2026-02-24T16:00:00Z'))
+  assert.equal(Date.parse(passageBounds(partial).end), Date.parse('2026-02-27T16:00:00Z'))
   const { shipComposition, shipGroup, keyEvents, eventSeekTime } = require(path.join(out, 'domain/overview.js'))
   const { tankerPassagesUtc } = require(path.join(out, 'domain/tankerPassages.js'))
   assert.deepEqual(tankerPassagesUtc.map(d => [d.inbound, d.outbound]), [[13,3],[24,29],[46,22],[32,33],[17,26],[0,7],[0,1],[0,0]], 'Audited UTC direction counts')

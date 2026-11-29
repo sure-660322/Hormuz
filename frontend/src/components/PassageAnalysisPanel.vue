@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useChartColors } from '../composables/useChartColors'
+import AnalysisShipTypeFilter from './AnalysisShipTypeFilter.vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as echarts from 'echarts/core'
 import { BarChart } from 'echarts/charts'
@@ -8,6 +9,10 @@ import { CanvasRenderer } from 'echarts/renderers'
 import type { ComposeOption } from 'echarts/core'
 import type { BarSeriesOption } from 'echarts/charts'
 import type { GridComponentOption, TooltipComponentOption } from 'echarts/components'
+import {
+  dateWindow, offsetLabel, passageBounds, passageDurationDays, passageObservationTime,
+  passageOffset, passageWindowLabel, restorePassageWindow,
+} from '../domain/passageWindow'
 import {
   describeApiError,
   fetchPassageCompare,
@@ -57,58 +62,23 @@ const METRIC_LABEL: Record<string, string> = {
 
 // ------------------------------------------------------------- 查询条件
 const mode = ref<'single' | 'compare'>('single')
-const startDate = ref('2026-02-26')
-const endDate = ref('2026-02-27')
+const singleWindow = ref(dateWindow('2026-02-26', '2026-02-27'))
+const aWindow = ref(dateWindow('2026-02-25', '2026-02-27'))
+const bWindow = ref(dateWindow('2026-02-28', '2026-03-02'))
 const datesTouched = ref(false)
 function markDateEdit(event: Event) {
-  if (event.target instanceof HTMLInputElement && event.target.type === 'date') datesTouched.value = true
+  if (event.target instanceof HTMLInputElement && ['date', 'datetime-local'].includes(event.target.type)) datesTouched.value = true
 }
-const aStartDate = ref('2026-02-25')
-const aEndDate = ref('2026-02-27')
-const bStartDate = ref('2026-02-28')
-const bEndDate = ref('2026-03-02')
 const direction = ref<'' | 'inbound' | 'outbound'>('')
 const selectedTypes = ref<string[]>([])
+const restoreAllTypes = ref(false)
 const meta = ref<ApiPassageMeta | null>(null)
 const metaError = ref('')
 
-const allTypeValues = computed(() => (meta.value?.ship_type_options ?? []).map((option) => option.value))
-const allTypesSelected = computed({
-  get: () => allTypeValues.value.length > 0 && allTypeValues.value.every((value) => selectedTypes.value.includes(value)),
-  set: (on: boolean) => { selectedTypes.value = on ? [...allTypeValues.value] : [] },
-})
-
-function dateToUtcIso(day: string, endExclusive: boolean): string {
-  // 日期按 UTC 自然日解释；结束端点为半开区间（endDate 的下一天 00:00 UTC）。
-  const base = Date.parse(`${day}T00:00:00Z`)
-  const ms = endExclusive ? base + 24 * 3600_000 : base
-  return new Date(ms).toISOString()
-}
-
-const dayCount = (from: string, to: string) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400_000)
-
-// 含首尾的完整 UTC 天数（结束日期当日计入区间）。
-const inclusiveDays = (from: string, to: string) => dayCount(from, to) + 1
-
-// 后端返回半开区间终点（end_at 为次日 00:00 UTC）；展示为含尾 UTC 日时回退 1 秒。
-function inclusiveEndDay(endAt: string): string {
-  return new Date(Date.parse(endAt) - 1000).toISOString().slice(0, 10)
-}
-
-function validateConditions(): string | null {
-  if (mode.value === 'single') {
-    if (!startDate.value || !endDate.value) return '请选择起止日期。'
-    if (inclusiveDays(startDate.value, endDate.value) < 1) return '结束日期不能早于开始日期。'
-    if (inclusiveDays(startDate.value, endDate.value) > 7) return '单时段最多 7 天（含首尾），请缩小范围。'
-  } else {
-    for (const [label, from, to] of [['A', aStartDate.value, aEndDate.value], ['B', bStartDate.value, bEndDate.value]] as const) {
-      if (!from || !to) return `请选择 ${label} 段的起止日期。`
-      if (inclusiveDays(from, to) < 1) return `${label} 段结束日期不能早于开始日期。`
-      if (inclusiveDays(from, to) > 7) return `${label} 段最多 7 天（含首尾），请缩小范围。`
-    }
-  }
-  return null
-}
+const typeOptions = computed(() => meta.value?.ship_type_options ?? [])
+const allTypeValues = computed(() => typeOptions.value.map(option => option.value))
+const allTypesSelected = computed(() => allTypeValues.value.length > 0 && allTypeValues.value.every(value => selectedTypes.value.includes(value)))
+const canQueryTypes = computed(() => !typeOptions.value.length || selectedTypes.value.length > 0)
 
 // ------------------------------------------------------------- 结果状态
 const loading = ref(false)
@@ -121,20 +91,27 @@ let requestController: AbortController | null = null
 let requestSeq = 0
 
 function currentConditionsKey(): string {
-  const types = [...selectedTypes.value].sort().join(',')
-  if (mode.value === 'single')
-    return `single|${startDate.value}|${endDate.value}|${direction.value}|${types}`
-  return `compare|${aStartDate.value}|${aEndDate.value}|${bStartDate.value}|${bEndDate.value}|${direction.value}|${types}`
+  const windows = mode.value === 'single' ? [singleWindow.value] : [aWindow.value, bWindow.value]
+  return JSON.stringify([mode.value, ...windows.map(passageBounds), direction.value, spec().ship_types?.sort() ?? null])
 }
 
 function spec() {
-  const ship_types = selectedTypes.value.length ? [...selectedTypes.value] : null
+  const ship_types = selectedTypes.value.length && !allTypesSelected.value ? [...selectedTypes.value] : null
   return { ship_types, direction: direction.value || null }
 }
 
 async function runQuery() {
-  const invalid = validateConditions()
-  if (invalid) { error.value = invalid; return }
+  if (!canQueryTypes.value) return
+  const compare = mode.value === 'compare'
+  const first = passageBounds(compare ? aWindow.value : singleWindow.value)
+  const second = compare ? passageBounds(bWindow.value) : null
+  if (!first || (compare && !second)) { error.value = '请选择完整的查询时段。'; return }
+  const days = [first, ...(second ? [second] : [])].map(({ start, end }) => passageDurationDays(start, end))
+  if (days.some((value) => value <= 0 || !Number.isFinite(value))) {
+    error.value = '请检查查询时段的起止顺序。'
+    return
+  }
+  if (days.some((value) => value > 7)) { error.value = '每个时段最长 7 天。'; return }
   requestController?.abort()
   const controller = new AbortController()
   requestController = controller
@@ -145,20 +122,22 @@ async function runQuery() {
   evidence.value = null
   evidenceError.value = ''
   try {
-    if (mode.value === 'single') {
-      const result = await fetchPassageStatistics(
-        dateToUtcIso(startDate.value, false), dateToUtcIso(endDate.value, true), spec(), controller.signal)
+    if (!second) {
+      const result = await fetchPassageStatistics(first.start, first.end, spec(), controller.signal)
       if (seq !== requestSeq) return
       singleResult.value = result
       compareResult.value = null
     } else {
       const result = await fetchPassageCompare(
-        dateToUtcIso(aStartDate.value, false), dateToUtcIso(aEndDate.value, true),
-        dateToUtcIso(bStartDate.value, false), dateToUtcIso(bEndDate.value, true),
+        first.start, first.end, second.start, second.end,
         spec(), controller.signal)
       if (seq !== requestSeq) return
       compareResult.value = result
       singleResult.value = null
+    }
+    if (!evidenceOptions.value.some((option) => option.value === evidenceDay.value)) {
+      resultStamp.value = null
+      evidenceDay.value = compare ? evidenceOptions.value.find((option) => option.value.startsWith('b:'))?.value ?? '' : ''
     }
     resultStamp.value = { key, at: Date.now() }
     await nextEvidencePage(1)
@@ -180,12 +159,12 @@ function cancelQuery() {
   loading.value = false
 }
 
-function restoreSingleFromSummary(summary: Record<string, unknown>): ApiPassageStatistics {
+function restoreSingleFromSummary(summary: Record<string, unknown>, startAt: string, endAt: string): ApiPassageStatistics {
   return {
     status: (summary.status as ApiPassageStatistics['status']) ?? 'ok',
-    start_at: String(summary.start_at ?? dateToUtcIso(startDate.value, false)),
-    end_at: String(summary.end_at ?? dateToUtcIso(endDate.value, true)),
-    requested_days: Number(summary.requested_days ?? dayCount(startDate.value, endDate.value)),
+    start_at: startAt,
+    end_at: endAt,
+    requested_days: passageDurationDays(startAt, endAt),
     ship_types: (summary.ship_types as string[] | null) ?? null,
     direction: (summary.direction as string | null) ?? null,
     daily: (summary.daily as ApiDailyStats[]) ?? [],
@@ -197,24 +176,22 @@ function restoreSingleFromSummary(summary: Record<string, unknown>): ApiPassageS
   }
 }
 
-function restoreCompareFromSummary(summary: Record<string, unknown>): ApiPassageCompare {
-  const period = (value: unknown): ApiPassageStatistics => {
+function restoreCompareFromSummary(summary: Record<string, unknown>, aStart: string, aEnd: string, bStart: string, bEnd: string): ApiPassageCompare {
+  const period = (value: unknown, startAt: string, endAt: string): ApiPassageStatistics => {
     const record = (value ?? {}) as Record<string, unknown>
     return {
       status: (record.status as ApiPassageStatistics['status']) ?? 'ok',
-      start_at: String(record.start_at ?? ''),
-      end_at: String(record.end_at ?? ''),
-      requested_days: 0, ship_types: null, direction: null,
+      start_at: startAt,
+      end_at: endAt,
+      requested_days: passageDurationDays(startAt, endAt), ship_types: null, direction: null,
       daily: (record.daily as ApiPassageStatistics['daily']) ?? [],
       window: record.window as ApiPassageStatistics['window'],
       determination_version: String(summary.determination_version ?? ''),
-      schema_version: '4', data_source: 'nnu_ais', limitations: [],
+      schema_version: '4', data_source: 'nnu_ais', limitations: (summary.limitations as string[]) ?? [],
     }
   }
-  const a = period(summary.a_period)
-  const b = period(summary.b_period)
-  a.requested_days = dayCount(aStartDate.value, aEndDate.value)
-  b.requested_days = dayCount(bStartDate.value, bEndDate.value)
+  const a = period(summary.a_period, aStart, aEnd)
+  const b = period(summary.b_period, bStart, bEnd)
   return {
     status: (summary.status as ApiPassageCompare['status']) ?? 'ok',
     ship_types: (summary.ship_types as string[] | null) ?? null,
@@ -238,80 +215,97 @@ const evidencePage = ref(1)
 const includeUncertain = ref(false)
 const mapMessage = ref('')
 const mapBusyKey = ref('')
+let evidenceSeq = 0
+const evidenceOptions = computed(() => {
+  if (!compareResult.value) {
+    return (singleResult.value?.daily ?? []).map((day) => ({ value: day.day, label: `${day.day}（${DAY_STATUS_LABEL[day.status]}）` }))
+  }
+  const { a, b } = compareResult.value
+  return ([['a', a], ['b', b]] as const).flatMap(([period, result]) => result.daily.map((day) => ({
+    value: `${period}:${day.day}`, label: `${period.toUpperCase()} 段 ${day.day}（${DAY_STATUS_LABEL[day.status]}）`,
+  })))
+})
 
 // ------------------------------------------------------------- 恢复（智能体交接）
 // 首次挂载时 restore 可能已就位，立即监听以完成首帧回填。
 watch(() => props.restore, (action) => {
   if (!action) return
   const query = action.query
+  cancelQuery()
+  resultStamp.value = null
+  evidenceSeq++
+  evidence.value = null
+  evidenceError.value = ''
+  evidenceDay.value = ''
+  error.value = ''
+  singleResult.value = null
+  compareResult.value = null
   mode.value = query.mode
   // 方向兼容门线侧别别名（east_to_west=入湾 / west_to_east=出湾），后端已规范为 inbound/outbound。
   const rawDirection = query.direction as string | undefined
   direction.value = rawDirection === 'inbound' || rawDirection === 'east_to_west'
     ? 'inbound'
     : rawDirection === 'outbound' || rawDirection === 'west_to_east' ? 'outbound' : ''
-  if (query.ship_types && meta.value) {
-    const known = new Set(allTypeValues.value)
-    selectedTypes.value = query.ship_types.filter((value) => known.has(value))
-  }
+  restoreAllTypes.value = query.ship_types == null
+  selectedTypes.value = query.ship_types ? [...query.ship_types] : [...allTypeValues.value]
   if (query.mode === 'single') {
-    if (query.start_at) { startDate.value = query.start_at.slice(0, 10); endDate.value = (query.end_at ?? query.start_at).slice(0, 10) }
-    if (action.summary && typeof action.summary.window === 'object') {
-      singleResult.value = restoreSingleFromSummary(action.summary)
-      compareResult.value = null
-      resultStamp.value = { key: currentConditionsKey(), at: Date.now() }
-    }
+    const { start_at: start, end_at: end } = query
+    if (!start || !end) return
+    singleWindow.value = restorePassageWindow(start, end)
+    if (action.summary?.window) singleResult.value = restoreSingleFromSummary(action.summary, start, end)
   } else {
-    if (query.a_start_at) aStartDate.value = query.a_start_at.slice(0, 10)
-    if (query.a_end_at) aEndDate.value = query.a_end_at.slice(0, 10)
-    if (query.b_start_at) bStartDate.value = query.b_start_at.slice(0, 10)
-    if (query.b_end_at) bEndDate.value = query.b_end_at.slice(0, 10)
+    const { a_start_at: aStart, a_end_at: aEnd, b_start_at: bStart, b_end_at: bEnd } = query
+    if (!aStart || !aEnd || !bStart || !bEnd) return
+    aWindow.value = restorePassageWindow(aStart, aEnd)
+    bWindow.value = restorePassageWindow(bStart, bEnd)
     if (action.summary && Array.isArray(action.summary.metrics)) {
-      compareResult.value = restoreCompareFromSummary(action.summary)
-      singleResult.value = null
-      resultStamp.value = { key: currentConditionsKey(), at: Date.now() }
-      // compare 模式的证据接口一次只查一期：默认选中 B 期首日，让回填后证据明细直接可用。
-      const days = [...compareResult.value.b.daily, ...compareResult.value.a.daily].map(d => d.day)
-      evidenceDay.value = days[0] ?? ''
+      compareResult.value = restoreCompareFromSummary(action.summary, aStart, aEnd, bStart, bEnd)
+      evidenceDay.value = evidenceOptions.value.find((option) => option.value.startsWith('b:'))?.value ?? ''
     }
   }
-  if (singleResult.value || compareResult.value) void nextEvidencePage(1)
+  if (singleResult.value || compareResult.value) {
+    resultStamp.value = { key: currentConditionsKey(), at: Date.now() }
+    void nextEvidencePage(1)
+  }
 }, { immediate: true })
 
 function activeQueryWindow(): { start: string; end: string } | null {
   if (singleResult.value) return { start: singleResult.value.start_at, end: singleResult.value.end_at }
   if (compareResult.value && evidenceDay.value) {
-    const day = evidenceDay.value
-    const inA = compareResult.value.a.daily.some((d) => d.day === day)
-    const period = inA ? compareResult.value.a : compareResult.value.b
+    const period = evidenceDay.value.startsWith('a:') ? compareResult.value.a : compareResult.value.b
     return { start: period.start_at, end: period.end_at }
   }
   return null
 }
 
+const evidenceOffset = computed(() => passageOffset(activeQueryWindow()?.start ?? ''))
+
 async function nextEvidencePage(page: number) {
   const window = activeQueryWindow()
-  if (!window) return
+  const key = resultStamp.value?.key
+  if (!window || key !== currentConditionsKey()) return
+  const seq = ++evidenceSeq
   evidencePage.value = page
   evidenceError.value = ''
   try {
     const result = await fetchPassageEvidence(window.start, window.end, {
-      day: evidenceDay.value || undefined,
+      day: evidenceDay.value.split(':').at(-1) || undefined,
       ship_types: spec().ship_types,
       direction: spec().direction,
       include_uncertain: includeUncertain.value,
       page,
       page_size: 10,
     })
-    if (resultStamp.value?.key !== currentConditionsKey()) return  // 条件已变，旧明细不覆盖
+    if (seq !== evidenceSeq || key !== currentConditionsKey()) return
     evidence.value = result
   } catch (e) {
+    if (seq !== evidenceSeq || key !== currentConditionsKey()) return
     evidenceError.value = describeApiError(e, '证据明细加载失败')
     evidence.value = null
   }
 }
 
-watch([evidenceDay, includeUncertain], () => { if (resultStamp.value) void nextEvidencePage(1) })
+watch([evidenceDay, includeUncertain], () => { if (resultStamp.value) void nextEvidencePage(1) }, { flush: 'sync' })
 
 async function showEvidenceOnMap(item: ApiPassageEvidence['items'][number]) {
   const window = activeQueryWindow()
@@ -358,7 +352,7 @@ function singleSeries(): { option: ChartOption; empty: boolean } {
           const day = daily[list[0]?.dataIndex ?? 0]
           if (!day) return ''
           return [
-            `${day.day} UTC`,
+            `${day.day} ${offsetLabel(passageOffset(singleResult.value?.start_at ?? ''))}`,
             `确定通行 <b>${day.passage_count}</b> 次 · 去重 <b>${day.unique_ship_count}</b> 艘`,
             `入湾 ${day.inbound_count} · 出湾 ${day.outbound_count} · 候选 ${day.uncertain_candidate_count}`,
             `状态：${DAY_STATUS_LABEL[day.status] ?? day.status}`,
@@ -403,8 +397,9 @@ function compareSeries(): { option: ChartOption; empty: boolean } {
           for (const point of list) {
             const day = point.seriesIndex === 0 ? a[index] : b[index]
             const label = point.seriesIndex === 0 ? 'A 期' : 'B 期'
+            const startAt = (point.seriesIndex === 0 ? compareResult.value?.a : compareResult.value?.b)?.start_at
             lines.push(day
-              ? `${label} <b>${day.passage_count}</b> 次（${day.day} UTC）`
+              ? `${label} <b>${day.passage_count}</b> 次（${day.day} ${offsetLabel(passageOffset(startAt ?? ''))}）`
               : `${label} 无该日`)
           }
           return lines.join('<br/>')
@@ -422,8 +417,13 @@ function compareSeries(): { option: ChartOption; empty: boolean } {
 
 function renderChart() {
   if (!chartEl.value) return
-  const built = mode.value === 'single' ? singleSeries() : compareSeries()
-  if (!chart) chart = echarts.init(chartEl.value)
+  const built = singleResult.value ? singleSeries() : compareSeries()
+  if (chart?.getDom() !== chartEl.value) {
+    chart?.dispose()
+    chart = echarts.init(chartEl.value)
+    resizeObserver?.disconnect()
+    resizeObserver?.observe(chartEl.value)
+  }
   chart.setOption(built.option, { replaceMerge: ['series', 'xAxis', 'yAxis'] })
 }
 
@@ -446,6 +446,10 @@ onMounted(() => {
     .then((result) => {
       meta.value = result
       // issue #47：元数据到达晚于智能体回填时，不得用默认条件覆盖已恢复的条件与结果。
+      if (props.restore) {
+        if (restoreAllTypes.value) selectedTypes.value = [...allTypeValues.value]
+        return
+      }
       if (resultStamp.value) return
       selectedTypes.value = result.ship_type_options.map((option) => option.value)
       const sevenDay = result.coverage.filter((batch) => batch.kind === 'seven_day_batch')
@@ -460,12 +464,9 @@ onMounted(() => {
           const capped = new Date(firstMs + 6 * 86400_000).toISOString().slice(0, 10)
           const lastInstantDay = new Date(Date.parse(ends.at(-1)!)).toISOString().slice(0, 10)
           const last = capped < lastInstantDay ? capped : lastInstantDay
-          startDate.value = first
-          aStartDate.value = first
-          endDate.value = last
-          aEndDate.value = new Date(firstMs + 2 * 86400_000).toISOString().slice(0, 10)
-          bStartDate.value = new Date(Date.parse(`${last}T00:00:00Z`) - 2 * 86400_000).toISOString().slice(0, 10)
-          bEndDate.value = last
+          singleWindow.value = dateWindow(first, last)
+          aWindow.value = dateWindow(first, new Date(firstMs + 2 * 86400_000).toISOString().slice(0, 10))
+          bWindow.value = dateWindow(new Date(Date.parse(`${last}T00:00:00Z`) - 2 * 86400_000).toISOString().slice(0, 10), last)
         }
       }
     })
@@ -508,11 +509,11 @@ const activeLimitations = computed<string[]>(() => {
 })
 
 function formatRate(value: number | null): string {
-  return value === null ? '—（A 期为 0）' : `${value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`
+  return value === null ? '—' : `${value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`
 }
 
 function formatFix(fix: { recorded_at: string; longitude: number; latitude: number }): string {
-  return `${fix.recorded_at.slice(0, 16).replace('T', ' ')}Z · ${fix.longitude.toFixed(2)}°E ${fix.latitude.toFixed(2)}°N`
+  return `${passageObservationTime(fix.recorded_at, evidenceOffset.value)} · ${fix.longitude.toFixed(2)}°E ${fix.latitude.toFixed(2)}°N`
 }
 </script>
 
@@ -524,15 +525,17 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
         <button :class="{ active: mode === 'compare' }" :aria-pressed="mode === 'compare'" @click="mode = 'compare'">A/B 比较</button>
       </div>
       <div v-if="mode === 'single'" class="date-row">
-        <label>开始（UTC 日）<input v-model="startDate" type="date" required /></label>
-        <label>结束（含）<input v-model="endDate" type="date" required /></label>
+        <label>开始（{{ offsetLabel(singleWindow.offset) }}）<input v-model="singleWindow.start" :type="singleWindow.timed ? 'datetime-local' : 'date'" step="any" required /></label>
+        <label>结束（{{ singleWindow.timed ? '时刻不含' : '含当天' }}）<input v-model="singleWindow.end" :type="singleWindow.timed ? 'datetime-local' : 'date'" step="any" required /></label>
       </div>
       <div v-else class="date-row">
-        <fieldset><legend>A 段（UTC 日）</legend>
-          <input v-model="aStartDate" type="date" required /><span>至</span><input v-model="aEndDate" type="date" required />
+        <fieldset><legend>A 段（{{ offsetLabel(aWindow.offset) }}）</legend>
+          <input v-model="aWindow.start" aria-label="A 段开始" :type="aWindow.timed ? 'datetime-local' : 'date'" step="any" required />
+          <span>至</span><input v-model="aWindow.end" :aria-label="aWindow.timed ? 'A 段结束时刻（不含）' : 'A 段结束日期（含当天）'" :type="aWindow.timed ? 'datetime-local' : 'date'" step="any" required />
         </fieldset>
-        <fieldset><legend>B 段（UTC 日）</legend>
-          <input v-model="bStartDate" type="date" required /><span>至</span><input v-model="bEndDate" type="date" required />
+        <fieldset><legend>B 段（{{ offsetLabel(bWindow.offset) }}）</legend>
+          <input v-model="bWindow.start" aria-label="B 段开始" :type="bWindow.timed ? 'datetime-local' : 'date'" step="any" required />
+          <span>至</span><input v-model="bWindow.end" :aria-label="bWindow.timed ? 'B 段结束时刻（不含）' : 'B 段结束日期（含当天）'" :type="bWindow.timed ? 'datetime-local' : 'date'" step="any" required />
         </fieldset>
       </div>
       <label class="direction-select">方向
@@ -540,96 +543,82 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
           <option v-for="item in DIRECTIONS" :key="item.value" :value="item.value">{{ item.label }}</option>
         </select>
       </label>
-      <div class="type-select" role="group" aria-label="船型多选">
-        <label class="type-all"><input v-model="allTypesSelected" type="checkbox" />全部船型</label>
-        <label v-for="option in meta?.ship_type_options ?? []" :key="option.value">
-          <input v-model="selectedTypes" type="checkbox" :value="option.value" />
-          {{ option.label }}<small>{{ option.ship_count }}艘</small>
-        </label>
-        <p v-if="metaError" class="analysis-note error">{{ metaError }}</p>
-      </div>
+      <AnalysisShipTypeFilter v-model="selectedTypes" :options="typeOptions" />
+      <p v-if="metaError" class="analysis-note error" role="status">{{ metaError }}</p>
       <div class="query-row">
-        <button class="primary" type="button" :disabled="loading" @click="runQuery">
-          {{ loading ? '正在查询…' : '查询通行统计' }}
+        <button class="primary" type="button" :disabled="loading || !canQueryTypes" @click="runQuery">
+          {{ loading ? '查询中…' : '查询' }}
         </button>
         <button v-if="loading" type="button" @click="cancelQuery">取消</button>
-        <span class="utc-note">日期按 UTC 自然日；结束日期当日含在区间内（后端为半开区间）</span>
+        <p v-if="!canQueryTypes" class="analysis-note" role="status">请选择船型。</p>
       </div>
     </div>
 
     <p v-if="error" class="analysis-note error" role="alert">{{ error }}</p>
+    <p v-if="resultStamp && resultStamp.key !== currentConditionsKey()" class="analysis-note" role="status">条件已修改，显示上次结果。</p>
 
     <div v-if="singleResult" class="analysis-result">
-      <p class="analysis-note" :class="{ error: singleResult.status === 'no_data' }">
-        状态：{{ singleResult.status === 'no_data' ? '时段内无观测（不能解释为真实零通行）' : singleResult.status === 'partial' ? '含不确定候选（不计入确定量）' : '正常' }}
-        · 判定版本 {{ singleResult.determination_version }}
-        <template v-if="resultStamp && resultStamp.key !== currentConditionsKey()">· 条件已修改，结果对应上次查询</template>
-      </p>
-      <div class="summary-cards">
+      <p class="analysis-note">{{ passageWindowLabel(singleResult.start_at, singleResult.end_at) }}</p>
+      <p v-if="singleResult.status === 'no_data'" class="analysis-note" role="status">时段内无门线观测。</p>
+      <div v-else class="summary-cards">
         <div v-for="card in summaryCards" :key="card.label" class="summary-card">
           <strong>{{ card.value }}</strong><span>{{ card.label }}</span>
         </div>
       </div>
-      <p v-if="noObservationDays" class="analysis-note">其中 {{ noObservationDays }} 天无门线观测，日均与汇总不代表完整覆盖。</p>
-      <div ref="chartEl" class="analysis-chart" role="img" aria-label="按日通行次数柱状图"></div>
-      <p v-if="!singleResult.daily.length" class="analysis-note">该时段没有可统计的自然日。</p>
+      <div v-if="singleResult.status !== 'no_data'" ref="chartEl" class="analysis-chart" role="img" aria-label="按日通行次数柱状图"></div>
     </div>
 
     <div v-if="compareResult" class="analysis-result">
       <p class="analysis-note">
-        A 段 {{ compareResult.a.start_at.slice(0, 10) }} 至 {{ inclusiveEndDay(compareResult.a.end_at) }}（{{ compareResult.a_period_days }} 天，
-        日均 {{ compareResult.a_avg_passages_per_day.toFixed(2) }} 次）·
-        B 段 {{ compareResult.b.start_at.slice(0, 10) }} 至 {{ inclusiveEndDay(compareResult.b.end_at) }}（{{ compareResult.b_period_days }} 天，
-        日均 {{ compareResult.b_avg_passages_per_day.toFixed(2) }} 次）
-        <template v-if="compareResult.windows_overlap">· 两期重叠，统计不独立</template>
+        A 段 {{ passageWindowLabel(compareResult.a.start_at, compareResult.a.end_at) }} · {{ Number(compareResult.a_period_days.toFixed(2)) }} 天，日均 {{ compareResult.a_avg_passages_per_day.toFixed(2) }} 次<br />
+        B 段 {{ passageWindowLabel(compareResult.b.start_at, compareResult.b.end_at) }} · {{ Number(compareResult.b_period_days.toFixed(2)) }} 天，日均 {{ compareResult.b_avg_passages_per_day.toFixed(2) }} 次
       </p>
       <table class="compare-table">
-        <thead><tr><th>指标</th><th>A 期</th><th>B 期</th><th>差值（B−A）</th><th>变化率（B−A）/A</th></tr></thead>
+        <thead><tr><th>指标</th><th>A 段</th><th>B 段</th><th>差值</th><th>变化率</th></tr></thead>
         <tbody>
           <tr v-for="metric in compareResult.metrics" :key="metric.metric">
             <td>{{ METRIC_LABEL[metric.metric] ?? metric.metric }}</td>
             <td>{{ metric.a_value }}</td><td>{{ metric.b_value }}</td>
             <td>{{ metric.delta > 0 ? '+' + metric.delta : metric.delta }}</td>
-            <td>{{ formatRate(metric.change_rate) }}</td>
+            <td :title="metric.change_rate === null ? 'A 段为零，无法计算变化率' : undefined">{{ formatRate(metric.change_rate) }}</td>
           </tr>
         </tbody>
       </table>
       <div ref="chartEl" class="analysis-chart" role="img" aria-label="两期按日通行次数对比柱状图"></div>
-      <ul v-if="compareResult.comparability_notes.length" class="analysis-notes">
-        <li v-for="note in compareResult.comparability_notes" :key="note">{{ note }}</li>
-      </ul>
+      <p v-if="compareResult.windows_overlap" class="analysis-note">A/B 时段有重叠。</p>
     </div>
+    <p v-if="noObservationDays && singleResult?.status !== 'no_data'" class="analysis-note">{{ noObservationDays }} 天无门线观测。</p>
 
-    <div v-if="(singleResult || compareResult) && (singleResult?.window.passage_count || compareResult)" class="evidence-block">
+    <details v-if="singleResult?.window.passage_count || singleResult?.window.uncertain_candidate_count || compareResult" class="analysis-disclosure">
+      <summary>通行证据</summary>
+      <div class="evidence-block">
       <div class="evidence-head">
-        <h4>通行证据明细</h4>
-        <label>日期
-          <select v-model="evidenceDay">
-            <option value="">全部日期</option>
-            <option v-for="day in (singleResult ? singleResult.daily : [...compareResult!.a.daily, ...compareResult!.b.daily])"
-                    :key="day.day" :value="day.day">{{ day.day }}（{{ DAY_STATUS_LABEL[day.status] }}）</option>
+        <label>
+          <select v-model="evidenceDay" aria-label="证据日期">
+            <option v-if="singleResult" value="">全部日期</option>
+            <option v-for="day in evidenceOptions" :key="day.value" :value="day.value">{{ day.label }}</option>
           </select>
         </label>
         <label><input v-model="includeUncertain" type="checkbox" />含不确定候选</label>
       </div>
       <p v-if="evidenceError" class="analysis-note error" role="alert">{{ evidenceError }}</p>
       <p v-else-if="evidence" class="analysis-note">
-        确定通行 {{ evidence.confirmed_count }} 次{{ evidence.uncertain_candidate_count ? `，不确定候选 ${evidence.uncertain_candidate_count} 条（不含在本表，除非勾选）` : '' }}
+        确定通行 {{ evidence.confirmed_count }} 次{{ evidence.uncertain_candidate_count ? `，不确定候选 ${evidence.uncertain_candidate_count} 条` : '' }}
         · 第 {{ evidence.page }}/{{ evidence.page_count || 1 }} 页
         <template v-if="evidence.matched_count > evidence.returned_count">
           <button type="button" :disabled="evidencePage <= 1" @click="nextEvidencePage(evidencePage - 1)">上一页</button>
           <button type="button" :disabled="evidencePage >= evidence.page_count" @click="nextEvidencePage(evidencePage + 1)">下一页</button>
         </template>
       </p>
-      <table v-if="evidence?.items.length" class="evidence-table">
-        <thead><tr><th>船舶</th><th>方向</th><th>起始侧报位</th><th>完成侧报位</th><th>观测完成时间</th><th>地图</th></tr></thead>
+      <div v-if="evidence?.items.length" class="evidence-scroll" role="region" aria-label="通行证据表" tabindex="0">
+      <table class="evidence-table">
+        <thead><tr><th>船舶</th><th>方向</th><th>起始侧报位</th><th>完成侧报位</th><th>地图</th></tr></thead>
         <tbody>
           <tr v-for="item in evidence.items" :key="item.stable_key" :class="{ uncertain: item.uncertain }">
-            <td>{{ item.ship_name ?? '—' }}<small>ID {{ item.ship_id }}</small></td>
+            <td :title="`船舶 ID ${item.ship_id}`">{{ item.ship_name ?? '—' }}</td>
             <td>{{ item.direction === 'east_to_west' ? '入湾' : '出湾' }}</td>
             <td>{{ formatFix(item.start_fix) }}</td>
             <td>{{ formatFix(item.completion_fix) }}</td>
-            <td>{{ item.observed_completion_at.slice(0, 16).replace('T', ' ') }}Z</td>
             <td>
               <button type="button" :disabled="mapBusyKey === item.stable_key" @click="showEvidenceOnMap(item)">
                 {{ mapBusyKey === item.stable_key ? '加载中…' : '查看轨迹' }}
@@ -638,16 +627,19 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
           </tr>
         </tbody>
       </table>
+      </div>
       <p v-else-if="evidence" class="analysis-note">
-        {{ evidence.confirmed_count === 0 && evidence.uncertain_candidate_count > 0 ? '该日只有不确定候选（勾选「含不确定候选」查看），不计入确定量。' : '该筛选条件下没有确定通行证据。' }}
+        {{ evidence.confirmed_count === 0 && evidence.uncertain_candidate_count > 0 ? '仅有不确定候选，勾选「含不确定候选」查看。' : '该筛选条件下没有确定通行证据。' }}
       </p>
       <p v-if="mapMessage" class="analysis-note" role="status">{{ mapMessage }}</p>
-    </div>
+      </div>
+    </details>
 
-    <details v-if="singleResult || compareResult" class="limitations">
-      <summary>口径与限制</summary>
+    <details v-if="singleResult || compareResult" class="analysis-disclosure">
+      <summary>统计口径</summary>
       <ul>
         <li v-for="item in activeLimitations" :key="item">{{ item }}</li>
+        <li v-for="note in compareResult?.comparability_notes ?? []" :key="note">{{ note }}</li>
       </ul>
     </details>
   </section>
@@ -660,45 +652,41 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
 .mode-switch button { padding: 6px 14px; background: transparent; color: var(--ink); border: 0; cursor: pointer; font-size: 13px; }
 .date-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .date-row label, .direction-select { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.date-row fieldset { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.date-row fieldset { display: inline-flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
 .date-row legend { font-size: 11px; color: var(--muted); padding: 0 4px; }
-.passage-analysis input[type="date"], .passage-analysis select {
+.passage-analysis input[type="date"], .passage-analysis input[type="datetime-local"], .passage-analysis select {
   background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px;
 }
-.type-select { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; }
-.type-select label { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); cursor: pointer; }
-.type-select small { color: var(--muted); }
-.type-all { font-weight: 600; }
 .query-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .query-row .primary { padding: 7px 18px; border-radius: 8px; border: 0; background: var(--control-strong); color: var(--on-accent); font-weight: 600; cursor: pointer; }
 .query-row .primary:disabled { opacity: 0.6; cursor: default; }
 .query-row button:not(.primary) { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.utc-note { font-size: 11px; color: var(--muted); }
 .analysis-note { font-size: 12px; color: var(--muted); margin: 0; }
 .analysis-note.error { color: #E5A54B; }
-.analysis-result { display: flex; flex-direction: column; gap: 10px; }
+.analysis-result { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
 .summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
 .summary-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; }
 .summary-card strong { font-size: 20px; color: var(--ink); }
 .summary-card span { font-size: 11px; color: var(--muted); }
-.analysis-chart { width: 100%; height: 220px; }
+.analysis-chart { width: 100%; height: 188px; }
 .compare-table, .evidence-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .compare-table th, .compare-table td, .evidence-table th, .evidence-table td {
   border: 1px solid var(--line); padding: 5px 8px; text-align: left; color: var(--ink);
 }
 .compare-table th, .evidence-table th { background: var(--panel); color: var(--muted); font-weight: 600; }
-.evidence-table td small { display: block; color: var(--muted); }
+.evidence-table { min-width: max-content; }
+.evidence-scroll { max-width: 100%; overflow-x: auto; }
 .evidence-table tr.uncertain td { color: var(--muted); }
 .evidence-table button, .evidence-head button {
   padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px;
 }
-.evidence-block { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.evidence-block { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
 .evidence-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.evidence-head h4 { margin: 0; font-size: 13px; color: var(--ink); }
 .evidence-head label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-.analysis-notes { margin: 0; padding-left: 18px; font-size: 12px; color: #E5A54B; display: flex; flex-direction: column; gap: 4px; }
-.limitations summary { cursor: pointer; font-size: 12px; color: var(--muted); }
-.limitations ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.analysis-disclosure { border-top: 1px solid var(--line); padding-top: 8px; }
+.analysis-disclosure summary { width: fit-content; cursor: pointer; font-size: 12px; color: var(--muted); }
+.analysis-disclosure summary:focus-visible, .evidence-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.analysis-disclosure ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 .analysis-note button { margin-left: 8px; padding: 2px 10px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; }
 @media (max-width: 640px) {
   .summary-cards { grid-template-columns: repeat(2, 1fr); }

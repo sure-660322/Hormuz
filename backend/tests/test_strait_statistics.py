@@ -142,6 +142,22 @@ def test_cross_midnight_completion_day_by_observed_time():
     assert result.daily[1].passage_count == 1
 
 
+def test_beijing_day_split_and_evidence_share_the_start_offset():
+    beijing = timezone(timedelta(hours=8))
+    start = datetime(2026, 2, 25, tzinfo=beijing)
+    next_day = start + timedelta(days=1)
+    end = (start + timedelta(days=2)).astimezone(UTC)
+    before = _transition(1, next_day - timedelta(minutes=5), previous_at=next_day - timedelta(hours=3))
+    after = _transition(2, next_day + timedelta(minutes=5), previous_at=next_day - timedelta(hours=2))
+    session = _FakeSession(_windows((start, 5, [before]), (next_day, 5, [after])))
+
+    result = stats.query_strait_passage_statistics(session, start, end)
+    assert [(day.day, day.passage_count) for day in result.daily] == [(start.date(), 1), (next_day.date(), 1)]
+    assert result.window.passage_count == 2
+    evidence = stats.query_strait_passage_evidence(session, start, end, day=next_day.date())
+    assert [item['ship_id'] for item in evidence['items']] == [2]
+
+
 def test_uncertain_candidates_not_in_confirmed_and_partial_status():
     session = _FakeSession(_windows(
         (D1, 5, [
