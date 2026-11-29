@@ -506,11 +506,24 @@ export type AgentMapAction =
   | { type: 'ship_track' | 'ship_position'; trigger: 'automatic' | 'suggested'; ship_id: number; start_at: string; end_at: string; source: 'nnu_ais'; recorded_at?: string; window_source?: string; clamp_to_coverage?: boolean }
   | { type: 'event'; trigger: 'suggested'; event_id: string; source: 'news' }
 
-// 非通行工具的结构化结果（字段定义见 docs/agent_integration.md 与后端工具模块）
+// 工具的结构化结果（字段定义见 docs/agent_integration.md 与后端工具模块）
 export interface AgentToolEnvelope {
   call_id: string
   tool_name: string
   status: string
+}
+
+export interface AgentToolVesselPassageResult extends AgentToolEnvelope {
+  tool_name: 'query_strait_passages'
+  ship_id: number
+  ship: { name: string | null; mmsi: string; imo: string | null }
+  closure_at: string | null
+  end_at: string | null
+  window_source: 'latest_ais' | 'specified'
+  passage_status: 'ok' | 'partial' | 'no_data'
+  news_status: 'ok' | 'no_match' | 'no_data'
+  news: ApiCaseNewsEntry[]
+  answer_format: 'overview' | 'passages' | 'news' | 'freeform'
 }
 
 export interface AgentToolEventNews {
@@ -684,6 +697,7 @@ export interface AgentToolAnalyticsResult extends AgentToolEnvelope {
 }
 
 export type AgentToolResult =
+  | AgentToolVesselPassageResult
   | AgentToolEventContextResult
   | AgentToolShipSearchResult
   | AgentToolShipTrackResult

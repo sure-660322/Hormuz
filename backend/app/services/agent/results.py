@@ -249,12 +249,23 @@ def build_result(
     clarification: str | None = None,
 ) -> dict:
     passage = None
+    vessel_window = None
     for result in results.values():
-        if (result.get("tool_name") == "query_strait_passages"
-                and result.get("status") in {"ok", "partial"}
+        if result.get("tool_name") != "query_strait_passages":
+            continue
+        if vessel_window is None and result.get("window_source") and result.get("closure_at"):
+            vessel_window = result
+        if (result.get("passage_status", result.get("status")) in {"ok", "partial"}
                 and "ships" in result and "evidence" in result):
             passage = result
             break
+    window_result = passage or vessel_window
+    if window_result and window_result.get("window_source"):
+        closure_at, end_at = window_result["closure_at"], window_result["end_at"]
+        closure_source = (
+            "该船最近的 AIS 报位覆盖（最长 7 天）"
+            if window_result["window_source"] == "latest_ais" else "用户指定的单船查询时段"
+        )
     ships: list[dict] = []
     evidence: list[PassageEvidence] = []
     query_summary = None

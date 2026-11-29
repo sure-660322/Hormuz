@@ -4,7 +4,7 @@
 应用只接收汇总和候选证据，不加载窗口内全部报位。SQL 固定且参数化。
 """
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from math import asin, cos, radians, sin, sqrt
 
 from sqlalchemy import text
@@ -96,15 +96,16 @@ def _haversine_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     return 2 * radius_km * asin(sqrt(a))
 
 
-def _validate(closure_at: datetime, end_at: datetime) -> None:
+def _validate(closure_at: datetime, end_at: datetime, max_window: timedelta) -> None:
     if closure_at.tzinfo is None or closure_at.utcoffset() is None:
         raise ValueError("closure_at 必须包含显式时区（带时区的 ISO 8601 时间）")
     if end_at.tzinfo is None or end_at.utcoffset() is None:
         raise ValueError("end_at 必须包含显式时区（带时区的 ISO 8601 时间）")
     if not closure_at < end_at:
         raise ValueError("closure_at 必须早于 end_at")
-    if end_at - closure_at > MAX_WINDOW:
-        raise ValueError(f"查询窗口不能超过 24 小时，请缩小范围（当前 {end_at - closure_at}）")
+    if end_at - closure_at > max_window:
+        hours = max_window // timedelta(hours=1)
+        raise ValueError(f"查询窗口不能超过 {hours} 小时，请缩小范围（当前 {end_at - closure_at}）")
 
 
 def _ship_type_scope(ship_types: tuple[str, ...] | list[str] | None) -> tuple[str, dict]:
@@ -138,6 +139,8 @@ def _gate_transition_rows(
     ship_id: int | None = None,
     ship_types: tuple[str, ...] | list[str] | None = None,
     direction: str | None = None,
+    *,
+    max_window: timedelta = MAX_WINDOW,
 ) -> tuple[list[dict], dict]:
     """核心：限定时间/空间/来源后，在库内取回侧别变化行（含船型与源报位 id）。
 
@@ -145,7 +148,7 @@ def _gate_transition_rows(
     direction 限 west_to_east / east_to_west；None 表示全部方向。
     与 query_strait_passages 相同的扫描/候选上限与报错口径，不截断。
     """
-    _validate(closure_at, end_at)
+    _validate(closure_at, end_at, max_window)
     if ship_id is not None and (isinstance(ship_id, bool) or not isinstance(ship_id, int) or ship_id <= 0):
         raise ValueError("ship_id 必须为正整数")
     if direction is not None and direction not in ("west_to_east", "east_to_west"):
@@ -166,7 +169,7 @@ def _gate_transition_rows(
         "direction": direction,
         **ship_type_params,
     }
-    # 限定 48 小时内的门线侧别报位；中间带不改变已观测到的侧别。
+    # 限定在查询窗及前置回看内的门线侧别报位；中间带保留已观测的侧别。
     scope = """
         FROM ship_positions AS p
         WHERE p.data_source = :source
@@ -275,9 +278,12 @@ def query_strait_passages(
     closure_at: datetime,
     end_at: datetime,
     ship_id: int | None = None,
+    *,
+    max_window: timedelta = MAX_WINDOW,
 ) -> StraitPassageResult:
     """按海峡虚拟双门线查询观测通行，不把源报位集加载到应用内存。"""
-    rows, summary = _gate_transition_rows(db, closure_at, end_at, ship_id=ship_id)
+    rows, summary = _gate_transition_rows(db, closure_at, end_at, ship_id=ship_id,
+                                          max_window=max_window)
     position_count = summary["position_count"]
     if not position_count:
         return StraitPassageResult(

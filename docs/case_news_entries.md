@@ -34,6 +34,8 @@
 
 同一篇Baird稿只入库一次。news.event_id保留一个主归属，events.story_ids支持另一事件引用同一story_id；`GET /events/{event_id}/news`合并主外键和story_ids查询，不产生重复行；智能体get_event_context同步采用相同关联范围，实际查询case_mraikh返回2篇，记录在local-archive/shared-news-agent-context.json（未运行真实模型）。案例关联不写入历史observed邻近关系，不恢复已取消的派生任务。
 
+2026-11-29 单船问答使用相同的审核条目，按船舶 MMSI 和 IMO 双标识读取报道。北冰洋的真实模型样本与验证范围见[智能体任务记录](agent_development_plan.md#单船通行与新闻问答2026-11-29)。
+
 `GET /cases/news-entries`返回4项：case_id、event_id、title_zh、summary_zh、vessel_name、MMSI、IMO、event_day、available、articles。articles包括story_id、中文标题、媒体、发布日期、URL与摘要。事件key/引用story_ids与审核清单不一致、引用源缺失或canonical URL不符时available=false、articles为空，前端禁用入口；数据库失败提供重试，不能用另一艘船或预置新闻伪装成功。既有单船案例和track-window契约不变。
 
 导入器 `python -m backend.import_case_news --report local-archive/case-news-audit.json` 默认为只读清单；只有显式 `--apply --database <目标库>` 才在一个事务中追加，不清表、不覆盖已有记录。canonical URL去重，稳定story_id/event_key，重复导入0增量；关联冲突拒绝覆盖、整笔回滚。

@@ -12,6 +12,8 @@ Vue AgentPanel → POST /agent/analyze → LangChain create_agent → 知识库/
 
 不使用手写工具循环、固定问句前置分类、多智能体或服务端会话持久化；history 由客户端携带。模型配置和密钥仅在后端。主要代码为 `backend/app/services/agent/langchain_runner.py`、`business_tools.py`、`results.py`、`request_guard.py`。
 
+模型负责选择单船查询、身份和答复范围。常规单船查找由 `vessel_passages.py` 按同一门线规则和已审核报道组织正文。模型仍处理澄清、比较和多工具分析。[单船工具契约](agent_integration.md#已实现接口与工具)
+
 ## 3. 系统提示与知识库
 
 `backend/app/services/agent/knowledge/` 是运行时输入，保留四个 Markdown 主题：project_overview、data_semantics、passage_rules、agent_capabilities。`knowledge_base.py` 按标题/章节切分，通过关键词相关度返回有界片段，不依赖向量数据库。不能按历史文档清理此目录。

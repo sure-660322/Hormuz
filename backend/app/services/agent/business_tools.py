@@ -36,6 +36,7 @@ from backend.app.services.agent.strait_statistics import (
     compare_strait_passage_statistics,
     query_strait_passage_statistics,
 )
+from backend.app.services.agent.vessel_passages import query_vessel_passages
 from backend.app.services.area_activity.context import resolve_area_context
 
 _JSON_TYPE_MAP = {
@@ -209,6 +210,7 @@ def make_business_tools(
     forced_window: bool,
     state: dict,
     area_context: object | None = None,
+    passage_window: tuple[datetime, datetime] | None = None,
 ) -> list[StructuredTool]:
     """构造 11 个只读业务工具；db/窗口/当前区域/state 绑定到当前请求。
 
@@ -220,8 +222,12 @@ def make_business_tools(
         return {key: value for key, value in args.items() if value is not None}
 
     def _query_strait_passages(closure_at: str | None = None, end_at: str | None = None,
-                              ship_id: int | None = None) -> str:
+                              ship_id: int | None = None, answer_format: str | None = None) -> str:
         def run():
+            if ship_id is not None:
+                start, end = passage_window or (parse_time_arg(closure_at), parse_time_arg(end_at))
+                return {**query_vessel_passages(db, ship_id, start, end),
+                        "answer_format": answer_format or "overview"}
             args = _window_args({"closure_at": closure_at, "end_at": end_at})
             window = _resolve_window(True, args, globals_closure_at, globals_end_at, forced_window)
             return tool_payload(query_strait_passages(db, window[0], window[1], ship_id=ship_id))
@@ -354,14 +360,18 @@ def make_business_tools(
             func=_query_strait_passages,
             name="query_strait_passages",
             description=(
-                "以历史 AIS 报位查询 [closure_at, end_at) 内的海峡虚拟双门线观测通行"
-                "（有界只读查询，疑似跳点/长间隔分列）。回答通行/「多少船通过」类问题前必须调用；"
-                "用户没给时间时不要反问，不带时间参数调用，后端自动用默认封锁时刻和 24 小时窗口"
+                "查海峡双门线 AIS 观测通行。查询特定船的通行记录、过航经过或案例报道时必填 ship_id，"
+                "同时返回按 MMSI/IMO 核对的已收录报道（如有）。单船未指定时间时省略两个时间参数，"
+                "使用该船最新报位覆盖的至多 7 天；指定时间时成对传入。"
+                "省略 ship_id 时查询船队通行，最长 24 小时，缺省时间沿用全局默认窗口。"
             ),
             args_schema=args_model("query_strait_passages", {
                 "type": "object", "properties": {
-                    **window_params,
-                    "ship_id": {"type": "integer", "description": "可选：仅判断一艘数据库船；先用 search_ships 确认 ID"},
+                    "closure_at": {**time_param, "description": "带时区的 ISO 8601 起点（含）；单船未指定日期时省略"},
+                    "end_at": {**time_param, "description": "带时区的 ISO 8601 终点（不含）；单船最长 7 天，船队最长 24 小时"},
+                    "ship_id": {"type": "integer", "description": "单船必填：已核实的船 ID，或本轮唯一参考船 ID"},
+                    "answer_format": {"type": "string", "enum": ["overview", "passages", "news", "freeform"],
+                                      "description": "单船答复格式：常规通行加新闻用 overview（默认）；只查通行用 passages；只查新闻用 news；需进一步分析或对比用 freeform"},
                 },
             }),
         ),

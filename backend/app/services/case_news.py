@@ -5,14 +5,20 @@ from backend.app.models import Event, News
 from backend.case_news_data import ARTICLES, CASE_NEWS, event_key, story_id
 
 
-def case_news_entries(db):
-    expected_ids = [c["event_id"] for c in CASE_NEWS.values()]
+def case_news_entries(db, *, vessel: tuple[str | None, str | None] | None = None):
+    specs = {
+        key: spec for key, spec in CASE_NEWS.items()
+        if vessel is None or vessel == (spec["mmsi"], spec["imo"])
+    }
+    if not specs:
+        return []
+    expected_ids = [c["event_id"] for c in specs.values()]
     events = {e.event_id: e for e in db.scalars(select(Event).where(Event.event_id.in_(expected_ids))).all()}
     stories = {n.story_id: n for n in db.scalars(select(News).where(News.story_id.in_(
-        list({story_id(s) for c in CASE_NEWS.values() for s in c["sources"]})
+        list({story_id(s) for c in specs.values() for s in c["sources"]})
     ))).all()}
     entries = []
-    for key, spec in CASE_NEWS.items():
+    for key, spec in specs.items():
         event = events.get(spec["event_id"])
         # Only the reviewed relationship is eligible, not a same-name arbitrary event.
         ready = bool(event and event.event_key == event_key(key) and event.story_ids == [story_id(s) for s in spec["sources"]]
