@@ -10,8 +10,7 @@ import type { ComposeOption } from 'echarts/core'
 import type { BarSeriesOption } from 'echarts/charts'
 import type { GridComponentOption, TooltipComponentOption } from 'echarts/components'
 import {
-  dateWindow, offsetLabel, passageBounds, passageDurationDays, passageObservationTime,
-  passageOffset, passageWindowLabel, restorePassageWindow,
+  dateWindow, offsetLabel, passageBounds, passageDurationDays, passageOffset, passageWindowLabel, restorePassageWindow,
 } from '../domain/passageWindow'
 import {
   describeApiError,
@@ -278,8 +277,6 @@ function activeQueryWindow(): { start: string; end: string } | null {
   return null
 }
 
-const evidenceOffset = computed(() => passageOffset(activeQueryWindow()?.start ?? ''))
-
 async function nextEvidencePage(page: number) {
   const window = activeQueryWindow()
   const key = resultStamp.value?.key
@@ -511,10 +508,6 @@ const activeLimitations = computed<string[]>(() => {
 function formatRate(value: number | null): string {
   return value === null ? '—' : `${value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`
 }
-
-function formatFix(fix: { recorded_at: string; longitude: number; latitude: number }): string {
-  return `${passageObservationTime(fix.recorded_at, evidenceOffset.value)} · ${fix.longitude.toFixed(2)}°E ${fix.latitude.toFixed(2)}°N`
-}
 </script>
 
 <template>
@@ -612,13 +605,11 @@ function formatFix(fix: { recorded_at: string; longitude: number; latitude: numb
       </p>
       <div v-if="evidence?.items.length" class="evidence-scroll" role="region" aria-label="通行证据表" tabindex="0">
       <table class="evidence-table">
-        <thead><tr><th>船舶</th><th>方向</th><th>起始侧报位</th><th>完成侧报位</th><th>地图</th></tr></thead>
+        <thead><tr><th>船舶</th><th>方向</th><th>查看轨迹</th></tr></thead>
         <tbody>
           <tr v-for="item in evidence.items" :key="item.stable_key" :class="{ uncertain: item.uncertain }">
             <td :title="`船舶 ID ${item.ship_id}`">{{ item.ship_name ?? '—' }}</td>
             <td>{{ item.direction === 'east_to_west' ? '入湾' : '出湾' }}</td>
-            <td>{{ formatFix(item.start_fix) }}</td>
-            <td>{{ formatFix(item.completion_fix) }}</td>
             <td>
               <button type="button" :disabled="mapBusyKey === item.stable_key" @click="showEvidenceOnMap(item)">
                 {{ mapBusyKey === item.stable_key ? '加载中…' : '查看轨迹' }}

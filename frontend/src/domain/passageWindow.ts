@@ -55,7 +55,3 @@ export function passageWindowLabel(startAt: string, endAt: string): string {
   const format = (value: string) => value.replace('T', ' ').replace(/\.000$/, '').replace(/:00$/, '')
   return `${format(start)} 至 ${format(end)}（${offsetLabel(offset)}${timed ? '，终点不含' : ''}）`
 }
-
-export function passageObservationTime(at: string, offset: string): string {
-  return `${localTimestamp(Date.parse(at), offset).slice(0, 19).replace('T', ' ')} ${offsetLabel(offset)}`
-}
