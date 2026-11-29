@@ -552,7 +552,7 @@ export function utcDayEndIso(day: string | null | undefined): string | null {
 }
 
 // Presentation groups use only options returned by the API; never invent query values.
-export function groupAreaShipTypes(options: AreaShipTypeOption[]) {
+export function groupAreaShipTypes<T extends { label: string }>(options: readonly T[]) {
   const labels = ['油轮', '集装箱', '货船']
   return {
     primary: labels.flatMap(label => options.filter(option => option.label === label)),
