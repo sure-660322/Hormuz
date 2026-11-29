@@ -12,8 +12,9 @@ import subprocess
 import sys
 from pathlib import Path
 from threading import Event
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 from langchain_core.messages import AIMessage
@@ -391,6 +392,57 @@ def test_http_greeting_round_trip(monkeypatch):
     assert body["tools_used"] == []
     assert body["schema_version"] == "4"
     assert body["request_id"]
+
+
+@pytest.mark.parametrize("explicit_window", [False, True])
+def test_vessel_passage_answer_uses_ship_coverage_and_keeps_news(monkeypatch, explicit_window):
+    from backend.app.services.agent import vessel_passages
+    from backend.app.services.agent.strait_passages import PassageEvidence, PositionFix, QuerySummary, StraitPassageResult
+
+    first = datetime(2026, 3, 27, tzinfo=UTC)
+    last = first + timedelta(days=4)
+    february = datetime(2026, 2, 28, tzinfo=UTC)
+    reads = iter([last, first] if not explicit_window else [])
+    db = SimpleNamespace(get=lambda *_: SimpleNamespace(name="EXAMPLE", mmsi="123", imo="456"),
+                         scalar=lambda _: next(reads))
+
+    def passages(_db, start, end, *, ship_id, max_window):
+        assert ship_id == 7
+        assert max_window == timedelta(days=7)
+        if explicit_window:
+            assert (start, end) == (february, february + timedelta(days=1))
+            return StraitPassageResult(status="no_data")
+        assert (start, end) == (first, last + timedelta(microseconds=1))
+        before = PositionFix(last - timedelta(hours=2), 56.1, 26.4)
+        after = PositionFix(last, 56.8, 26.4)
+        return StraitPassageResult(
+            status="ok", query_summary=QuerySummary(2, 1, 1, 0, first, last, False),
+            evidence=[PassageEvidence("P1", ship_id, "west_to_east", before, after, last)],
+        )
+
+    def news(_db, *, vessel):
+        assert vessel == ("123", "456")
+        return [{"available": True, "event_id": "case_example", "vessel_name": "EXAMPLE",
+                 "articles": [{"story_id": "example_story", "summary": "某媒体报道该船通过海峡。",
+                               "media": "某媒体", "url": "https://example.com/story"}]}]
+
+    monkeypatch.setattr(vessel_passages, "query_strait_passages", passages)
+    monkeypatch.setattr(vessel_passages, "case_news_entries", news)
+    llm = ScriptedFakeLLM(script=[_tool_call("query_strait_passages", {"ship_id": 7}), "模型原文"])
+    selected_window = {"closure_at": february, "end_at": february + timedelta(days=1)} if explicit_window else {}
+    outcome = run_lc_agent(db, "这艘船有哪些通行记录和新闻？", llm=llm, **selected_window)
+    envelope = outcome["results"]["call_001"]
+    assert envelope["news"][0]["articles"][0]["story_id"] == "example_story"
+    assert "[某媒体原文](https://example.com/story)" in outcome["answer"]
+    assert "模型原文" not in outcome["answer"]
+    if explicit_window:
+        assert envelope["passage_status"] == "no_data"
+        assert "缺少用于判断通行的 AIS 报位" in outcome["answer"]
+        assert outcome["evidence"] == []
+    else:
+        assert envelope["window_source"] == "latest_ais"
+        assert "出湾（由西向东）" in outcome["answer"]
+        assert len(outcome["evidence"]) == 1
 
 
 def test_http_model_unavailable_503(monkeypatch):

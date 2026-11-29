@@ -62,7 +62,7 @@
   `{type: "passage_analysis", trigger: "suggested", query, summary}`，**绑定该次调用自己的
   查询参数**；前端「查看通行分析」按钮据此打开地图右侧通行面板并恢复条件与结果，用户可继续手动
   调整；历史回答的动作不会误用当前最新结果。
-- 原 `query_strait_passages` 单船证据能力保持不变（共享同一 SQL 核心）。
+- `query_strait_passages` 传 `ship_id` 时查询单船，缺省使用该船最近至多 7 天的 AIS 报位，复用同一门线判定，并附审核案例报道。供船队查询的默认 24 小时窗口见[智能体契约](agent_integration.md#查询口径)。
 
 ## 前端
 

@@ -881,19 +881,6 @@ const panelTitles: Record<Panel, string> = {
   agent: '智能体',
 }
 const headTitle = computed(() => panelTitles[panel.value])
-// issue #36：智能体输入区的简短上下文摘要（案例/船舶/事件），详细说明悬停可见。
-const agentContextSummary = computed(() => {
-  if (caseActive.value && caseData.value?.ship_id) {
-    return { label: `当前案例：${caseData.value.title} · 船舶 ID ${caseData.value.ship_id}`, detail: '提问默认限定在当前案例阶段窗口内。' }
-  }
-  if (selectedShip.value) {
-    return { label: `当前船舶：${selectedShip.value.name}（ID ${selectedShip.value.id}）`, detail: '提问可引用该船；地图定位类操作以当前回放时刻为准。' }
-  }
-  if (selectedEvent.value) {
-    return { label: `当前事件：${selectedEvent.value.title}`, detail: '新闻与船位来源独立；提问不会把事件与邻近船舶自动关联。' }
-  }
-  return null
-})
 // ---------------------------------------------------------------------------
 // issue #41：区域船舶活动与进出分析（手动面板 + 智能体共用同一后端服务）
 // 分析区域独立于地图视野：缩放/平移不改变它；手动圈选与智能体「查看区域分析」
@@ -1689,7 +1676,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       />
       <AgentPanel
         :case-context="caseActive && caseAgentWindow && caseData?.ship_id ? { ship_id: caseData.ship_id, title: caseData.title, start_at: caseAgentWindow.start_at, end_at: caseAgentWindow.end_at } : null"
-        :context-summary="agentContextSummary"
+        :selected-ship="selectedShip"
         v-show="panel === 'agent'"
         :execute-map-action="executeMapAction"
         :cancel-map-action="cancelMapAction"

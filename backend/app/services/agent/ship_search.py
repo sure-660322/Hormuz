@@ -7,11 +7,12 @@
 """
 from dataclasses import dataclass, field
 
-from sqlalchemy import exists, func, select
+from sqlalchemy import exists, func, select, tuple_
 from sqlalchemy.orm import Session
 
 from backend.app.models import Ship, ShipPosition
 from backend.app.services.agent.config import SCHEMA_VERSION, SHIP_DATA_SOURCE
+from backend.case_news_data import CASE_NEWS
 
 DEFAULT_LIMIT = 10
 MAX_LIMIT = 20
@@ -60,18 +61,21 @@ def search_ships(db: Session, keyword: str, limit: int = DEFAULT_LIMIT) -> ShipS
             ShipPosition.data_source == SHIP_DATA_SOURCE,
         )
     )
-    query = (
-        select(Ship)
-        .where(has_positions)
-        .where(
-            Ship.name.ilike(pattern, escape="\\")
-            | Ship.mmsi.ilike(pattern, escape="\\")
-            | Ship.imo.ilike(pattern, escape="\\")
-            | Ship.callsign.ilike(pattern, escape="\\")
-            | Ship.ship_type.ilike(pattern, escape="\\")
-            | Ship.flag.ilike(pattern, escape="\\")
-        )
+    identity_matches = (
+        Ship.name.ilike(pattern, escape="\\")
+        | Ship.mmsi.ilike(pattern, escape="\\")
+        | Ship.imo.ilike(pattern, escape="\\")
+        | Ship.callsign.ilike(pattern, escape="\\")
+        | Ship.ship_type.ilike(pattern, escape="\\")
+        | Ship.flag.ilike(pattern, escape="\\")
     )
+    alias_ids = [
+        (case["mmsi"], case["imo"]) for case in CASE_NEWS.values()
+        if keyword.removesuffix("号") == case["name"].split("（", 1)[0]
+    ]
+    if alias_ids:
+        identity_matches = identity_matches | tuple_(Ship.mmsi, Ship.imo).in_(alias_ids)
+    query = select(Ship).where(has_positions, identity_matches)
     rows = db.scalars(query.order_by(Ship.name, Ship.id).limit(limit + 1)).all()
 
     truncated = len(rows) > limit
