@@ -677,7 +677,7 @@ function chooseEncounter(enc: ApiEncounter) {
   selectedEncounter.value = enc
   layers.value.encounters = true
 }
-function chooseShip(ship: ApiMapShip, keepChat = false) {
+function chooseShip(ship: ApiMapShip, panelTarget: 'ships' | 'current' | 'map' = 'ships') {
   pendingKeyEvent.value = null
   cancelMapAction()
   agentTrack.value = null
@@ -691,11 +691,13 @@ function chooseShip(ship: ApiMapShip, keepChat = false) {
   }
   selectedShipId.value = ship.id
   selectedEvent.value = null
-  if (!keepChat) panel.value = 'ships'
-  workspaceMode.value = 'explore'
-  exploreCategory.value = 'ships'
-  panelOpen.value = true
-  sidebarOpen.value = false
+  if (panelTarget !== 'map') {
+    if (panelTarget === 'ships') panel.value = 'ships'
+    workspaceMode.value = 'explore'
+    exploreCategory.value = 'ships'
+    panelOpen.value = true
+    sidebarOpen.value = false
+  }
   layers.value.ships = true
   focusShipRequest.value++
 }
@@ -762,7 +764,7 @@ function locateAgentShip(shipId: number) {
     notice.value = `当前回放时刻没有 ID ${shipId} 的船位；地图显示的是当前时刻快照，可调整时间后再定位。`
     return
   }
-  chooseShip(ship, true)
+  chooseShip(ship, 'current')
 }
 function locateAgentEvent(eventId: string) {
   const event = events.value.find((item) => item.event_id === eventId)
@@ -778,7 +780,7 @@ function locateAgentEvent(eventId: string) {
 }
 // 地图动作结果：message 面向用户；outcome 驱动面板中的 正在定位/已定位/失败/已取消 状态反馈（issue #36）。
 type MapActionResult = { message: string; outcome: 'ok' | 'error' | 'cancelled' }
-async function executeMapAction(action: AgentMapAction, signal: AbortSignal): Promise<MapActionResult> {
+async function executeMapAction(action: AgentMapAction, signal: AbortSignal, panelTarget: 'current' | 'map' = 'current'): Promise<MapActionResult> {
   const fail = (message: string): MapActionResult => ({ message, outcome: 'error' })
   const cancelled = (message = '地图操作已取消。'): MapActionResult => ({ message, outcome: 'cancelled' })
   cancelMapAction()
@@ -840,7 +842,7 @@ async function executeMapAction(action: AgentMapAction, signal: AbortSignal): Pr
   if (!ship) return fail('轨迹有报位，但所选回放帧没有该船的有效快照。')
   pendingMapController = null
   pendingFrame = null
-  chooseShip(ship, true)
+  chooseShip(ship, panelTarget)
   agentSelectedShipId = ship.id
   trackVisible.value = action.type === 'ship_track'
   agentTrack.value = trackVisible.value ? loaded : null
@@ -1619,7 +1621,7 @@ onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.rem
       </div>
         <section v-show="rightTool === 'passage'" class="dock-passage">
           <header class="tool-dock-head"><h2>通行分析</h2><button type="button" aria-label="关闭通行分析" @click="passageOpen = false">×</button></header>
-          <PassageAnalysisPanel v-if="passageInitialized" :execute-map-action="executeMapAction" :restore="analysisRestore" />
+          <PassageAnalysisPanel v-if="passageInitialized" :execute-map-action="(action, signal) => executeMapAction(action, signal, 'map')" :restore="analysisRestore" />
         </section>
     <aside v-show="rightTool === 'context'" class="inspector dock-context" aria-label="上下文工作面板">
       <button
