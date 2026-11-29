@@ -214,6 +214,7 @@ const evidencePage = ref(1)
 const includeUncertain = ref(false)
 const mapMessage = ref('')
 const mapBusyKey = ref('')
+let mapActionSeq = 0
 let evidenceSeq = 0
 const evidenceOptions = computed(() => {
   if (!compareResult.value) {
@@ -307,6 +308,7 @@ watch([evidenceDay, includeUncertain], () => { if (resultStamp.value) void nextE
 async function showEvidenceOnMap(item: ApiPassageEvidence['items'][number]) {
   const window = activeQueryWindow()
   if (!window) return
+  const seq = ++mapActionSeq
   mapMessage.value = ''
   mapBusyKey.value = item.stable_key
   // 证据时段：完成观测时间前后各 6 小时，裁剪到查询窗口内；与地图回放时段分别标明。
@@ -320,11 +322,11 @@ async function showEvidenceOnMap(item: ApiPassageEvidence['items'][number]) {
       start_at: new Date(startMs).toISOString(), end_at: new Date(endMs).toISOString(),
       source: 'nnu_ais', window_source: '通行分析证据时段（非回放时段）', clamp_to_coverage: true,
     }, controller.signal)
-    mapMessage.value = result.message
+    if (seq === mapActionSeq) mapMessage.value = result.message
   } catch (e) {
-    mapMessage.value = describeApiError(e, '地图加载失败')
+    if (seq === mapActionSeq) mapMessage.value = describeApiError(e, '地图加载失败')
   } finally {
-    mapBusyKey.value = ''
+    if (seq === mapActionSeq) mapBusyKey.value = ''
   }
 }
 

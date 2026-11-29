@@ -24,6 +24,8 @@
 
 - 通行证据表仅显示船舶、方向和「查看轨迹」入口。轨迹窗口仍按观测完成时间确定。
 - 2026-11-29，前端 `npm run build`、`npm run check:workbench` 和 `git diff --check` 通过。浏览器界面由用户核查。
+- 同日后续修复已实现，待浏览器核查。点击证据轨迹时保留通行面板，切换证据行时以最近一次点击的加载状态为准。
+- 本次修复的前端 `npm run build`、`npm run check:workbench` 和 `git diff --check` 通过。
 
 ## 智能体通行时段联动（2026-11-29）
 
